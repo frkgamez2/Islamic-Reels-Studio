@@ -34,7 +34,7 @@ export async function fetchEveryAyah(folder, surah, ayah, { basmala = false } = 
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      if (!res.ok) { lastErr = new Error(`HTTP ${res.status} for ${url}`); if (res.status === 404) break; throw lastErr; }
       const buf = Buffer.from(await res.arrayBuffer());
       if (buf.length < 1000) throw new Error(`Suspiciously small file from ${url}`);
       writeFileSync(file + '.part', buf);
@@ -45,6 +45,8 @@ export async function fetchEveryAyah(folder, surah, ayah, { basmala = false } = 
       await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
     }
   }
+  // Some EveryAyah folders have no bismillah.mp3: use the same reciter's recitation of 1:1, which IS the Basmala.
+  if (basmala && /HTTP 404/.test(lastErr?.message || '')) return fetchEveryAyah(folder, 1, 1);
   throw new Error(`Could not download ${url}: ${lastErr?.message}. Is everyayah.com allowed by the network policy?`);
 }
 
