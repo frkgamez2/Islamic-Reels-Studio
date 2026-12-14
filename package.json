@@ -1,0 +1,49 @@
+{
+  "name": "islamic-reels-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Islamic Reels Studio \u2014 verified Quran recitation reels, Islamic reminders and short-form production platform.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "npm run data:build && npm run assets:fetch && npm run build:web",
+    "data:build": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/build-data.js",
+    "assets:fetch": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch-assets.js",
+    "dev:web": "vite --config web/vite.config.js",
+    "build:web": "vite build --config web/vite.config.js",
+    "start": "NODE_USE_ENV_PROXY=1 node --no-warnings server/index.js",
+    "worker": "NODE_USE_ENV_PROXY=1 node --no-warnings worker/index.js",
+    "test": "NODE_USE_ENV_PROXY=1 node --no-warnings --test --test-concurrency=1 test/*.test.js",
+    "test:e2e": "NODE_USE_ENV_PROXY=1 node --no-warnings --test --test-concurrency=1 test/e2e/*.test.js",
+    "demo": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/produce-demo.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/amiri-quran": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "fastify": "^5.12.9",
+    "playwright": "^1.63.0"
+  },
+  "devDependencies": {
+    "@faha1999/al-quran-database": "^2.2.0",
+    "@kazishariar/hisnul-muslim-data": "^1.0.3",
+    "@kazishariar/morning-evening-adhkar-data": "^1.0.3",
+    "@kazishariar/nawawi-40-hadith-data": "^1.0.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "quran": "^0.0.9",
+    "quran-cloud": "^1.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "vite": "^8.4.2"
+  }
+}

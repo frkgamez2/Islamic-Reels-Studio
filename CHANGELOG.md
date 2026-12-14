@@ -1,0 +1,96 @@
+# Changelog
+
+This lists what is implemented **and tested**. Anything not verified is marked as such.
+
+## 0.1.0 — 2026-12-14
+
+### Verified Quran data
+- `data/reference.sqlite` holds 114 surahs, 6,236 ayahs and 77,878 words. Every ayah is cross-verified against an independent Tanzil copy, and the build fails on any mismatch. Normalisation covers optional pause marks and tanween variants only.
+- Translations: Saheeh International and Yusuf Ali (1934). Tanzil transliteration is included.
+- Full-text search by reference, English, or Arabic without diacritics. Range validation and passage advice: partial surah → review, mid-sentence endings, sajdah verses.
+- *Tested:* `test/quran.test.js`
+
+### Islamic accuracy engine
+- Content is separated into typed blocks: Quran, hadith, dua, scholarly, history, reflection, hook and CTA.
+- Original writing is blocked if it attributes words to Allah, the Quran, the Prophet ﷺ, narrators or scholars, or uses fear-based or manipulative framing. Rulings and long quotations go to review.
+- Library hadith and adhkar need a human record of collection, number, grading and source.
+- *Tested:* `test/accuracy.test.js`
+
+### Reciters and rights
+- Library of 10 reciters. EveryAyah per-ayah sources are available for 9 of them; Islam Sobhi needs an authorized recording.
+- Every source records license status, edit/repost/commercial flags and evidence. Granting a licence requires evidence. Content Discovery logs URLs, reciter, surah/ayahs, clip timestamps and rights, with a YouTube warning.
+- *Tested:* `test/gate.test.js`
+
+### Audio and synchronisation
+- Verse boundaries are exact: each comes from the per-ayah file duration measured from the WAV sample count.
+- Word timing is used only from a cited import (quran-align format with origin and licence) or human tap-sync (saved as verified). Otherwise the video falls back to verse-level highlighting, and QC fails the word-by-word format.
+
+### Rendering
+- Deterministic Chromium scene → libx264 output at 1080×1920, H.264 High, yuv420p, BT.709, 30 or 60 fps. Audio: two-pass loudness normalisation to −14 LUFS, AAC 48 kHz.
+- 8 cinematic CC0 styles: night sky, ocean dawn, mountain valley, rain on window, waterfall, clouds, desert dawn, misty forest. Makkah/Madinah requires licensed footage.
+- 8 formats: Arabic only; Arabic + English; word-by-word; recitation with hook; recitation with reflection; verse reminder; daily dua; verse explanation.
+- The hook is visible from about 0.15 s, with a 300 ms fade-in when a hook is present.
+- Thumbnail Studio renders real frames and cover cards.
+- *Tested:* `test/e2e/render.test.js`, a real render of 94:5–6. Religious, sync, subtitle, technical and audio QC all pass, and rights correctly block publishing.
+
+### Quality control
+- A per-render report covers religious, sync, subtitle, technical, audio and rights checks.
+- Religious or technical failure → `qc_failed`. A rights-only failure stays in review with publishing blocked. QC can be re-run without re-rendering after rights are documented.
+
+### Production
+- Projects, render queue with spec-hash caching, poster and preview strip.
+- Review with approve, reject or request changes. Approval is impossible while QC blockers exist.
+- `publishGate()` is checked at scheduling time and again at upload time.
+- *Tested:* `test/gate.test.js`
+
+### Hook engine
+- 10+ original hooks per reel across 7 approaches. Each is screened, scored on 5 dimensions plus relevance to the verse, and penalised for repetition. The strongest eligible hook is selected and the full candidate set is stored. Scores are calibrated with real retention once 3+ videos per approach exist.
+- *Tested:* `test/hooks.test.js`
+
+### Batch production and automation
+- Plain-language requests such as "Make 5 videos today about gratitude", with stated assumptions.
+- Topic verses and Quranic duas; recently used passages are skipped. Formats and styles rotate, and experiment arms are balanced. Projects go to render and then to review.
+- Daily, weekly or monthly automation plans produce batches but never publish.
+- *Tested:* the request parser, in `test/manager.test.js`
+
+### Publishing (official APIs only)
+- YouTube: resumable upload.
+- TikTok: Content Posting API; privacy follows what the creator account allows.
+- Instagram: Reels container via a signed, expiring public URL.
+- **Facebook Reels:** Page `video_reels` start → upload → finish.
+- OAuth with PKCE where supported. Tokens are encrypted with AES-256-GCM.
+- Per-platform titles, captions and hashtags. Duplicate posts are prevented. Failed uploads can be retried, but retry is refused if the platform already holds the file.
+- Auto-publish is OFF by default and gated by typed confirmation, connected accounts and per-platform opt-in.
+- *Tested:* `test/publishing.test.js`, with mocked platform HTTP for YouTube, Facebook and TikTok failure. **Not tested against live platform accounts**: no app credentials are configured.
+
+### AI social media manager
+- Real-data analysis:
+  - Platform-relative over- and under-performers.
+  - Comparisons by approach, topic, format and style.
+  - Quick skips and diagnoses (slow opening, long hook, pacing, subtitle size, repetitive topic).
+  - Posting windows (needs 10+ videos), weekly trend and follower growth.
+  - WHAT'S WORKING / WHAT'S NOT WORKING.
+- Experiments and weekly or monthly reports, with an optional Claude narrative that uses only the provided numbers.
+- Analytics sync for YouTube Analytics, Instagram insights, Facebook video insights and TikTok Display API counts. CSV import covers metrics the APIs do not provide.
+- *Tested:* `test/manager.test.js`, with seeded metrics. Live sync is **not tested** (no connected accounts).
+
+### Monetization
+- Ledger of real income and costs only, a monthly goal, and RPM computed only from real payouts and views.
+- Canada program eligibility, with sources and a check date.
+- Sponsor and affiliate tracking with an ethics checklist that must be completed before a deal is agreed.
+
+### Dashboard (web)
+- 18 pages plus the AI Manager, built mobile-first with a bottom tab bar and an all-pages sheet. Premium dark Islamic-geometric design, RTL Quran text and inline 9:16 video with Range streaming for iPhone Safari.
+- *Tested:* `test/e2e/ui.test.js`, at iPhone 14 viewport: every page renders, there is no sideways scrolling, no console errors, and Arabic is RTL.
+
+### Security
+- Single owner. Setup requires a one-time code; passwords are hashed with scrypt; session tokens are stored hashed in httpOnly cookies. Login is rate-limited.
+- Every API and media route requires a session. Path traversal and secrets are blocked. Dangerous settings need typed confirmation.
+- No secrets are kept in source; `.env` is gitignored.
+- *Tested:* `test/core.test.js`, `test/api.test.js`
+
+### Demo and first batch
+- `scripts/produce-demo.js` creates:
+  - The demo: Surah Ash-Sharh 94:1–8 recited by Mishary Alafasy, Arabic + English, ocean-dawn style, about 40 s.
+  - Five batch videos: Al-ʿAsr (Abdul Basit), patience 2:153, trusting Allah 65:3, daily dua 20:25–28, forgiveness 39:53 (Maher Al-Muaiqly).
+- All six are **unpublished** and land in the Review Queue. Publishing is blocked until recitation permission is documented.

@@ -1,0 +1,180 @@
+// Automated quality control. Produces a per-video report; any FAIL in a blocking
+// category (religious accuracy, rights, technical integrity) blocks publishing.
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { getAyahs, getEdition } from './quran.js';
+import { coreForm, findInvalidChars } from './arabic.js';
+import { getSource } from './reciters.js';
+import { checkContent } from './accuracy.js';
+import { getDb } from './db.js';
+import { FORMATS } from './compose.js';
+
+const run = promisify(execFile);
+const SAFE = { left: 60, right: 1020, top: 190, bottom: 1520 };
+
+const check = (category, name, status, detail, blocking = true) => ({ category, name, status, detail, blocking });
+
+export async function probe(file) {
+  const { stdout } = await run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]);
+  return JSON.parse(stdout);
+}
+
+export async function blackFrames(file, durationS) {
+  const { stderr } = await run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vf', 'blackdetect=d=0.1:pic_th=0.97:pix_th=0.08', '-an', '-f', 'null', '-'], { maxBuffer: 32 << 20 });
+  const spans = [...stderr.matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+  // fades from/to black at the very start/end are intentional
+  return spans.filter(([a, b]) => !(a < 0.05 && b < 1.0) && !(b > durationS - 0.05 && a > durationS - 1.0));
+}
+
+export async function decodeErrors(file) {
+  try {
+    const { stderr } = await run('ffmpeg', ['-v', 'error', '-i', file, '-f', 'null', '-'], { maxBuffer: 32 << 20 });
+    return stderr.trim();
+  } catch (e) {
+    return String(e.stderr || e.message);
+  }
+}
+
+export async function loudness(file) {
+  const { stderr } = await run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], { maxBuffer: 32 << 20 });
+  const I = stderr.match(/Integrated loudness:\s*\n\s*I:\s*(-?[\d.]+)/);
+  const P = stderr.match(/True peak:\s*\n\s*Peak:\s*(-?[\d.]+)/);
+  return { lufs: I ? +I[1] : null, truePeak: P ? +P[1] : null };
+}
+
+/**
+ * @param {object} p project row (with spec), composed result, render result, output file
+ */
+export async function runQc({ project, composed, renderResult, outFile }) {
+  const checks = [];
+  const scene = composed.sceneSpec;
+  const fmt = FORMATS[project.format];
+  const spec = project.spec;
+
+  // ---------------- 1. Quran text & references
+  const segs = scene.segments.filter((s) => s.kind === 'ayah');
+  const expected = getAyahs(spec.quran.surah, spec.quran.from, spec.quran.to, { translation: spec.translation || 'en.sahih', transliteration: true });
+  let textOk = true, refOk = true, trOk = true, tlOk = true;
+  const textIssues = [];
+  if (segs.length !== expected.length) { refOk = false; textIssues.push(`Expected ${expected.length} ayahs, video has ${segs.length}.`); }
+  segs.forEach((s, i) => {
+    const e = expected[i];
+    if (!e) return;
+    if (s.ref.surah !== e.surah || s.ref.ayah !== e.ayah) { refOk = false; textIssues.push(`Segment ${i + 1} reference ${s.ref.surah}:${s.ref.ayah} ≠ ${e.key}`); }
+    const shown = s.words.map((w) => w.text + (w.pause ? ' ' + w.pause : '')).join(' ');
+    if (coreForm(shown) !== coreForm(e.text) || !e.crossVerified) { textOk = false; textIssues.push(`Arabic for ${e.key} does not match verified text.`); }
+    const bad = findInvalidChars(shown);
+    if (bad.length) { textOk = false; textIssues.push(`Invalid characters in ${e.key}: ${bad.map((b) => b.codePoint).join(', ')}`); }
+    if (scene.show.translation && s.translation !== e.translation) { trOk = false; textIssues.push(`Translation for ${e.key} differs from ${e.translationEdition}.`); }
+    if (scene.show.transliteration && s.transliteration !== e.transliteration) { tlOk = false; textIssues.push(`Transliteration for ${e.key} differs from reference.`); }
+    if (s.ayahNumAr == null) refOk = false;
+  });
+  const basmala = scene.segments.find((s) => s.kind === 'basmala');
+  if (basmala) {
+    const b = getAyahs(1, 1, 1)[0];
+    if (coreForm(basmala.words.map((w) => w.text).join(' ')) !== coreForm(b.text)) { textOk = false; textIssues.push('Basmala text mismatch.'); }
+  }
+  checks.push(check('religious', 'Quran Arabic text verified word-by-word', textOk ? 'pass' : 'fail',
+    textOk ? `${segs.length} ayahs, ${segs.reduce((n, s) => n + s.words.length, 0)} words match the cross-verified Tanzil Uthmani text.` : textIssues.join(' ')));
+  checks.push(check('religious', 'Surah & ayah references', refOk ? 'pass' : 'fail', refOk ? `${spec.quran.surah}:${spec.quran.from}–${spec.quran.to}, numbering matches.` : textIssues.join(' ')));
+  if (scene.show.translation) {
+    const ed = getEdition(spec.translation || 'en.sahih');
+    checks.push(check('religious', 'Translation matches published edition', trOk ? 'pass' : 'fail', trOk ? `Verbatim ${ed?.name}.` : textIssues.join(' ')));
+    checks.push(check('rights', 'Translation licence', ed?.commercial_use === 'public_domain_ca' ? 'pass' : 'review', ed?.license_note ?? 'Unknown edition', false));
+  }
+  if (scene.show.transliteration) checks.push(check('religious', 'Transliteration matches reference', tlOk ? 'pass' : 'fail', tlOk ? 'Tanzil transliteration (display form).' : textIssues.join(' ')));
+
+  // ---------------- 2. Content blocks (hook/reflection/hadith) through the accuracy engine
+  const blocks = [{ type: 'quran', surah: spec.quran.surah, from: spec.quran.from, to: spec.quran.to }];
+  for (const c of scene.cards) blocks.push({ type: c.kind === 'hook' ? 'hook' : 'reflection', text: [c.body, c.sub].filter(Boolean).join(' ') });
+  for (const b of spec.blocks || []) blocks.push(b);
+  const acc = checkContent(blocks, { appDb: getDb() });
+  acc.results.forEach((r, i) => {
+    if (r.type === 'quran') return;
+    checks.push(check('religious', `Accuracy engine: ${r.type}`, r.status, r.issues.map((x) => x.text).join(' ') || 'Original writing — clearly separated from Quran text, no attributions or manipulative framing.'));
+    void i;
+  });
+
+  // ---------------- 3. Synchronisation
+  if (composed.recitation) {
+    const allVerified = composed.sync.boundaries.every((b) => b.status === 'verified');
+    checks.push(check('sync', 'Verse boundaries', allVerified ? 'pass' : 'review',
+      allVerified ? `${composed.sync.boundaries.length} boundaries exact (assembled from per-ayah recordings).` : 'Some boundaries need review.'));
+    const ac = composed.sync.audioChecks;
+    checks.push(check('sync', 'Recording segments plausible', ac.ok ? (ac.needsReview ? 'review' : 'pass') : 'fail', ac.issues.map((i) => i.text).join(' ') || 'Each ayah file has plausible duration and level.'));
+    if (fmt.wordHighlight === 'required')
+      checks.push(check('sync', 'Word-level highlighting', composed.sync.wordLevel ? 'pass' : 'fail',
+        composed.sync.wordLevel ? 'Word timings from cited import / human verification.' : 'This format requires verified word timings, which are not available for this recording.'));
+    else
+      checks.push(check('sync', 'Word-level highlighting', composed.sync.wordLevel ? 'pass' : 'info',
+        composed.sync.wordLevel ? 'Word timings applied.' : composed.sync.notes.join(' '), false));
+    checks.push(check('audio', 'No background music under recitation', composed.hasMusic || composed.ambience !== 'none' ? 'fail' : 'pass', 'Recitation audio only.'));
+  } else {
+    checks.push(check('sync', 'Synchronisation', 'pass', 'Text-only reel (no recitation): pacing by reading time, no sync claims.', false));
+  }
+
+  // ---------------- 4. Layout / RTL / fonts (from the renderer's layout report)
+  const L = renderResult.layout;
+  const off = L.verses.filter((v) => v.boxRect.x < SAFE.left || v.boxRect.x + v.boxRect.w > SAFE.right);
+  const overflow = L.verses.filter((v) => v.overflow);
+  const outside = L.verses.filter((v) => v.arRect.y < SAFE.top || v.arRect.y + v.arRect.h > SAFE.bottom);
+  checks.push(check('subtitles', 'Subtitle positioning & safe margins', off.length || overflow.length || outside.length ? 'fail' : 'pass',
+    off.length || overflow.length || outside.length ? `Out of safe area: ${[...off, ...outside].map((v) => v.id).join(', ')}; overflow: ${overflow.map((v) => v.id).join(', ')}` : `All ${L.verses.length} subtitle blocks inside safe area (x ${SAFE.left}–${SAFE.right}, y ${SAFE.top}–${SAFE.bottom}).`));
+  const rtl = L.verses.every((v) => v.direction === 'rtl');
+  checks.push(check('subtitles', 'Arabic RTL rendering', rtl && L.fontsLoaded.amiriQuran ? 'pass' : 'fail',
+    rtl && L.fontsLoaded.amiriQuran ? 'Direction rtl, Amiri Quran loaded (HarfBuzz shaping in Chromium), no invalid codepoints.' : `rtl=${rtl}, font loaded=${L.fontsLoaded.amiriQuran}`));
+  const minSize = Math.min(...L.verses.map((v) => v.arSize));
+  checks.push(check('subtitles', 'Arabic legibility', minSize >= 52 ? 'pass' : 'review', `Smallest Arabic size ${minSize}px at 1080×1920.`, false));
+  checks.push(check('technical', 'Renderer errors', renderResult.errors.length ? 'fail' : 'pass', renderResult.errors.join('; ') || 'No page errors.'));
+
+  // ---------------- 5. Video & audio technical checks
+  const info = await probe(outFile);
+  const v = info.streams.find((s) => s.codec_type === 'video');
+  const a = info.streams.find((s) => s.codec_type === 'audio');
+  const dur = +info.format.duration;
+  const [fn, fd] = String(v?.r_frame_rate || '0/1').split('/').map(Number);
+  const fps = fd ? fn / fd : 0;
+  checks.push(check('technical', 'Resolution 1080×1920 (9:16)', v?.width === 1080 && v?.height === 1920 ? 'pass' : 'fail', `${v?.width}×${v?.height}`));
+  checks.push(check('technical', 'Aspect ratio / square pixels', (v?.sample_aspect_ratio ?? '1:1') === '1:1' || v?.sample_aspect_ratio === undefined ? 'pass' : 'fail', `SAR ${v?.sample_aspect_ratio ?? '1:1'}`));
+  checks.push(check('technical', 'Codec H.264 / yuv420p / MP4', v?.codec_name === 'h264' && v?.pix_fmt === 'yuv420p' && /mp4/.test(info.format.format_name) ? 'pass' : 'fail', `${v?.codec_name} ${v?.pix_fmt} ${info.format.format_name}`));
+  checks.push(check('technical', 'Frame rate', [30, 60].includes(Math.round(fps)) ? 'pass' : 'fail', `${fps} fps`));
+  checks.push(check('technical', 'Duration', Math.abs(dur - scene.durationMs / 1000) < 0.15 ? (dur <= 180 ? 'pass' : 'review') : 'fail', `${dur.toFixed(2)} s (timeline ${(scene.durationMs / 1000).toFixed(2)} s)${dur > 60 ? ' — over 60 s: check platform limits' : ''}`));
+  const vbr = +(v?.bit_rate || info.format.bit_rate);
+  checks.push(check('technical', 'Video bitrate', vbr >= 2.5e6 ? 'pass' : 'review', `${(vbr / 1e6).toFixed(1)} Mbps`, false));
+  const blacks = await blackFrames(outFile, dur);
+  checks.push(check('technical', 'Black-frame detection', blacks.length ? 'fail' : 'pass', blacks.length ? `Black spans: ${blacks.map(([x, y]) => `${x}-${y}s`).join(', ')}` : 'No unintended black frames (intentional fade in/out excluded).'));
+  const derr = await decodeErrors(outFile);
+  checks.push(check('technical', 'Frame integrity (full decode)', derr ? 'fail' : 'pass', derr || 'Every frame decodes cleanly.'));
+  if (a) {
+    const ld = await loudness(outFile);
+    checks.push(check('audio', 'Audio stream', a.codec_name === 'aac' && +a.sample_rate === 48000 ? 'pass' : 'fail', `${a.codec_name} ${a.sample_rate} Hz ${a.channels}ch`));
+    if (composed.recitation || composed.ambience !== 'none')
+      checks.push(check('audio', 'Loudness & peaks', ld.lufs > -17 && ld.lufs < -11 && ld.truePeak <= -0.5 ? 'pass' : 'review', `${ld.lufs} LUFS integrated, true peak ${ld.truePeak} dBTP (target −14 LUFS, ≤ −1 dBTP).`, false));
+  } else checks.push(check('audio', 'Audio stream', 'fail', 'No audio stream.'));
+
+  // ---------------- 6. Rights
+  if (composed.recitation) {
+    const src = getSource(composed.attribution.sourceId);
+    checks.push(check('rights', 'Recitation recording permissions', src.rights.publishable ? 'pass' : 'fail',
+      src.rights.publishable ? `${src.license_status}; evidence: ${src.rights_evidence}` : `${src.rights.problems.join(' ')} Record written permission from the rights holder in Sources before publishing.`));
+    checks.push(check('rights', 'Reciter attribution shown', composed.attribution.reciter ? 'pass' : 'fail', `On screen: "Recited by ${composed.attribution.reciter}" and source "${composed.attribution.source}".`));
+  }
+  checks.push(check('rights', 'Background footage licence', composed.style.asset.license === 'CC0' ? 'pass' : 'review', `${composed.style.asset.title} by ${composed.style.asset.author} — ${composed.style.asset.license} (${composed.style.asset.url})`));
+
+  // ---------------- summary
+  const blockingFail = checks.filter((c) => c.blocking && c.status === 'fail');
+  const anyReview = checks.some((c) => c.status === 'review');
+  const status = blockingFail.length ? 'fail' : anyReview ? 'needs_review' : 'pass';
+  const religiousFail = checks.some((c) => c.category === 'religious' && c.status === 'fail');
+  const rightsFail = checks.some((c) => c.category === 'rights' && c.status === 'fail' && c.blocking);
+  return {
+    status,
+    publishBlocked: blockingFail.length > 0,
+    blockers: blockingFail.map((c) => `${c.name}: ${c.detail}`),
+    religiousFail,
+    rightsFail,
+    checks,
+    media: { width: v?.width, height: v?.height, fps, durationS: dur, videoBitrate: vbr, audio: a ? `${a.codec_name} ${a.sample_rate}` : null },
+    checkedAt: new Date().toISOString(),
+  };
+}

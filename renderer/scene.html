@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Islamic Reels Studio — Scene</title>
+<style>
+  @font-face { font-family: 'Amiri Quran'; src: url('/fonts/amiri-quran/files/amiri-quran-arabic-400-normal.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'Amiri'; src: url('/fonts/amiri/files/amiri-arabic-400-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; font-display: block; }
+  @font-face { font-family: 'Amiri'; src: url('/fonts/amiri/files/amiri-arabic-700-normal.woff2') format('woff2'); font-weight: 700; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-ext-500-normal.woff2') format('woff2'); font-weight: 500; unicode-range: U+0100-024F, U+1E00-1EFF, U+02BB-02BF; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-ext-400-normal.woff2') format('woff2'); font-weight: 400; unicode-range: U+0100-024F, U+1E00-1EFF, U+02BB-02BF; font-display: block; }
+
+  :root { --gold: #e8c77a; --gold-deep: #c9a24f; --ink: #fffaf0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas#bg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .layer { position: absolute; left: 0; right: 0; }
+
+  /* header */
+  #header { top: 210px; text-align: center; color: var(--ink); }
+  #header .surah { font-family: 'Amiri', serif; font-weight: 700; font-size: 50px; color: var(--gold); direction: rtl; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+  #header .meta { margin-top: 10px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 22px; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,250,240,.82); text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  #header .reciter { margin-top: 14px; font-family: 'Cormorant', serif; font-style: italic; font-size: 30px; color: rgba(255,250,240,.88); text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 18px auto 0; width: 420px; }
+  .ornament i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .ornament b { width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid var(--gold); }
+
+  /* main verse block */
+  #main { top: 0; height: 1920px; }
+  .verse { position: absolute; left: 90px; right: 90px; top: 560px; height: 900px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; will-change: opacity, transform; }
+  .ar { direction: rtl; unicode-bidi: isolate; font-family: 'Amiri Quran', 'Amiri', serif; color: var(--ink); line-height: 2.05; word-spacing: .06em;
+        text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 0 36px rgba(0,0,0,.45); font-feature-settings: "kern" 1; }
+  .ar .w { transition: none; }
+  .ar.wbw .w { color: rgba(255,250,240,.52); }
+  .ar.wbw .w.past { color: var(--ink); }
+  .ar.wbw .w.now { color: var(--gold); text-shadow: 0 0 22px rgba(232,199,122,.65), 0 2px 4px rgba(0,0,0,.6); }
+  .ar .num { color: var(--gold); font-family: 'Amiri Quran', 'Amiri', serif; }
+  .tr { margin-top: 34px; font-family: 'Cormorant', serif; font-weight: 500; color: rgba(255,250,240,.96); line-height: 1.28; text-shadow: 0 2px 14px rgba(0,0,0,.75); max-width: 860px; }
+  .tl { margin-top: 18px; font-family: 'Inter', sans-serif; font-style: italic; font-size: 27px; color: rgba(255,250,240,.72); letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0,0,0,.7); max-width: 860px; }
+  .ref { margin-top: 26px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: .3em; color: var(--gold); text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+  .basmala .ar { color: var(--gold); }
+
+  /* hook & reflection (original writing — never styled like Quran text) */
+  .card { position: absolute; left: 110px; right: 110px; top: 640px; height: 640px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .card .label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; }
+  .card .body { font-family: 'Cormorant', serif; font-style: italic; font-weight: 500; font-size: 60px; line-height: 1.22; color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.75); }
+  .card .sub { margin-top: 26px; font-family: 'Inter', sans-serif; font-size: 25px; color: rgba(255,250,240,.78); line-height: 1.45; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+
+  /* progress + footer */
+  #dots { top: 1500px; display: flex; justify-content: center; gap: 12px; }
+  #dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,250,240,.32); }
+  #dots span.on { background: var(--gold); box-shadow: 0 0 10px rgba(232,199,122,.8); }
+  #footer { top: 1560px; text-align: center; font-family: 'Inter', sans-serif; font-size: 19px; letter-spacing: .06em; color: rgba(255,250,240,.66); line-height: 1.6; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="header" class="layer"></div>
+  <div id="main" class="layer"></div>
+  <div id="dots" class="layer"></div>
+  <div id="footer" class="layer"></div>
+</div>
+<script type="module" src="/renderer/scene.js"></script>
+</body>
+</html>
