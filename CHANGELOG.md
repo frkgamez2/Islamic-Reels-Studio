@@ -31,6 +31,9 @@ This lists what is implemented **and tested**. Anything not verified is marked a
 - 8 formats: Arabic only; Arabic + English; word-by-word; recitation with hook; recitation with reflection; verse reminder; daily dua; verse explanation.
 - The hook is visible from about 0.15 s, with a 300 ms fade-in when a hook is present.
 - Thumbnail Studio renders real frames and cover cards.
+- Adaptive legibility scrim: the renderer measures how bright the header and credit areas are in each frame and darkens them further when needed. The Surah name, reciter credit and attributions stay readable on bright skies and mist.
+- The render cache key includes a hash of the renderer code, so renderer changes always produce fresh videos.
+- EveryAyah reciters without a separate `bismillah.mp3` (e.g. Abdul Basit Murattal) fall back to that reciter's own recitation of 1:1.
 - *Tested:* `test/e2e/render.test.js`, a real render of 94:5–6. Religious, sync, subtitle, technical and audio QC all pass, and rights correctly block publishing.
 
 ### Quality control

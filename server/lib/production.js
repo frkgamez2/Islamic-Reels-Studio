@@ -16,6 +16,15 @@ import { getStyle } from './visuals.js';
 import { checkOriginalText } from './accuracy.js';
 import { getSource } from './reciters.js';
 
+// Renders are cached by spec; the renderer's own code is part of the key so a renderer
+// change (layout, legibility, effects) produces fresh videos instead of reusing stale ones.
+const RENDERER_DIR = new URL('../../renderer/', import.meta.url);
+function rendererVersion() {
+  const h = createHash('sha256');
+  for (const f of ['scene.html', 'scene.js', 'render.js']) h.update(readFileSync(new URL(f, RENDERER_DIR)));
+  return h.digest('hex').slice(0, 12);
+}
+
 const run = promisify(execFile);
 
 export function hydrateProject(p) {
@@ -113,7 +122,7 @@ export async function renderJob(job) {
   progress(job.id, 0.02, 'Preparing verified text, audio and visuals');
   const composed = await compose(project);
   progress(job.id, 0.08, 'Composed timeline');
-  const specHash = createHash('sha256').update(JSON.stringify({ s: composed.sceneSpec, a: composed.audioFile ? fileHash(composed.audioFile) : null, fps, rv: 3 })).digest('hex').slice(0, 24);
+  const specHash = createHash('sha256').update(JSON.stringify({ s: composed.sceneSpec, a: composed.audioFile ? fileHash(composed.audioFile) : null, fps, rv: rendererVersion() })).digest('hex').slice(0, 24);
   const relDir = path.join('renders', projectId);
   const dir = path.join(config.storage, relDir);
   mkdirSync(dir, { recursive: true });
@@ -239,7 +248,7 @@ export async function renderThumbnail(id, { tMs, title, label } = {}, actor) {
     spec.cards = [{ kind: 'hook', label: label || null, body: String(title), sub: null, showFrom: -1000, fadeInMs: 1, showTo: spec.durationMs + 1000 }];
   }
   spec.fadeInMs = 0;
-  const hash = createHash('sha256').update(JSON.stringify({ t, title, label, s: p.spec })).digest('hex').slice(0, 16);
+  const hash = createHash('sha256').update(JSON.stringify({ t, title, label, s: p.spec, rv: rendererVersion() })).digest('hex').slice(0, 16);
   const rel = path.join('renders', id, `thumb-${hash}.jpg`);
   const out = path.join(config.storage, rel);
   if (!existsSync(out)) {

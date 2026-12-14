@@ -202,7 +202,32 @@ function drawRainGlass(t, v) {
     drop(x, y, s.r, 1, 1.25);
   }
 }
+// Average luminance (0–1) of a horizontal band of the current frame, sampled on a tiny canvas.
+const probe = document.createElement('canvas'); probe.width = 18; probe.height = 32;
+const pctx = probe.getContext('2d', { willReadFrequently: true });
+function bandLuma(y0, y1) {
+  pctx.drawImage(canvas, 0, 0, probe.width, probe.height);
+  const r0 = Math.floor(y0 * probe.height), r1 = Math.ceil(y1 * probe.height);
+  const d = pctx.getImageData(0, r0, probe.width, r1 - r0).data;
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+  return sum / (d.length / 4) / 255;
+}
 function drawGrade() {
+  // Adaptive legibility: bright skies/mist behind the header or the credits get a deeper scrim,
+  // so the Surah name, reciter credit and attributions stay readable on any background.
+  const extraTop = Math.min(0.4, Math.max(0, (bandLuma(0, 0.24) - 0.32) * 1.1));
+  const extraBot = Math.min(0.4, Math.max(0, (bandLuma(0.76, 0.94) - 0.28) * 1.1));
+  if (extraTop > 0) {
+    const g = ctx.createLinearGradient(0, 0, 0, H * 0.3);
+    g.addColorStop(0, `rgba(0,0,0,${extraTop})`); g.addColorStop(0.7, `rgba(0,0,0,${extraTop * 0.75})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.3);
+  }
+  if (extraBot > 0) {
+    const g = ctx.createLinearGradient(0, H * 0.7, 0, H);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.35, `rgba(0,0,0,${extraBot * 0.8})`); g.addColorStop(1, `rgba(0,0,0,${extraBot})`);
+    ctx.fillStyle = g; ctx.fillRect(0, H * 0.7, W, H * 0.3);
+  }
   // legibility scrim behind text, then vignette
   const s = ctx.createLinearGradient(0, 0, 0, H);
   s.addColorStop(0, 'rgba(0,0,0,0.42)');
