@@ -168,3 +168,20 @@ respectful visuals, a hadith review gate, publishing approval and an analytics m
   - E2E: run 1 failed QC (black shot); fixed; run 2 passed QC with 0 issues.
 - **15 Dec 2026, all four repositories:** `creator-intelligence/` knowledge base added on
   `claude/fervent-keller-8nyg4n`.
+- **15 Dec 2026 (session 2), research applied** (all on `claude/fervent-keller-8nyg4n`, tested):
+  - **Shorts-Studio:**
+    - Free rule-based World3D scene planner; Roblox stories auto-plan at render time.
+    - Visual-change-interval QC (`visual_static` warning, TECHNIQUES 3.1). The World3D films measure about 2 s.
+    - `editorial` caption style with an italic serif key word (TECHNIQUES 10.1).
+    - Fast suite: 274 passed.
+  - **YouTube-Production:**
+    - Thumbnail text check: at most 4 words, legible at 120 px, not a copy of the title.
+    - Title-promise check: a key word of the title must be spoken in the first minute (TECHNIQUES 11, plan item 3).
+    - 175 tests pass.
+  - **Islamic-Reels-Studio:** the accuracy engine now screens reference viral formats used on worship or scripture.
+    - Fail: "fact or hype" verdicts, "stop scrolling" pressure.
+    - Review: "don't recite … unless", "you're praying it wrong".
+    - 41 tests pass.
+  - **3D-Websites:** no code change. The working branch sits on the RainTech site, which is excluded from this
+    mission. Engine work (Greenline originality, Lighthouse budget) needs your choice of base branch
+    (`cool-pasteur-1unkgu`).
