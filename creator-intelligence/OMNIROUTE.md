@@ -57,7 +57,39 @@ session, so installing here would not help you.
    long contexts". A small free VPS will crash. Plan on 8 GB or more of RAM, or run it on a computer you own.
 5. **Quality.** Fallback models write worse code. Keep them for routine tasks, and check their diffs more carefully.
 
-## Your iPhone setup: why it can't run here, and the simplest working option
+## iPhone-only setup (investigated 15 Dec 2026): a free Hugging Face Space
+**Verdict.** Phone-only operation is possible for **chat and API use**, not for redirecting Claude.
+- An iPhone cannot run OmniRoute itself: iOS has no Termux-style Node environment, and OmniRoute's own docs list
+  Desktop, Docker, VPS and Android (Termux) hosts, with the iOS option being only the dashboard as a PWA that
+  needs a reachable server.
+- The Claude app and Claude Code cloud sessions cannot be pointed at OmniRoute. Your Claude Pro login stays
+  untouched.
+- So OmniRoute must run on a host. The free host that can be set up entirely from Safari is a **Hugging Face
+  Space** (Docker, CPU basic, free). Alternatives (Oracle Cloud Always Free, Google Cloud e2-micro) are also free
+  but need a card for identity checks and a terminal-heavy setup. Render, Koyeb and similar free tiers have
+  512 MB RAM, under OmniRoute's 1 GB minimum.
+- Ready-to-deploy package: [`omniroute-host/`](omniroute-host/), which includes the Dockerfile, an idempotent
+  `bootstrap.mjs` that rebuilds providers, combo and client key from Space Secrets at every boot (free Spaces wipe
+  their disk), and the step-by-step guide [`SETUP-IPHONE.md`](omniroute-host/SETUP-IPHONE.md).
+
+**Tested here (real OmniRoute 3.8.55, real routing code):**
+| Test | Result |
+|---|---|
+| Server with `REQUIRE_API_KEY=true`: request with no key / wrong key | HTTP 401 both |
+| `bootstrap.mjs` on an empty server | Providers, combo `coding` and client key created in 8 s |
+| Run again (idempotence) | Nothing duplicated |
+| Fallback chain: Gemini with an invalid key → mock provider A answering 429 "quota exhausted" → mock provider B | Gemini rejected by Google's real API at boot ("Invalid API key") and disabled; A tried once, marked `quota_exhausted`; B answered. Requests 2–3 skipped A (cooldown). Call log shows combo step, client key and the provider that answered |
+| Streaming (`stream: true`) and Anthropic-format `/v1/messages` | Both fall back correctly |
+| Simulated free-host restart (data wiped, bootstrap re-run) | Same client key works again (HTTP 200) |
+
+**Not yet tested:**
+- A successful answer from a real free provider (needs your keys; the in-session key form was declined).
+- The Docker build on Hugging Face itself (no Docker here, and Docker Hub rate-limited this machine).
+
+So OmniRoute is **not "installed"** for you yet. The mechanism is proven; the live deployment is waiting on your
+Space and keys.
+
+## Earlier options (need a computer)
 - **This session runs in Anthropic's cloud.** Its model can't be redirected: cloud environments refuse variables
   that steer the session runtime. An iPhone can't run Node servers or Claude Code CLI itself either.
 - **OmniRoute therefore needs an always-on computer running the Claude Code CLI**, which you control from the
