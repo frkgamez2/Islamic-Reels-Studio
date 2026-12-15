@@ -1,0 +1,51 @@
+# Tools and repositories: evaluated, with decisions
+
+Decision key:
+- **ADOPTED**: in use now.
+- **TRIAL**: worth a measured test.
+- **WATCH**: interesting, but not needed yet.
+- **NO**: rejected, with the reason.
+
+"Seen in REF n" means the tool appeared in a reference. Star counts come from the screenshots and were not
+re-checked.
+
+## Rendering, 3D and motion
+| Tool | Licence / cost | Fit | Decision |
+|---|---|---|---|
+| **three.js** (r181) | MIT, free | Deterministic per-frame rendering in headless Chromium; already in YT (Remotion) and 3D (R3F) | **ADOPTED**: also now Shorts-Studio World3D |
+| React Three Fiber + Drei | MIT | The right layer for interactive websites (3D-Websites uses both); overkill for offline video frames | ADOPTED in 3D only |
+| GSAP (+ ScrollTrigger, SplitText) | Free licence since 2025 | Websites: yes (in 3D). Frame-pure video: no; Remotion springs are simpler there | ADOPTED in 3D only |
+| Remotion | Free for individuals and small companies, company licence above that threshold | YT's video compositor | ADOPTED (YT). Check its licence if the business grows |
+| **Blender 4.x** (Cycles/EEVEE) | GPL, free | True global illumination and skinned characters. CPU-only here, so minutes per frame | **TRIAL** for hero shots: YT reconstructions, World3D hero inserts |
+| HyperFrames (heygen-com, seen in REF 1) | Open source | Edit footage or build videos in HTML and render to MP4: the same idea as our Remotion and World3D pipelines | WATCH. No gap it fills today |
+| motion-skills / threejs-skills / awesome-claude-video-skills (REF 1) | Open source | Prompt "skills" that teach an agent motion and three.js | WATCH: possible reference material for prompts. Nothing to install in the pipelines |
+| MotionClone (REF 1, ICLR 2025) | Research code; check its licence | Copies motion from a reference video onto generated clips: AI video generation | NO for documentary (it invents detail); WATCH for fiction |
+| Freefield (REF 3) | Open source; some models non-commercial | ComfyUI app suite; needs a 24 GB GPU or paid cloud GPU | NO for now: no GPU, licences vary per model |
+
+## Speech, audio, transcription
+| Tool | Licence / cost | Fit | Decision |
+|---|---|---|---|
+| Kokoro-82M (kokoro-onnx) | Apache-2.0, free, CPU | Natural TTS for narration (SS, YT) | ADOPTED |
+| faster-whisper / Whisper | MIT | Transcription and word alignment (SS, YT) | ADOPTED. Note: models download from Hugging Face, which this cloud session can't reach; your server can |
+| YAMNet, GoEmotions, MiniLM (ONNX) | Apache-2.0 / MIT | Sound events, emotion, embeddings for clip selection (SS) | ADOPTED |
+| ElevenLabs / OpenAI TTS | Paid | Wired in SS, OFF by default | Only with your approval. Never clone real voices |
+| Epidemic Sound MCP (REF 8) | Paid subscription | A licensed SFX and music library an agent can search | TRIAL if you approve the subscription; otherwise synthesised SFX plus Freesound CC0 |
+| pyannote (diarization) | MIT code, gated models | Speaker identification for creator clips | TRIAL (needs a Hugging Face token) |
+
+## Editing, clipping, capture
+| Tool | Licence / cost | Fit | Decision |
+|---|---|---|---|
+| FFmpeg | LGPL/GPL | Everything video | ADOPTED everywhere |
+| ffmpeg-skill (REF 1) | Open source | Agent wrapper around FFmpeg | NO: the projects call FFmpeg directly, with tested filters |
+| claude-shorts, ghost-editor (REF 1) | Open source, small | Long-to-short and talking-head polish | WATCH: SS already does more (QC, rights, scoring) |
+| **yt-dlp** (REF 1) | Unlicense | Downloads from YouTube and others | **NO for creator footage**: downloading other creators' videos without permission breaks YouTube's terms and copyright. SS deliberately has no download path; footage comes only by upload, partner inbox or licensed campaign |
+| OBS + obs-mcp (REF 8) | GPL / open source | Records real screen UI for tutorials | TRIAL for YT tutorials, on your own computer |
+
+## AI routing, analytics, social
+| Tool | Licence / cost | Fit | Decision |
+|---|---|---|---|
+| OmniRoute | MIT; free software, providers vary | Fallback when Claude quota runs out | See OMNIROUTE.md: needs a computer you own. Not installed |
+| claude-mem, Headroom, Task Observer (REF 7) | Third-party plugins | Memory, token compression, skill building | WATCH. Each one reads your code and prompts, so review its source before installing |
+| vidIQ connector | Free tier plus paid credits | YouTube research and analytics | **Connect it** (INTEGRATIONS.md). Paid credits only with your OK |
+| Windsor.ai / Supermetrics connectors | Paid | Cross-platform social analytics and posting | WATCH: only if the native APIs are too much work |
+| Instagram trial reels (REF 9) | Native feature | Test reels on non-followers | ADOPT as a manual workflow now; automation only through the official API |
