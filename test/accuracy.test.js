@@ -42,3 +42,15 @@ test('library hadith stays in review until a human records collection, number, g
     JSON.stringify({ status: 'verified', collection: 'Sahih al-Bukhari', number: '1', grade: 'Sahih', source: 'printed edition' }));
   assert.equal(checkContent(block, { appDb: getDb() }).status, 'pass');
 });
+
+test('reference viral formats are screened when applied to worship or scripture', () => {
+  const codes = (t) => checkOriginalText(t, { kind: 'hook' }).filter((i) => i.code === 'format').map((i) => i.level);
+  assert.deepEqual(codes('Fact or hype: this verse cures anxiety?'), ['fail']);
+  assert.deepEqual(codes('This dua — real or fake?'), ['fail']);
+  assert.deepEqual(codes('Stop scrolling and listen to Surah Ar-Rahman.'), ['fail']);
+  assert.deepEqual(codes("Don't recite Al-Kahf this Friday unless you know this."), ['review']);
+  assert.deepEqual(codes("You're praying it all wrong."), ['review']);
+  // the respectful alternatives from the knowledge base pass
+  assert.deepEqual(codes('Before you recite Al-Kahf this Friday, know this.'), []);
+  assert.deepEqual(codes('Pause for a moment. Breathe. Listen.'), []);
+});

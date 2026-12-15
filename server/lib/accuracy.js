@@ -28,6 +28,17 @@ const MANIPULATION_PATTERNS = [
   [/\bmiracle cure\b|\bget rich\b/i, 'misleading promise'],
 ];
 
+// Viral formats from the reference research (creator-intelligence TECHNIQUES 1.1, 1.2) that are not
+// acceptable when the subject is worship or scripture.
+const SCRIPTURE = String.raw`(qur'?an|quran|verse|ayah|ayat|surah|hadith|dua|du'a|salah|prayer)`;
+const REFERENCE_FORMAT_PATTERNS = [
+  [new RegExp(String.raw`\b(fact|real|true|legit)\s+or\s+(hype|fake|myth|false|cap)\b[^.]{0,60}\b${SCRIPTURE}`, 'i'), 'fail', 'a "fact or hype" verdict on scripture or worship'],
+  [new RegExp(String.raw`\b${SCRIPTURE}\b[^.]{0,60}\b(fact|real|true|legit)\s+or\s+(hype|fake|myth|false|cap)\b`, 'i'), 'fail', 'a "fact or hype" verdict on scripture or worship'],
+  [/\bstop scrolling\b|\bdon'?t scroll\b/i, 'fail', 'scroll-stopping pressure'],
+  [/\b(don'?t|never)\s+(pray|recite|read|listen to|make dua|make du'a|fast)\b[^.]{0,50}\bunless\b/i, 'review', 'a "don\'t … unless …" warning about worship, which reads as a ruling'],
+  [/\byou(?:'re| are)\s+(?:praying|reciting|reading|doing)\b[^.]{0,30}\bwrong\b/i, 'review', 'telling the viewer their worship is wrong, which reads as a ruling'],
+];
+
 /** Check original writing (hooks, reflections, captions). */
 export function checkOriginalText(text, { kind = 'reflection' } = {}) {
   const issues = [];
@@ -37,6 +48,8 @@ export function checkOriginalText(text, { kind = 'reflection' } = {}) {
     if (re.test(text)) issues.push({ level: 'review', code: 'ruling', text: `Original ${kind} appears to state a religious ruling. Rulings must come from qualified scholars with sources — reviewer must confirm or remove.` });
   for (const [re, what] of MANIPULATION_PATTERNS)
     if (re.test(text)) issues.push({ level: 'fail', code: 'manipulation', text: `Original ${kind} uses ${what}. Avoid fear-based or misleading framing.` });
+  for (const [re, level, what] of REFERENCE_FORMAT_PATTERNS)
+    if (re.test(text)) issues.push({ level, code: 'format', text: `Original ${kind} uses ${what}. Keep hooks reflective and respectful.` });
   if (/["“][^"”]{12,}["”]/.test(text)) issues.push({ level: 'review', code: 'quotation', text: `Original ${kind} contains a quotation — confirm it is not presented as scripture or a saying of the Prophet ﷺ.` });
   if (hasArabic(text)) issues.push({ level: 'review', code: 'arabic-in-original', text: 'Arabic inside original writing — Quran/dua Arabic must come from a verified block.' });
   return issues;
