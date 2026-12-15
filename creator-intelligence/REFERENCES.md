@@ -79,6 +79,8 @@ projects. For those styles, send references of the look you want.
 - **Take (already useful):** Three concrete YouTube management rules. They are in TECHNIQUES §12 and §17 and will
   become vidIQ/Analytics checks.
 - **Not seen:** The images or video. The revenue figure is **[unverified]**.
+- **Retried 15 Dec 2026 (second session):** both embed endpoints returned Instagram's login page, with no caption
+  and no media URLs. Still blocked; it needs your screen recording or screenshots.
 
 ## REF 3: @reelsuniai, "Someone rebuilt Higgsfield… and made it FREE" (16 s)
 - **Hook (0–1 s):** The headline "Someone *rebuilt* Higgsfield," with the accent word in red italic serif, over a
