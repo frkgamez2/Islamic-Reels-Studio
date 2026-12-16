@@ -1,0 +1,338 @@
+// Free-tier AI router for the four creator projects (Cloudflare Workers free plan).
+// Drop-in for the OmniRoute endpoints the projects use: OpenAI /v1/chat/completions, Anthropic /v1/messages,
+// /v1/models, with model names `fast`, `coding`, `strong` (or an explicit `provider/model`).
+// Each tier is an ordered fallback chain across Gemini and Groq free-tier models. A model that fails with a
+// rate limit, quota, outage or "model not found" is put on cooldown (in D1) and the next one is tried.
+// Every call is logged to D1 (provider, model, tokens, latency, status, error). GET /status reports it.
+//
+// Secrets (Cloudflare dashboard → Worker → Settings → Variables and secrets): CLIENT_API_KEY, GEMINI_API_KEY,
+// GROQ_API_KEY. Optional plain variables FAST_MODELS / CODING_MODELS / STRONG_MODELS (comma-separated
+// provider/model lists) override the defaults below. Storage: Durable Object binding STORE (SQLite, free plan),
+// or a D1 binding DB.
+
+const PROVIDERS = {
+  gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai", key: "GEMINI_API_KEY" },
+  groq: { url: "https://api.groq.com/openai/v1", key: "GROQ_API_KEY" },
+};
+
+// Free-tier models only (Gemini's free tier is the Flash family). Round-robin across providers, so one
+// provider's outage or daily limit never empties a tier. Models a provider no longer lists are skipped.
+const DEFAULT_TIERS = {
+  fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-2.5-flash-lite", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.1-flash-lite", "gemini/gemini-2.5-flash"],
+  coding: ["gemini/gemini-2.5-flash", "groq/openai/gpt-oss-120b", "gemini/gemini-3-flash-preview", "groq/qwen/qwen3.8-27b", "gemini/gemini-2.5-flash-lite", "groq/openai/gpt-oss-20b"],
+  strong: ["gemini/gemini-3-flash-preview", "groq/openai/gpt-oss-120b", "gemini/gemini-2.5-flash", "groq/qwen/qwen3.8-27b", "groq/openai/gpt-oss-20b", "gemini/gemini-2.5-flash-lite"],
+};
+
+const MEASURED_LIMITS = {
+  groq: "per model ~8,000 tokens/min and ~100 requests/day (measured from live headers, Dec 2026)",
+  gemini: "free tier: Flash family only, per-project requests/min and requests/day (see ai.google.dev rate limits)",
+};
+
+const ATTEMPT_TIMEOUT_MS = 60_000;
+const MODEL_LIST_TTL_MS = 3_600_000;
+const modelCache = {}; // provider -> { at, ids:Set } (per isolate)
+let schemaReady = false;
+
+const json = (obj, status = 200, headers = {}) =>
+  new Response(JSON.stringify(obj, null, 2), { status, headers: { "content-type": "application/json", ...headers } });
+const redact = (s) => String(s ?? "").replace(/\b(org|acct|project|user)_[A-Za-z0-9]+/g, "$1_…").slice(0, 500);
+
+function authorized(req, env) {
+  const want = env.CLIENT_API_KEY;
+  if (!want) return false;
+  const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const got = bearer || req.headers.get("x-api-key") || "";
+  if (got.length !== want.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
+  return diff === 0;
+}
+
+async function ensureSchema(env) {
+  if (schemaReady || !env.DB) return;
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS calls (id INTEGER PRIMARY KEY, ts INTEGER, fmt TEXT, tier TEXT,
+      provider TEXT, model TEXT, status INTEGER, ok INTEGER, tokens_in INTEGER, tokens_out INTEGER, latency_ms INTEGER,
+      attempt INTEGER, error TEXT)`),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS calls_ts ON calls(ts)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS cooldowns (target TEXT PRIMARY KEY, until INTEGER, reason TEXT)"),
+  ]);
+  schemaReady = true;
+}
+
+function tierList(env, tier) {
+  const override = env[`${tier.toUpperCase()}_MODELS`];
+  if (override) return override.split(",").map((s) => s.trim()).filter(Boolean);
+  return DEFAULT_TIERS[tier];
+}
+
+async function providerModels(env, provider) {
+  const c = modelCache[provider];
+  if (c && Date.now() - c.at < MODEL_LIST_TTL_MS) return c.ids;
+  const p = PROVIDERS[provider];
+  if (!env[p.key]) return new Set();
+  try {
+    const r = await fetch(`${p.url}/models`, { headers: { authorization: `Bearer ${env[p.key]}` }, signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) return null; // unknown: don't filter
+    const data = await r.json();
+    const ids = new Set((data.data || []).map((m) => String(m.id).replace(/^models\//, "")));
+    modelCache[provider] = { at: Date.now(), ids };
+    return ids;
+  } catch { return null; }
+}
+
+// Resolve the requested model name into an ordered list of { provider, model } targets.
+async function resolveTargets(env, requested) {
+  const name = String(requested || "coding");
+  const tier = DEFAULT_TIERS[name] || env[`${name.toUpperCase()}_MODELS`] ? name : null;
+  const list = tier ? tierList(env, tier) : [name];
+  const out = [];
+  for (const entry of list) {
+    const i = entry.indexOf("/");
+    const provider = entry.slice(0, i), model = entry.slice(i + 1);
+    if (!PROVIDERS[provider] || !env[PROVIDERS[provider].key]) continue;
+    if (tier) {
+      const ids = await providerModels(env, provider);
+      if (ids && !ids.has(model)) continue;
+    }
+    out.push({ provider, model });
+  }
+  return { tier: tier || "explicit", targets: out };
+}
+
+function cooldownFor(status, text, headers) {
+  const retry = Number(headers.get("retry-after"));
+  const m = /try again in (?:(\d+)m)?([\d.]+)s/i.exec(text) || /retry in ([\d.]+)s/i.exec(text);
+  let s = null;
+  if (Number.isFinite(retry) && retry > 0) s = retry;
+  else if (m) s = m.length === 3 ? Number(m[1] || 0) * 60 + Number(m[2]) : Number(m[1]);
+  if (status === 429) {
+    if (/per day|daily|RPD|TPD|quota/i.test(text) && !s) s = 3600;
+    return Math.min(Math.max(s ?? 60, 5), 86_400);
+  }
+  if (status === 404) return 3600;      // model retired or not offered on this key
+  if (status === 401 || status === 403 || (status === 400 && /api[ _-]?key/i.test(text))) return 1800; // bad provider key
+  if (status >= 500 || status === 0) return 30;
+  return 0;
+}
+
+const shouldFallBack = (status) => status === 0 || status === 400 || status === 401 || status === 403 || status === 404
+  || status === 408 || status === 409 || status === 413 || status === 422 || status === 429 || status >= 500;
+
+// Call the chain. Returns { res, target, attempts, upstreamJson } or a final error response.
+async function route(env, ctx, fmt, body) {
+  await ensureSchema(env);
+  const { tier, targets } = await resolveTargets(env, body.model);
+  if (!targets.length) return { error: json({ error: { message: `no configured provider can serve model "${body.model}"`, type: "invalid_request_error" } }, 400) };
+
+  const now = Date.now();
+  const cooling = new Map();
+  if (env.DB) {
+    const rows = (await env.DB.prepare("SELECT target, until FROM cooldowns WHERE until > ?").bind(now).all()).results || [];
+    for (const r of rows) cooling.set(r.target, r.until);
+  }
+  // Try models that are not cooling down first; if all are, try them anyway, soonest-recovering first.
+  const ready = targets.filter((t) => !cooling.has(`${t.provider}/${t.model}`));
+  const order = ready.length ? ready : [...targets].sort((a, b) => cooling.get(`${a.provider}/${a.model}`) - cooling.get(`${b.provider}/${b.model}`));
+  const skipped = targets.length - ready.length;
+
+  let last = null;
+  const trail = [];
+  for (let i = 0; i < order.length; i++) {
+    const t = order[i], id = `${t.provider}/${t.model}`, p = PROVIDERS[t.provider];
+    const started = Date.now();
+    const upstream = { ...body, model: t.model };
+    let status = 0, text = "", res = null;
+    try {
+      res = await fetch(`${p.url}/chat/completions`, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}` },
+        body: JSON.stringify(upstream),
+        signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
+      });
+      status = res.status;
+    } catch (e) { text = `network: ${e.message}`; }
+
+    if (res && res.ok) {
+      const log = { fmt, tier, provider: t.provider, model: t.model, status, ok: 1, latency: Date.now() - started, attempt: i + 1 };
+      trail.push(`${id}:${status}`);
+      return { res, target: t, attempts: i + 1, skipped, trail, log };
+    }
+    if (res) text = await res.text().catch(() => "");
+    const cd = cooldownFor(status, text, res ? res.headers : new Headers());
+    trail.push(`${id}:${status || "ERR"}`);
+    const err = redact(text);
+    ctx.waitUntil(writeCall(env, { fmt, tier, provider: t.provider, model: t.model, status, ok: 0, latency: Date.now() - started, attempt: i + 1, error: err }));
+    if (cd && env.DB) ctx.waitUntil(env.DB.prepare("INSERT OR REPLACE INTO cooldowns (target, until, reason) VALUES (?, ?, ?)").bind(id, Date.now() + cd * 1000, `${status} ${err.slice(0, 200)}`).run());
+    last = { status: status || 502, text: err };
+    if (!shouldFallBack(status)) break;
+  }
+  return {
+    error: json({ error: { message: `all ${order.length} model(s) failed; last: ${last?.text || "unknown"}`, type: "upstream_error", attempts: trail } },
+      [400, 404, 429].includes(last?.status) ? last.status : 502, { "x-omniroute-attempts": trail.join(" > ") }),
+  };
+}
+
+async function writeCall(env, c) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(`INSERT INTO calls (ts, fmt, tier, provider, model, status, ok, tokens_in, tokens_out, latency_ms, attempt, error)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(Date.now(), c.fmt, c.tier, c.provider, c.model, c.status, c.ok, c.tokensIn ?? null, c.tokensOut ?? null, c.latency, c.attempt, c.error ?? null).run();
+  } catch { /* logging must never break a request */ }
+}
+
+function routerHeaders(r, tokensIn, tokensOut) {
+  return {
+    "x-omniroute-provider": r.target.provider,
+    "x-omniroute-model": r.target.model,
+    "x-omniroute-tokens-in": String(tokensIn ?? ""),
+    "x-omniroute-tokens-out": String(tokensOut ?? ""),
+    "x-omniroute-response-cost": "0",
+    "x-omniroute-attempts": r.trail.join(" > "),
+    "x-omniroute-skipped-cooling": String(r.skipped),
+  };
+}
+
+async function handleOpenAI(req, env, ctx) {
+  const body = await req.json().catch(() => null);
+  if (!body || !Array.isArray(body.messages)) return json({ error: { message: "body must be JSON with messages[]", type: "invalid_request_error" } }, 400);
+  const requested = body.model;
+  if (body.stream) body.stream_options = { include_usage: true, ...(body.stream_options || {}) };
+  const r = await route(env, ctx, "openai", body);
+  if (r.error) return r.error;
+  if (body.stream) {
+    ctx.waitUntil(writeCall(env, r.log));
+    return new Response(r.res.body, { status: 200, headers: { "content-type": "text/event-stream", "cache-control": "no-cache", ...routerHeaders(r) } });
+  }
+  const data = await r.res.json();
+  const tin = data.usage?.prompt_tokens, tout = data.usage?.completion_tokens;
+  ctx.waitUntil(writeCall(env, { ...r.log, tokensIn: tin, tokensOut: tout }));
+  data.model = `${r.target.provider}/${r.target.model}`;
+  data.omniroute = { requested, provider: r.target.provider, model: r.target.model, attempts: r.trail };
+  return json(data, 200, routerHeaders(r, tin, tout));
+}
+
+// Anthropic Messages format → OpenAI → back. Text content only (no tool use).
+function anthropicToOpenAI(b) {
+  const text = (c) => (typeof c === "string" ? c : (c || []).filter((x) => x.type === "text").map((x) => x.text).join("\n"));
+  const messages = [];
+  if (b.system) messages.push({ role: "system", content: text(b.system) });
+  for (const m of b.messages || []) messages.push({ role: m.role === "assistant" ? "assistant" : "user", content: text(m.content) });
+  const out = { model: b.model, messages, max_tokens: b.max_tokens || 1024 };
+  if (b.temperature != null) out.temperature = b.temperature;
+  if (b.top_p != null) out.top_p = b.top_p;
+  if (b.stop_sequences) out.stop = b.stop_sequences;
+  return out;
+}
+
+async function handleAnthropic(req, env, ctx) {
+  const b = await req.json().catch(() => null);
+  if (!b || !Array.isArray(b.messages)) return json({ type: "error", error: { type: "invalid_request_error", message: "body must be JSON with messages[]" } }, 400);
+  const r = await route(env, ctx, "anthropic", anthropicToOpenAI(b));
+  if (r.error) {
+    const e = await r.error.json();
+    return json({ type: "error", error: { type: r.error.status === 429 ? "rate_limit_error" : "api_error", message: e.error.message } }, r.error.status);
+  }
+  const d = await r.res.json();
+  const tin = d.usage?.prompt_tokens ?? 0, tout = d.usage?.completion_tokens ?? 0;
+  ctx.waitUntil(writeCall(env, { ...r.log, tokensIn: tin, tokensOut: tout }));
+  const fr = d.choices?.[0]?.finish_reason;
+  const msg = {
+    id: `msg_${d.id || crypto.randomUUID()}`, type: "message", role: "assistant", model: `${r.target.provider}/${r.target.model}`,
+    content: [{ type: "text", text: d.choices?.[0]?.message?.content ?? "" }],
+    stop_reason: fr === "length" ? "max_tokens" : fr === "stop" ? "end_turn" : fr || "end_turn", stop_sequence: null,
+    usage: { input_tokens: tin, output_tokens: tout },
+  };
+  const headers = routerHeaders(r, tin, tout);
+  if (!b.stream) return json(msg, 200, headers);
+  const ev = (type, data) => `event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`;
+  const sse = ev("message_start", { message: { ...msg, content: [], usage: { input_tokens: tin, output_tokens: 0 } } })
+    + ev("content_block_start", { index: 0, content_block: { type: "text", text: "" } })
+    + ev("content_block_delta", { index: 0, delta: { type: "text_delta", text: msg.content[0].text } })
+    + ev("content_block_stop", { index: 0 })
+    + ev("message_delta", { delta: { stop_reason: msg.stop_reason, stop_sequence: null }, usage: { output_tokens: tout } })
+    + ev("message_stop", {});
+  return new Response(sse, { headers: { "content-type": "text/event-stream", ...headers } });
+}
+
+async function handleModels(env) {
+  const data = Object.keys(DEFAULT_TIERS).map((id) => ({ id, object: "model", owned_by: "router", chain: tierList(env, id) }));
+  return json({ object: "list", data });
+}
+
+async function handleStatus(env) {
+  await ensureSchema(env);
+  const now = Date.now(), day = now - 86_400_000, week = now - 7 * 86_400_000;
+  const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then((r) => r.results || []);
+  const sum = `COUNT(*) AS requests, SUM(ok) AS ok, SUM(COALESCE(tokens_in,0)) AS tokens_in, SUM(COALESCE(tokens_out,0)) AS tokens_out, ROUND(AVG(latency_ms)) AS avg_latency_ms`;
+  const [d, w, byModel, fails, cool] = await Promise.all([
+    q(`SELECT ${sum} FROM calls WHERE ts > ?`, day),
+    q(`SELECT ${sum} FROM calls WHERE ts > ?`, week),
+    q(`SELECT provider, model, ${sum} FROM calls WHERE ts > ? GROUP BY provider, model ORDER BY requests DESC`, day),
+    q("SELECT ts, tier, provider, model, status, error FROM calls WHERE ok = 0 ORDER BY ts DESC LIMIT 20"),
+    q("SELECT target, until, reason FROM cooldowns WHERE until > ? ORDER BY until", now),
+  ]);
+  const providers = Object.fromEntries(Object.entries(PROVIDERS).map(([k, p]) => [k, Boolean(env[p.key])]));
+  return json({
+    providersConfigured: providers,
+    tiers: Object.fromEntries(Object.keys(DEFAULT_TIERS).map((t) => [t, tierList(env, t)])),
+    last24h: d[0], last7d: w[0], byModel24h: byModel,
+    coolingDownNow: cool.map((c) => ({ target: c.target, secondsLeft: Math.round((c.until - now) / 1000), reason: c.reason })),
+    recentFailures: fails.map((f) => ({ ...f, at: new Date(f.ts).toISOString(), ts: undefined })),
+    estimatedCostUsd: 0,
+    limits: Object.fromEntries(Object.keys(providers).filter((k) => providers[k]).map((k) => [k, MEASURED_LIMITS[k]])),
+    note: "Free tiers only. Capacity is bounded by each provider's per-minute and per-day limits; nothing here is unlimited.",
+  });
+}
+
+// SQLite-backed Durable Object holding the call log and cooldowns (one instance, "main").
+export class RouterStore {
+  constructor(state) { this.sql = state.storage.sql; }
+  async fetch(req) {
+    const stmts = await req.json();
+    return Response.json(stmts.map(({ sql, args }) => this.sql.exec(sql, ...(args || [])).toArray()));
+  }
+}
+
+// D1-shaped adapter over the Durable Object, so the routing code is storage-agnostic.
+function storeDB(ns) {
+  const stub = ns.get(ns.idFromName("main"));
+  const run = async (stmts) => {
+    const r = await stub.fetch("https://store/q", { method: "POST", body: JSON.stringify(stmts) });
+    if (!r.ok) throw new Error(`store: HTTP ${r.status}`);
+    return r.json();
+  };
+  return {
+    prepare(sql) {
+      let args = [];
+      const s = {
+        bind: (...a) => { args = a; return s; },
+        all: async () => ({ results: (await run([{ sql, args }]))[0] }),
+        run: async () => { await run([{ sql, args }]); },
+        stmt: () => ({ sql, args }),
+      };
+      return s;
+    },
+    batch: (list) => run(list.map((s) => s.stmt())),
+  };
+}
+
+export default {
+  async fetch(req, baseEnv, ctx) {
+    const env = baseEnv.STORE && !baseEnv.DB ? Object.create(baseEnv, { DB: { value: storeDB(baseEnv.STORE) } }) : baseEnv;
+    const url = new URL(req.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (path === "/" || path === "/health") return json({ ok: true, service: "creator AI router", endpoints: ["/v1/chat/completions", "/v1/messages", "/v1/models", "/status"] });
+    if (!authorized(req, env)) return json({ error: { message: "missing or invalid API key", type: "authentication_error" } }, 401);
+    try {
+      if (req.method === "POST" && path === "/v1/chat/completions") return await handleOpenAI(req, env, ctx);
+      if (req.method === "POST" && path === "/v1/messages") return await handleAnthropic(req, env, ctx);
+      if (req.method === "GET" && path === "/v1/models") return await handleModels(env);
+      if (req.method === "GET" && path === "/status") return await handleStatus(env);
+      return json({ error: { message: "not found" } }, 404);
+    } catch (e) {
+      return json({ error: { message: `router error: ${redact(e.message)}`, type: "router_error" } }, 500);
+    }
+  },
+};
