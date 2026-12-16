@@ -9,6 +9,7 @@ import { getDb, now, parseJson } from './db.js';
 import { config } from './config.js';
 import { checkOriginalText } from './accuracy.js';
 import { getAyahs, getSurah } from './quran.js';
+import { aiBackend, chatJson } from './omniroute.js';
 
 export const APPROACHES = ['emotional', 'question', 'struggle', 'curiosity', 'hope', 'reflection', 'passage'];
 
@@ -146,6 +147,13 @@ function offlineCandidates(topic, surahName) {
   return out;
 }
 
+function hookSystem() {
+  return `You write ORIGINAL opening hooks (shown in the first 1-3 seconds) for respectful Islamic short videos.
+Never quote or paraphrase the Quran or hadith, never attribute words to Allah, the Prophet ﷺ or scholars, never state rulings,
+no fear/guilt pressure, no clickbait, no promises. Each hook under 12 words, sincere and specific to the passage's meaning.
+Use varied approaches: ${APPROACHES.join(', ')} ("passage" may name the surah).`;
+}
+
 async function claudeCandidates(topic, context) {
   const client = new Anthropic({ apiKey: config.anthropicKey });
   const schema = { type: 'object', additionalProperties: false, required: ['hooks'], properties: { hooks: { type: 'array', items: {
@@ -153,10 +161,7 @@ async function claudeCandidates(topic, context) {
   const res = await client.beta.messages.create({
     model: config.anthropicModel, max_tokens: 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
-    system: `You write ORIGINAL opening hooks (shown in the first 1-3 seconds) for respectful Islamic short videos.
-Never quote or paraphrase the Quran or hadith, never attribute words to Allah, the Prophet ﷺ or scholars, never state rulings,
-no fear/guilt pressure, no clickbait, no promises. Each hook under 12 words, sincere and specific to the passage's meaning.
-Use varied approaches: ${APPROACHES.join(', ')} ("passage" may name the surah).`,
+    system: hookSystem(),
     messages: [{ role: 'user', content: `Topic: ${topic}\nSurah: ${context.surahName}\nVerified translation of the passage (for context only, do not quote it):\n${context.passageText}\n\nWrite 14 hooks.` }],
   });
   if (res.stop_reason === 'refusal') return [];
@@ -172,10 +177,21 @@ export async function generateHooks({ topic = 'hope', surah, from, to, projectId
   const ayahs = getAyahs(surah, from, to, { transliteration: false });
   const passageText = ayahs.map((a) => a.translation).join(' ');
   let raw = [], provider = 'offline-library';
-  if (config.anthropicKey) {
+  const backend = aiBackend();
+  if (backend === 'anthropic') {
     try {
       raw = await claudeCandidates(topic, { surahName: s.name_en, passageText });
       provider = config.anthropicModel;
+    } catch { raw = []; }
+  } else if (backend === 'omniroute') {
+    try {
+      const r = await chatJson({
+        tier: 'fast', purpose: 'hooks', system: hookSystem(), maxTokens: 3000,
+        schemaHint: { type: 'object', properties: { hooks: { type: 'array', items: { type: 'object', properties: { text: { type: 'string' }, approach: { enum: APPROACHES } } } } } },
+        user: `Topic: ${topic}\nSurah: ${s.name_en}\nVerified translation of the passage (for context only, do not quote it):\n${passageText}\n\nWrite 14 hooks.`,
+      });
+      raw = (r.json.hooks || []).filter((h) => h && typeof h.text === 'string' && APPROACHES.includes(h.approach));
+      provider = `omniroute:${r.provider}/${r.model}`;
     } catch { raw = []; }
   }
   // always top up with the curated library so there are at least `min` candidates

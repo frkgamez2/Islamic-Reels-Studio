@@ -5,6 +5,7 @@
 // resolved from the verified reference DB by reference — model output is never used as scripture.
 import { randomUUID } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
+import { aiBackend, chatJson } from './omniroute.js';
 import { config } from './config.js';
 import { getDb, now, parseJson, audit } from './db.js';
 import { checkOriginalText } from './accuracy.js';
@@ -133,7 +134,18 @@ const SCHEMA = {
 };
 
 export function aiAvailable() {
-  return !!config.anthropicKey;
+  return aiBackend() !== null;
+}
+
+async function viaOmniRoute(topic, count, brief) {
+  const r = await chatJson({
+    tier: 'coding', purpose: 'scripts', system: SYSTEM, schemaHint: SCHEMA, maxTokens: 6000,
+    user: `Topic: ${topic}\nGive ${count} options for each list.${brief ? `\nBrief from the owner: ${brief}` : ''}`,
+  });
+  // keep only the expected string lists, whatever else the model sent
+  const out = {};
+  for (const k of SCHEMA.required) out[k] = Array.isArray(r.json[k]) ? r.json[k].filter((x) => typeof x === 'string') : [];
+  return { raw: out, provider: `omniroute:${r.provider}/${r.model}` };
 }
 
 async function viaClaude(topic, count, brief) {
@@ -155,7 +167,16 @@ async function viaClaude(topic, count, brief) {
 export async function generate({ topic = 'patience', count = 4, brief } = {}, actor) {
   count = Math.max(1, Math.min(10, Number(count) || 4));
   let raw, provider;
-  if (aiAvailable()) {
+  const backend = aiBackend();
+  if (backend === 'omniroute') {
+    try {
+      ({ raw, provider } = await viaOmniRoute(topic, count, brief));
+    } catch (e) {
+      if (e.status === 401) throw httpError(502, 'OmniRoute rejected the client key (check OMNIROUTE_API_KEY)');
+      if (e.status === 429) throw httpError(429, 'Every free model is rate-limited right now — retry shortly');
+      throw httpError(502, `OmniRoute error: ${e.message}`);
+    }
+  } else if (backend === 'anthropic') {
     try {
       raw = await viaClaude(topic, count, brief);
       provider = config.anthropicModel;

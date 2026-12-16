@@ -30,6 +30,10 @@ export const config = {
   encryptionKey: process.env.TOKEN_ENCRYPTION_KEY || '',
   anthropicKey: process.env.ANTHROPIC_API_KEY || '',
   anthropicModel: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
+  // OmniRoute gateway: free models with automatic provider fallback. Used when ANTHROPIC_API_KEY is empty
+  // (or always with AI_PROVIDER=omniroute). The key is the gateway's client key, never a provider key.
+  aiProvider: (process.env.AI_PROVIDER || 'auto').toLowerCase(),
+  omniroute: { baseUrl: (process.env.OMNIROUTE_BASE_URL || '').replace(/\/+$/, ''), apiKey: process.env.OMNIROUTE_API_KEY || '' },
   google: { clientId: process.env.GOOGLE_CLIENT_ID || '', clientSecret: process.env.GOOGLE_CLIENT_SECRET || '' },
   tiktok: { clientKey: process.env.TIKTOK_CLIENT_KEY || '', clientSecret: process.env.TIKTOK_CLIENT_SECRET || '' },
   meta: { appId: process.env.META_APP_ID || '', appSecret: process.env.META_APP_SECRET || '' },

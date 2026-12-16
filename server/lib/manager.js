@@ -2,6 +2,7 @@
 // (platform APIs or the owner's own exports). Nothing here estimates or invents numbers:
 // when the sample is too small, the output says so instead of drawing a conclusion.
 import { randomUUID } from 'node:crypto';
+import { aiBackend, chat } from './omniroute.js';
 import { getDb, now, parseJson, getSetting, audit } from './db.js';
 import { httpError } from './auth.js';
 import { config } from './config.js';
@@ -334,8 +335,15 @@ export async function generateReport({ kind = 'weekly', end = new Date() } = {},
     plan: buildPlan(a),
   };
   let narrative = null, provider = 'deterministic';
-  if (config.anthropicKey && a.analysed) {
+  const backend = aiBackend();
+  if (backend === 'anthropic' && a.analysed) {
     try { narrative = await claudeNarrative(content); provider = config.anthropicModel; } catch { narrative = null; }
+  } else if (backend === 'omniroute' && a.analysed) {
+    try {
+      const r = await chat({ tier: 'coding', purpose: 'report', system: NARRATIVE_SYSTEM, user: JSON.stringify(content), maxTokens: 2000 });
+      narrative = r.text.trim() || null;
+      provider = `omniroute:${r.provider}/${r.model}`;
+    } catch { narrative = null; }
   }
   const id = randomUUID();
   getDb().prepare('INSERT INTO reports (id, kind, period_start, period_end, content, provider, created_at) VALUES (?,?,?,?,?,?,?)')
@@ -357,13 +365,15 @@ function buildPlan(a) {
   return plan;
 }
 
+const NARRATIVE_SYSTEM = 'You are the social media manager for an Islamic short-video channel. Write a concise, direct weekly report from the JSON facts. Use ONLY numbers present in the facts — never estimate or invent metrics. If data is insufficient, say so plainly. Never suggest fabricating religious content, fear-based hooks, or engagement bait. Plain text, short sections: Summary, What worked, What did not, Why, Next week.';
+
 async function claudeNarrative(content) {
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
   const client = new Anthropic({ apiKey: config.anthropicKey });
   const res = await client.beta.messages.create({
     model: config.anthropicModel, max_tokens: 2000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     output_config: { effort: 'medium' },
-    system: 'You are the social media manager for an Islamic short-video channel. Write a concise, direct weekly report from the JSON facts. Use ONLY numbers present in the facts — never estimate or invent metrics. If data is insufficient, say so plainly. Never suggest fabricating religious content, fear-based hooks, or engagement bait. Plain text, short sections: Summary, What worked, What did not, Why, Next week.',
+    system: NARRATIVE_SYSTEM,
     messages: [{ role: 'user', content: JSON.stringify(content) }],
   });
   if (res.stop_reason === 'refusal') return null;

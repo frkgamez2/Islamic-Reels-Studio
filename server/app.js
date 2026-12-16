@@ -1,5 +1,6 @@
 // HTTP API (Fastify). Single-owner app: every /api route except auth bootstrap requires a session.
 import Fastify from 'fastify';
+import { aiBackend, usageSummary } from './lib/omniroute.js';
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
@@ -246,7 +247,7 @@ export async function buildApp({ logger = !config.isTest } = {}) {
 
     // ---------------- settings & audit
     api.get('/api/settings', async () => ({
-      settings: allSettings(), ai: { available: scripts.aiAvailable(), model: config.anthropicModel },
+      settings: allSettings(), ai: { available: scripts.aiAvailable(), backend: aiBackend(), model: aiBackend() === 'anthropic' ? config.anthropicModel : aiBackend() === 'omniroute' ? 'omniroute (fast / coding / strong)' : null, usage: usageSummary(7) },
       env: { PUBLIC_BASE_URL: config.publicBaseUrl || null, tokenEncryption: config.encryptionKey ? 'TOKEN_ENCRYPTION_KEY' : 'storage/secrets/token.key' },
     }));
     api.put('/api/settings', async (req) => {

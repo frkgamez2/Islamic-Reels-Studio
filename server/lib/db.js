@@ -83,6 +83,8 @@ const MIGRATIONS = [
    ALTER TABLE publications ADD COLUMN variant TEXT;
    ALTER TABLE publications ADD COLUMN title TEXT;
    CREATE UNIQUE INDEX publications_no_dupes ON publications(render_id, platform) WHERE status NOT IN ('cancelled', 'failed', 'blocked');`,
+  `CREATE TABLE ai_usage (id INTEGER PRIMARY KEY, at TEXT NOT NULL, purpose TEXT, tier TEXT, provider TEXT, model TEXT,
+     tokens_in INTEGER NOT NULL DEFAULT 0, tokens_out INTEGER NOT NULL DEFAULT 0, ok INTEGER NOT NULL, error TEXT);`,
 ];
 
 export function now() {
