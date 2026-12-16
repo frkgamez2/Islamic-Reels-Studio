@@ -1,8 +1,16 @@
 # OmniRoute: keep coding when Claude Pro hits its limit
 
-**Status (16 Dec 2026): working with a real provider (Groq) and wired into all four projects. NOT yet deployed
-on your Hugging Face Space, and Gemini is not connected yet** (both need you; see "What's left" at the bottom).
-Your Claude configuration was not touched.
+**Status (16 Dec 2026): the always-on router is a Cloudflare-compatible implementation, not the original
+OmniRoute server.** Hugging Face now requires a paid PRO plan for Docker Spaces, and full OmniRoute needs ~740 MB of
+RAM, more than any card-free host offers. So [`omniroute-worker/`](omniroute-worker/) is a small router written for
+Cloudflare Workers' free plan. It speaks the same endpoints, model names and response headers the four projects use,
+so they work unchanged. It has Gemini/Groq tiers, two-way fallback, cooldowns and usage tracking. It lacks the
+original's dashboard, 100+ provider catalog, compression and other advanced features.
+The original OmniRoute setup ([`omniroute-host/`](omniroute-host/)) is kept unchanged for a computer or paid host.
+
+Cost safety: Cloudflare's Workers Free plan has no card on file; past its limits (100,000 requests/day, Durable
+Object free quotas) requests fail until the daily reset, they are never billed. Gemini and Groq keys are free-tier
+keys with no billing enabled. Your Claude configuration was not touched.
 
 ## What it is (verified)
 - `github.com/cheaper-inference/OmniRoute`, npm package `omniroute`. Version 3.8.55, MIT licence, TypeScript and

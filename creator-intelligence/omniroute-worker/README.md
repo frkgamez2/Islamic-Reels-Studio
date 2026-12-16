@@ -1,4 +1,7 @@
-# Free AI router (Cloudflare Worker)
+# Free AI router (Cloudflare Worker) — a Cloudflare-compatible implementation, not the original OmniRoute
+
+The full OmniRoute server stays in `../omniroute-host/` for a computer or paid host. This is a separate, much
+smaller router that keeps only what the four projects use.
 
 Why this exists: Hugging Face now requires a paid PRO plan for Docker Spaces, and OmniRoute needs ~740 MB of RAM,
 more than other free hosts give. This Worker runs on Cloudflare's free plan (100,000 requests/day, no card) and
