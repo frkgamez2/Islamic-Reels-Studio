@@ -8,4 +8,4 @@ app_port: 20128
 pinned: false
 ---
 
-Private OmniRoute gateway. Configuration comes from this Space's **Secrets**; see SETUP-IPHONE.md.
+Private OmniRoute gateway. Configuration comes from this Space's **Secrets**. Every API request needs the owner's client key.

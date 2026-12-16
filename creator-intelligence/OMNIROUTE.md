@@ -1,6 +1,7 @@
 # OmniRoute: keep coding when Claude Pro hits its limit
 
-**Status: researched and smoke-tested. NOT installed for you, and NOT connected to any provider.**
+**Status (16 Dec 2026): working with a real provider (Groq) and wired into all four projects. NOT yet deployed
+on your Hugging Face Space, and Gemini is not connected yet** (both need you; see "What's left" at the bottom).
 Your Claude configuration was not touched.
 
 ## What it is (verified)
@@ -29,14 +30,64 @@ Your Claude configuration was not touched.
 Nothing was connected because that needs your provider accounts. This container is also deleted after the
 session, so installing here would not help you.
 
-## The "1.6 billion tokens" claim
-- REF 7 showed a "Free-Tier Budget 1.6B" graphic. OmniRoute's own README now says "~11.7B free tokens a month
-  adding up every catalog row, **ended offers included**; **~111M a month counting each shared quota once**."
-- So that number is a sum across hundreds of providers, many of which need their own sign-up, a card, or a phone
-  number. **It is not a personal allowance.** Free tiers change without notice.
-- Realistic expectation: a handful of free coding-capable tiers (for example Gemini, Groq, Cerebras trial credit,
-  OpenRouter `:free` models, NVIDIA NIM and DeepSeek sign-up credit). Each has its own daily or minute limits.
-- These are good for continuing routine work. They are **not equal to Claude** on hard coding tasks.
+## Real-provider tests (16 Dec 2026, OmniRoute 3.8.55, real Groq free-tier key)
+| Test | Result |
+|---|---|
+| `fast`, `coding`, `strong` tiers and Anthropic-format `/v1/messages` | All answered by real Groq models |
+| No client key | HTTP 401 |
+| **Fallback, model unavailable**: retired model first in the chain | Groq answered 404 "does not exist"; the next model answered in the same request |
+| **Fallback, rate limit**: `gpt-oss-20b` pushed past its real 8,000 tokens/min | Groq answered a real **429**; `qwen3.8-27b` answered; the next request skipped 20b while it cooled down |
+| Usage tracking | Call log and analytics record provider, model, tokens in/out, latency, success rate, cost $0 |
+| YouTube-Production live test | fast → gpt-oss-20b; coding/strong → gpt-oss-120b; every answer passed its zod schema |
+| Islamic-Reels-Studio live test | Scripts via gpt-oss-120b, hooks via gpt-oss-20b, rows in `ai_usage` |
+| Shorts-Studio live test | A free model wrote a story that passed `validate()`; clip title via gpt-oss-20b |
+| 3D-Websites live test | Copy review caught the invented "Rated 4.9 by 2,000 customers"; draft listed facts to confirm |
+
+Fallback so far is **between models of one provider** (each Groq model has its own limit bucket). **Cross-provider
+fallback (Gemini ↔ Groq) is tested only with a fake provider until your Gemini key is connected.**
+
+### Model selection (`omniroute-host/bootstrap.mjs`, picked from each provider's live model list at every boot)
+| Tier (model name your apps send) | Used for | Order |
+|---|---|---|
+| `fast` | titles, hooks, metadata, short rewrites | Groq gpt-oss-20b → Gemini Flash-Lite → other Groq models → Gemini Flash |
+| `coding` | scripts, structured JSON, code, copy review | Gemini Flash → Groq gpt-oss-120b → Gemini Flash-Lite → Groq qwen3.8-27b → … |
+| `strong` | long stories, planning, hard reasoning | Gemini Flash → Groq gpt-oss-120b → Groq qwen3.8-27b → coding models |
+
+Each project maps its own tasks to these tiers and logs provider, model and tokens per call.
+
+### Checking usage, limits and remaining capacity
+`node omniroute-host/status.mjs` (with `OMNIROUTE_URL` and `INITIAL_PASSWORD`). It only reads, so it uses no
+quota. It shows requests, tokens, success rate and cost (24 h and 7 days), usage per model, models cooling down
+right now, the last failures with their reason (account ids removed), and remaining free capacity for **the
+providers you actually connected**. Each project also keeps its own usage log (`ai_usage` table,
+`ai_usage.jsonl`, `.omniroute-usage.jsonl`, cost records).
+
+## The "1.6 billion tokens" claim: checked
+**Short answer: you do not have 1.6B tokens. With Groq connected, you have about 24M documented free tokens a
+month, and in practice less, because per-minute and per-day limits bind first.**
+
+- **Where 1.6B came from.** OmniRoute's own docs (`docs/reference/FREE_TIERS.md`, audited 2026-11-23) say:
+  "Until this release, this page and the README said 1.62 billion free tokens a month. That was wrong. Four pools
+  carried 93% of it, and all four had changed at the provider." It was a sum over ~34 provider pools.
+- **Today's figures, same source** (confirmed from the live `/api/free-tier/summary` of our test server):
+  - ~11.7B: every catalog row added up, **94.5% from offers that no longer exist**. Marketing-style count.
+  - ~650M: the same sum, live offers only, but counting shared quotas several times.
+  - **~111M a month: the real catalog-wide figure**, each shared quota once. It needs a separate account at
+    about 26 providers, some with phone, Telegram, card or Chinese identity checks.
+- **Is it free?** The recurring quotas are free. Excluded from the figure: one-time signup credits (Cerebras: $5
+  once, needs a card, expires in 30 days), deposit boosts (OpenRouter needs a $10 top-up for its higher limit).
+  We will not use any of those without your approval.
+- **Expiry and restrictions.** Quotas reset per minute and per day; providers change them without notice (Google
+  cut Gemini free limits 50–80% in Dec 2025; Groq retired models in 2026; Mistral and Hugging Face dropped free API
+  access in Nov 2026). OmniRoute rates Gemini and Groq ToS "caution": Gemini's free tier is for developers building
+  with Google models, and **Groq forbids reselling or sharing API access**, so the Space key is for you only.
+- **What's usable for us:**
+  | Provider | Documented free quota | Measured / published limits |
+  |---|---|---|
+  | Groq | ~24M tokens/month (4 chat models × ~200K tokens/day) | per model ~8,000 tokens/min and ~100 requests/day, measured from live headers |
+  | Gemini (once connected) | no published token cap ("uncapped", not counted) | Flash family only; per-project requests/min and requests/day |
+  So with both, a realistic day is a few hundred requests of short to medium size, plenty for titles, hooks, metadata,
+  scripts and copy review; not enough for heavy agentic coding all day.
 
 ## Rules and risks you should know before using it
 1. **Provider terms are yours to keep.**
@@ -72,22 +123,8 @@ session, so installing here would not help you.
   `bootstrap.mjs` that rebuilds providers, combo and client key from Space Secrets at every boot (free Spaces wipe
   their disk), and the step-by-step guide [`SETUP-IPHONE.md`](omniroute-host/SETUP-IPHONE.md).
 
-**Tested here (real OmniRoute 3.8.55, real routing code):**
-| Test | Result |
-|---|---|
-| Server with `REQUIRE_API_KEY=true`: request with no key / wrong key | HTTP 401 both |
-| `bootstrap.mjs` on an empty server | Providers, combo `coding` and client key created in 8 s |
-| Run again (idempotence) | Nothing duplicated |
-| Fallback chain: Gemini with an invalid key → mock provider A answering 429 "quota exhausted" → mock provider B | Gemini rejected by Google's real API at boot ("Invalid API key") and disabled; A tried once, marked `quota_exhausted`; B answered. Requests 2–3 skipped A (cooldown). Call log shows combo step, client key and the provider that answered |
-| Streaming (`stream: true`) and Anthropic-format `/v1/messages` | Both fall back correctly |
-| Simulated free-host restart (data wiped, bootstrap re-run) | Same client key works again (HTTP 200) |
-
-**Not yet tested:**
-- A successful answer from a real free provider (needs your keys; the in-session key form was declined).
-- The Docker build on Hugging Face itself (no Docker here, and Docker Hub rate-limited this machine).
-
-So OmniRoute is **not "installed"** for you yet. The mechanism is proven; the live deployment is waiting on your
-Space and keys.
+Earlier mechanism tests (15 Dec, fake providers) also passed: idempotent bootstrap, streaming fallback, and the
+same client key working after a simulated free-host restart.
 
 ## Earlier options (need a computer)
 - **This session runs in Anthropic's cloud.** Its model can't be redirected: cloud environments refuse variables
@@ -113,3 +150,10 @@ Space and keys.
 6. Use it: normal `claude` while you have Claude quota; `omniroute launch claude` (or the profile) once you hit the
    limit.
 7. Verify with `omniroute test <provider>`, `omniroute quota` and a real coding task. Only then call it "installed".
+
+## What's left (needs you, ~10 minutes in Safari)
+1. Hugging Face account + write token → I create and upload the Space for you.
+2. A free Gemini key → added to this environment's Network secrets, and as a Space secret.
+3. Space secrets (`INITIAL_PASSWORD`, `CLIENT_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`).
+4. I then run every project's live test against the Space and test Gemini ↔ Groq fallback for real.
+Exact steps: [`omniroute-host/SETUP-IPHONE.md`](omniroute-host/SETUP-IPHONE.md).

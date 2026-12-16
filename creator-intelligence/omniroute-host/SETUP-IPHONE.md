@@ -1,55 +1,73 @@
-# OmniRoute from an iPhone only — setup guide
+# OmniRoute on your iPhone: setup (Safari only, about 10 minutes)
 
-What this gives you: your own OmniRoute server on a free Hugging Face Space, reachable from Safari, with one
-model name (`coding`) that falls back automatically across free-tier providers when one hits its limit.
+What you get: your own OmniRoute server on a free Hugging Face Space. All four projects (and any app that takes
+an OpenAI-compatible URL) send requests to it. It falls back automatically across free Gemini and Groq models
+when one hits its limit. It never touches the Claude app, Claude Code or your Claude Pro login.
 
-What it does **not** do: it does not change the Claude app or Claude Code, and it does not touch your Claude
-Pro login. Those always use Anthropic directly. OmniRoute is a separate, extra route for when Claude is used up.
+Nothing here costs money. Never paste a key into a chat, a GitHub file or a Space file: only into the secret
+fields named below.
 
-## 1. Get free provider keys (no card needed for these)
-Do at least two, so there is something to fall back to. Keep each key in your iPhone Passwords app.
-| Provider | Where | Notes |
+## Step 1: free provider keys (save each in the Passwords app)
+- **Groq** (you already have one): console.groq.com → **API Keys**.
+- **Gemini**: open **aistudio.google.com** → sign in with Google → **Get API key** → **Create API key** → copy.
+  Free tier, no card.
+
+## Step 2: let this Claude session use Gemini (for testing)
+In the Claude app: open this session's **environment settings** → **Network secrets** → **Add**:
+- Host: `generativelanguage.googleapis.com`
+- Type: Bearer token, value: your Gemini key.
+
+## Step 3: Hugging Face account and token
+1. **huggingface.co** → **Sign up** (free) → confirm your email.
+2. Profile picture → **Settings** → **Access Tokens** → **Create new token** → type **Write** → name
+   `claude-space` → **Create** → copy it.
+3. Tell me "HF token ready". A secure form appears in the Claude app; paste the token there (not in the chat).
+   With it I create the Space and upload `Dockerfile`, `README.md` and `bootstrap.mjs` for you. You can delete the
+   token afterwards (same page → **Delete**).
+
+## Step 4: Space secrets (only you can do this)
+Open the Space I created (`huggingface.co/spaces/<your-name>/<space-name>`) → **Settings** → **Variables and
+secrets** → **New secret**, four times:
+| Name | Value |
+|---|---|
+| `INITIAL_PASSWORD` | a long password (Passwords app → new strong password) for the dashboard |
+| `CLIENT_API_KEY` | `sk-` + 32 letters/digits (generate a password, remove symbols). Your apps use this |
+| `GEMINI_API_KEY` | the Gemini key |
+| `GROQ_API_KEY` | the Groq key |
+Then **Settings** → **Factory rebuild**. After a few minutes the **Logs** tab ends with `[bootstrap] done`.
+
+## Step 5: let this session test the Space
+Tell me "secrets done". A second secure form asks for your `CLIENT_API_KEY` for the Space address. I then run
+every project's live test against your Space and a real Gemini ↔ Groq fallback test, and report the results.
+
+## Using it
+- **Dashboard and chat**: open `https://<your-name>-<space-name>.hf.space` → Share → **Add to Home Screen**. Log in
+  with `INITIAL_PASSWORD`. **Playground → Chat**, model `fast`, `coding` or `strong`.
+- **Apps with an OpenAI-compatible setting**: base URL `https://<your-name>-<space-name>.hf.space/v1`, API key =
+  `CLIENT_API_KEY`, model `fast`, `coding` or `strong`.
+- **The projects**: set `OMNIROUTE_BASE_URL` to that `/v1` URL and `OMNIROUTE_API_KEY` to `CLIENT_API_KEY` in the
+  project's own secret settings (never in a committed file).
+- **Usage and limits**: dashboard **Logs** and **Analytics**, or `node omniroute-host/status.mjs`.
+
+## Models
+| Model name | For | Tries, in order |
 |---|---|---|
-| Google AI Studio (Gemini) | aistudio.google.com → Get API key | Free tier, daily limits |
-| Groq | console.groq.com → API Keys | Free tier, per-minute and daily limits |
-| Cerebras | cloud.cerebras.ai → API Keys | Free tier |
-| Mistral | console.mistral.ai → API Keys | Free "Experiment" plan needs phone verification |
-| NVIDIA | build.nvidia.com → Get API key | Free credits for testing |
-Limits change; each provider's own page is the source of truth. Free tiers may use your prompts to improve
-their models; read each provider's terms before sending private code.
+| `fast` | titles, hooks, metadata | Groq gpt-oss-20b → Gemini Flash-Lite → more Groq → Gemini Flash |
+| `coding` | scripts, JSON, code, copy review | Gemini Flash → Groq gpt-oss-120b → Gemini Flash-Lite → Groq qwen3.8-27b |
+| `strong` | long stories, planning | Gemini Flash → Groq gpt-oss-120b → Groq qwen3.8-27b → coding models |
+Picked from each provider's live model list at every boot, so retired models drop out by themselves.
 
-## 2. Create the Space (Safari)
-1. huggingface.co → sign up (free) → **New Space**.
-2. Name it, **SDK: Docker**, template **Blank**, hardware **CPU basic (free)**, visibility **Public** (see the note below).
-3. In the Space, **Files → Add file → Create new file**: create `Dockerfile`, `README.md` and `bootstrap.mjs`
-   with the exact contents of the files in this folder (copy each from GitHub in Safari).
-4. **Settings → Variables and secrets → New secret** for each of these:
-   - `INITIAL_PASSWORD`: a long dashboard password.
-   - `CLIENT_API_KEY`: `sk-` followed by 32 random letters/digits (Passwords app → generate, remove symbols).
-   - `GEMINI_API_KEY`, `GROQ_API_KEY`, … : the keys from step 1 (only the ones you have).
-5. The Space builds and starts (a few minutes). The log should end with `[bootstrap] done`.
+## Why Public, and what that exposes
+A Private Space demands a Hugging Face token on every request, which apps can't send alongside the OmniRoute key.
+Public shows only the three files (no secrets). Every API call needs `CLIENT_API_KEY` (tested: no key or a wrong
+key gets HTTP 401) and the dashboard needs your password. Use a non-obvious Space name. Groq's terms forbid
+sharing API access, so keep `CLIENT_API_KEY` to yourself.
 
-## 3. Use it from the iPhone
-- **Dashboard and chat:** open `https://<your-user>-<space-name>.hf.space` in Safari → Share → **Add to Home
-  Screen**. Log in with `INITIAL_PASSWORD`. Use **Playground → Chat**, model `coding`.
-
-**Why Public:** a Private Space demands a Hugging Face token on every request, which phone apps cannot send
-alongside the OmniRoute key. Public only exposes the three files (no secrets). Secrets stay private, every API
-call needs your `CLIENT_API_KEY` (tested: no key or a wrong key gets HTTP 401) and the dashboard needs your
-password. Anyone can see the Space exists; use a non-obvious name.
-- **Apps that accept an OpenAI-compatible endpoint:** base URL `https://<your-user>-<space-name>.hf.space/v1`,
-  API key = your `CLIENT_API_KEY`, model `coding`.
-- **Real coding in a repo, phone only:** GitHub Codespaces in Safari (free monthly allowance on personal
-  accounts) running a coding agent such as OpenCode or Aider pointed at the URL above. It works on a phone
-  screen but is cramped, and GitHub does not officially support phone browsers.
-
-## 4. Check fallback yourself
-Dashboard → **Combos → coding** shows the order. **Logs** shows, per request, which provider answered and why
-earlier ones were skipped (quota exhausted, invalid key, cooldown).
-
-## Limits and costs (honest)
-- Free CPU Spaces sleep after a period without visits and wipe their disk on restart. `bootstrap.mjs` rebuilds
-  providers, the `coding` combo and your client key on every boot, so nothing needs re-entering; usage history
-  is lost on restart.
-- Hugging Face, the providers and their quotas can change terms at any time. Nothing here is unlimited.
-- Never put a key in a file in the Space. Only use Secrets.
+## Limits (honest)
+- Groq free: per model about 8,000 tokens/min and 100 requests/day (measured). Gemini free: Flash models only,
+  per-minute and per-day request limits. Nothing is unlimited; "1.6B tokens" is not your allowance (see
+  `../OMNIROUTE.md`).
+- Free Spaces sleep when unused (first request after that takes a minute) and wipe their disk on restart.
+  `bootstrap.mjs` rebuilds everything from the secrets; usage history resets.
+- Optional extra keys (`CEREBRAS_API_KEY`, `NVIDIA_API_KEY`) are picked up if you add them, but Cerebras's credit
+  needs a card and expires, and NVIDIA is trial use only, so they are not needed.
