@@ -26,14 +26,14 @@ const PROVIDERS = {
 // provider's outage or daily limit never empties a tier. Models a provider no longer lists are skipped.
 const DEFAULT_TIERS = {
   fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash-lite", "cfai/@cf/zai-org/glm-4.7-flash", "cerebras/gpt-oss-120b",
-    "github/openai/gpt-4.1-mini", "groq/qwen/qwen3.8-27b", "openrouter/openai/gpt-oss-20b:free", "gemini/gemini-3.1-flash-lite",
+    "github/openai/gpt-4.1-mini", "groq/qwen/qwen3.8-27b", "openrouter/nvidia/nemotron-3.5-lightning:free", "gemini/gemini-3.1-flash-lite",
     "cfai/@cf/meta/llama-3.1-8b-instruct-fast", "gemini/gemini-flash-lite-latest"],
-  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/qwen/qwen3-coder:free",
+  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/z-ai/glm-5.3:free",
     "cerebras/gpt-oss-120b", "nvidia/qwen/qwen3-coder-480b-a35b-instruct", "gemini/gemini-3-flash-preview",
     "cfai/@cf/qwen/qwen2.5-coder-32b-instruct", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.5-flash-lite", "groq/openai/gpt-oss-20b"],
-  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/deepseek/deepseek-r1-0528:free",
+  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/z-ai/glm-5.3:free",
     "nvidia/deepseek-ai/deepseek-v3.1", "gemini/gemini-flash-latest", "gemini/gemini-3-flash-preview",
-    "cfai/@cf/meta/llama-3.3-70b-instruct-fp8-fast", "groq/qwen/qwen3.8-27b", "openrouter/openai/gpt-oss-120b:free", "groq/openai/gpt-oss-20b"],
+    "cfai/@cf/meta/llama-3.3-70b-instruct-fp8-fast", "groq/qwen/qwen3.8-27b", "openrouter/google/gemma-4-31b-it:free", "groq/openai/gpt-oss-20b"],
 };
 
 const MEASURED_LIMITS = {
@@ -312,6 +312,14 @@ async function handleStatus(env) {
     q("SELECT ts, tier, provider, model, status, error FROM calls WHERE ok = 0 ORDER BY ts DESC LIMIT 20"),
     q("SELECT target, until, reason FROM cooldowns WHERE until > ? ORDER BY until", now),
   ]);
+  let openrouterAccount = null;
+  if (env.OPENROUTER_API_KEY) {
+    try {
+      const r = await fetch("https://openrouter.ai/api/v1/key", { headers: { authorization: `Bearer ${env.OPENROUTER_API_KEY}` }, signal: AbortSignal.timeout(8000) });
+      const d = (await r.json()).data || {};
+      openrouterAccount = { usageUsd: d.usage, limitUsd: d.limit, isFreeTier: d.is_free_tier, rateLimit: d.rate_limit };
+    } catch { /* optional */ }
+  }
   const providers = Object.fromEntries(Object.entries(PROVIDERS).map(([k, p]) => [k, Boolean(env[p.key])]));
   return json({
     providersConfigured: providers,
@@ -320,6 +328,7 @@ async function handleStatus(env) {
     coolingDownNow: cool.map((c) => ({ target: c.target, secondsLeft: Math.round((c.until - now) / 1000), reason: c.reason })),
     recentFailures: fails.map((f) => ({ ...f, at: new Date(f.ts).toISOString(), ts: undefined })),
     estimatedCostUsd: 0,
+    openrouterAccount,
     limits: Object.fromEntries(Object.keys(providers).filter((k) => providers[k]).map((k) => [k, MEASURED_LIMITS[k]])),
     note: "Free tiers only. Capacity is bounded by each provider's per-minute and per-day limits; nothing here is unlimited.",
   });
