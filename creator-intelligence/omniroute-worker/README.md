@@ -16,3 +16,13 @@ serves the same endpoints and model names the four projects already use, so thei
   next model. Cooled-down models are skipped until they recover.
 - Secrets (dashboard only, never in files): `CLIENT_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`.
 - Deploy/update: `node deploy.mjs` with a Cloudflare API token ("Edit Cloudflare Workers" template).
+
+## Live verification (17 Dec 2026, deployed endpoint, real free-tier keys)
+15/15 router tests passed: no key → 401; Gemini (gemini-3.5-flash) and Groq (gpt-oss-20b) direct; `fast`, `coding`,
+`strong`; Anthropic `/v1/messages`; streaming; invalid model → clean 404; **real Groq 429 → Gemini answered**;
+**real Gemini failure → Groq answered** (inside the `coding` tier); cooled-down model skipped; recovery after the
+cooldown; `/status` usage tracking. All four projects' live tests passed through it (YouTube-Production 5/5,
+Islamic-Reels-Studio 4/4, Shorts-Studio 4/4, 3D-Websites 3/3).
+Note: Google retired gemini-2.5-flash/-lite for this key; tiers use the 3.x Flash models it accepts.
+`GET /v1/provider-models` lists what each provider currently offers. Python clients must send a User-Agent
+(Cloudflare blocks the default `Python-urllib` agent with error 1010).

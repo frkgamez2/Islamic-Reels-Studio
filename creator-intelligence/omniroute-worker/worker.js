@@ -18,9 +18,9 @@ const PROVIDERS = {
 // Free-tier models only (Gemini's free tier is the Flash family). Round-robin across providers, so one
 // provider's outage or daily limit never empties a tier. Models a provider no longer lists are skipped.
 const DEFAULT_TIERS = {
-  fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-2.5-flash-lite", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.1-flash-lite", "gemini/gemini-2.5-flash"],
-  coding: ["gemini/gemini-2.5-flash", "groq/openai/gpt-oss-120b", "gemini/gemini-3-flash-preview", "groq/qwen/qwen3.8-27b", "gemini/gemini-2.5-flash-lite", "groq/openai/gpt-oss-20b"],
-  strong: ["gemini/gemini-3-flash-preview", "groq/openai/gpt-oss-120b", "gemini/gemini-2.5-flash", "groq/qwen/qwen3.8-27b", "groq/openai/gpt-oss-20b", "gemini/gemini-2.5-flash-lite"],
+  fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash-lite", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.1-flash-lite", "gemini/gemini-flash-lite-latest"],
+  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "gemini/gemini-3-flash-preview", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.5-flash-lite", "groq/openai/gpt-oss-20b"],
+  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "gemini/gemini-flash-latest", "gemini/gemini-3-flash-preview", "groq/qwen/qwen3.8-27b", "groq/openai/gpt-oss-20b"],
 };
 
 const MEASURED_LIMITS = {
@@ -85,7 +85,8 @@ async function providerModels(env, provider) {
 async function resolveTargets(env, requested) {
   const name = String(requested || "coding");
   const tier = DEFAULT_TIERS[name] || env[`${name.toUpperCase()}_MODELS`] ? name : null;
-  const list = tier ? tierList(env, tier) : [name];
+  // A comma-separated list is an explicit fallback chain, e.g. "groq/openai/gpt-oss-20b,gemini/gemini-2.5-flash".
+  const list = tier ? tierList(env, tier) : name.split(",").map((x) => x.trim()).filter(Boolean);
   const out = [];
   for (const entry of list) {
     const i = entry.indexOf("/");
@@ -133,7 +134,9 @@ async function route(env, ctx, fmt, body) {
   }
   // Try models that are not cooling down first; if all are, try them anyway, soonest-recovering first.
   const ready = targets.filter((t) => !cooling.has(`${t.provider}/${t.model}`));
-  const order = ready.length ? ready : [...targets].sort((a, b) => cooling.get(`${a.provider}/${a.model}`) - cooling.get(`${b.provider}/${b.model}`));
+  // Cooling models stay in the chain as a last resort, soonest-recovering first.
+  const order = [...ready, ...targets.filter((t) => cooling.has(`${t.provider}/${t.model}`))
+    .sort((a, b) => cooling.get(`${a.provider}/${a.model}`) - cooling.get(`${b.provider}/${b.model}`))];
   const skipped = targets.length - ready.length;
 
   let last = null;
@@ -330,6 +333,11 @@ export default {
       if (req.method === "POST" && path === "/v1/messages") return await handleAnthropic(req, env, ctx);
       if (req.method === "GET" && path === "/v1/models") return await handleModels(env);
       if (req.method === "GET" && path === "/status") return await handleStatus(env);
+      if (req.method === "GET" && path === "/v1/provider-models") {
+        const out = {};
+        for (const p of Object.keys(PROVIDERS)) { const ids = await providerModels(env, p); out[p] = ids ? [...ids].sort() : null; }
+        return json(out);
+      }
       return json({ error: { message: "not found" } }, 404);
     } catch (e) {
       return json({ error: { message: `router error: ${redact(e.message)}`, type: "router_error" } }, 500);
