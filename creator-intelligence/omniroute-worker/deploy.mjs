@@ -31,7 +31,7 @@ form.append("worker.js", new Blob([code], { type: "application/javascript+module
 // Durable Object (SQLite) for logs and cooldowns: covered by the Workers Scripts permission, free plan.
 const meta = {
   main_module: "worker.js", compatibility_date: "2026-12-01",
-  bindings: [{ type: "durable_object_namespace", name: "STORE", class_name: "RouterStore" }],
+  bindings: [{ type: "durable_object_namespace", name: "STORE", class_name: "RouterStore" }, { type: "ai", name: "AI" }],
   keep_bindings: ["secret_text", "plain_text"],
 };
 async function upload(withMigration) {

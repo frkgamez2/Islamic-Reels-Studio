@@ -26,3 +26,16 @@ Islamic-Reels-Studio 4/4, Shorts-Studio 4/4, 3D-Websites 3/3).
 Note: Google retired gemini-2.5-flash/-lite for this key; tiers use the 3.x Flash models it accepts.
 `GET /v1/provider-models` lists what each provider currently offers. Python clients must send a User-Agent
 (Cloudflare blocks the default `Python-urllib` agent with error 1010).
+
+## Providers (17 Dec 2026)
+| Provider | Status | Free allowance | How to enable |
+|---|---|---|---|
+| Groq | **connected, live-tested** | per model ~8K tokens/min, ~100 req/day | secret `GROQ_API_KEY` |
+| Gemini | **connected, live-tested** | Flash family; per-minute/day request limits | secret `GEMINI_API_KEY` |
+| Cloudflare Workers AI | **connected, live-tested** (glm-4.7-flash, qwen2.5-coder-32b, llama-3.3-70b, llama-3.1-8b; streaming) | 10,000 Neurons/day, no key | built in (AI binding) |
+| OpenRouter `:free` models | ready, needs key | ~50 req/day without a deposit | secret `OPENROUTER_API_KEY` |
+| GitHub Models | ready, needs token | low per-model daily limits | secret `GITHUB_MODELS_TOKEN` (fine-grained PAT, Models: read) |
+| NVIDIA NIM | ready, needs key | trial credits, trial-use terms | secret `NVIDIA_API_KEY` |
+| Cerebras | ready, needs key | check current free tier | secret `CEREBRAS_API_KEY` |
+A provider without its secret is skipped automatically. Live fallback into Workers AI verified
+(groq bad model → gemini bad model → cfai answered).

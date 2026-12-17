@@ -13,14 +13,27 @@
 const PROVIDERS = {
   gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai", key: "GEMINI_API_KEY" },
   groq: { url: "https://api.groq.com/openai/v1", key: "GROQ_API_KEY" },
+  // Cloudflare Workers AI through the Worker's own AI binding: free daily allowance, no extra key.
+  cfai: { binding: true, key: "AI" },
+  // Optional free tiers: each is used only once its secret is added in the Cloudflare dashboard.
+  openrouter: { url: "https://openrouter.ai/api/v1", key: "OPENROUTER_API_KEY" },
+  github: { url: "https://models.github.ai/inference", key: "GITHUB_MODELS_TOKEN" },
+  nvidia: { url: "https://integrate.api.nvidia.com/v1", key: "NVIDIA_API_KEY" },
+  cerebras: { url: "https://api.cerebras.ai/v1", key: "CEREBRAS_API_KEY" },
 };
 
 // Free-tier models only (Gemini's free tier is the Flash family). Round-robin across providers, so one
 // provider's outage or daily limit never empties a tier. Models a provider no longer lists are skipped.
 const DEFAULT_TIERS = {
-  fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash-lite", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.1-flash-lite", "gemini/gemini-flash-lite-latest"],
-  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "gemini/gemini-3-flash-preview", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.5-flash-lite", "groq/openai/gpt-oss-20b"],
-  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "gemini/gemini-flash-latest", "gemini/gemini-3-flash-preview", "groq/qwen/qwen3.8-27b", "groq/openai/gpt-oss-20b"],
+  fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash-lite", "cfai/@cf/zai-org/glm-4.7-flash", "cerebras/gpt-oss-120b",
+    "github/openai/gpt-4.1-mini", "groq/qwen/qwen3.8-27b", "openrouter/openai/gpt-oss-20b:free", "gemini/gemini-3.1-flash-lite",
+    "cfai/@cf/meta/llama-3.1-8b-instruct-fast", "gemini/gemini-flash-lite-latest"],
+  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/qwen/qwen3-coder:free",
+    "cerebras/gpt-oss-120b", "nvidia/qwen/qwen3-coder-480b-a35b-instruct", "gemini/gemini-3-flash-preview",
+    "cfai/@cf/qwen/qwen2.5-coder-32b-instruct", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.5-flash-lite", "groq/openai/gpt-oss-20b"],
+  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/deepseek/deepseek-r1-0528:free",
+    "nvidia/deepseek-ai/deepseek-v3.1", "gemini/gemini-flash-latest", "gemini/gemini-3-flash-preview",
+    "cfai/@cf/meta/llama-3.3-70b-instruct-fp8-fast", "groq/qwen/qwen3.8-27b", "openrouter/openai/gpt-oss-120b:free", "groq/openai/gpt-oss-20b"],
 };
 
 const MEASURED_LIMITS = {
@@ -71,6 +84,7 @@ async function providerModels(env, provider) {
   if (c && Date.now() - c.at < MODEL_LIST_TTL_MS) return c.ids;
   const p = PROVIDERS[provider];
   if (!env[p.key]) return new Set();
+  if (p.binding || provider === "github") return null; // no OpenAI-style model list: don't filter
   try {
     const r = await fetch(`${p.url}/models`, { headers: { authorization: `Bearer ${env[p.key]}` }, signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return null; // unknown: don't filter
@@ -120,6 +134,28 @@ function cooldownFor(status, text, headers) {
 const shouldFallBack = (status) => status === 0 || status === 400 || status === 401 || status === 403 || status === 404
   || status === 408 || status === 409 || status === 413 || status === 422 || status === 429 || status >= 500;
 
+// Workers AI via the binding, wrapped as an OpenAI chat completion (or one-chunk SSE stream).
+async function workersAI(env, b) {
+  const input = { messages: b.messages, max_tokens: b.max_tokens || 1024 };
+  if (b.temperature != null) input.temperature = b.temperature;
+  if (b.response_format?.type === "json_object") input.response_format = { type: "json_object" };
+  let out;
+  try { out = await env.AI.run(b.model, input); } catch (e) {
+    const m = String(e.message || e);
+    const status = /neuron|limit|quota|capacity|429/i.test(m) ? 429 : /not found|no such model|5007/i.test(m) ? 404 : 502;
+    return new Response(JSON.stringify({ error: { message: m } }), { status });
+  }
+  let text = out?.response ?? out?.choices?.[0]?.message?.content ?? "";
+  if (typeof text !== "string") text = JSON.stringify(text);
+  const usage = { prompt_tokens: out?.usage?.prompt_tokens ?? null, completion_tokens: out?.usage?.completion_tokens ?? null };
+  const id = `cfai-${crypto.randomUUID()}`, created = Math.floor(Date.now() / 1000);
+  if (b.stream) {
+    const chunk = { id, object: "chat.completion.chunk", created, model: b.model, choices: [{ index: 0, delta: { role: "assistant", content: text }, finish_reason: "stop" }], usage };
+    return new Response(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`, { status: 200, headers: { "content-type": "text/event-stream" } });
+  }
+  return Response.json({ id, object: "chat.completion", created, model: b.model, choices: [{ index: 0, message: { role: "assistant", content: text }, finish_reason: "stop" }], usage });
+}
+
 // Call the chain. Returns { res, target, attempts, upstreamJson } or a final error response.
 async function route(env, ctx, fmt, body) {
   await ensureSchema(env);
@@ -147,7 +183,7 @@ async function route(env, ctx, fmt, body) {
     const upstream = { ...body, model: t.model };
     let status = 0, text = "", res = null;
     try {
-      res = await fetch(`${p.url}/chat/completions`, {
+      res = p.binding ? await workersAI(env, upstream) : await fetch(`${p.url}/chat/completions`, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}` },
         body: JSON.stringify(upstream),
