@@ -34,7 +34,7 @@ Note: Google retired gemini-2.5-flash/-lite for this key; tiers use the 3.x Flas
 | Gemini | **connected, live-tested** | Flash family; per-minute/day request limits | secret `GEMINI_API_KEY` |
 | Cloudflare Workers AI | **connected, live-tested** (glm-4.7-flash, qwen2.5-coder-32b, llama-3.3-70b, llama-3.1-8b; streaming) | 10,000 Neurons/day, no key | built in (AI binding) |
 | OpenRouter `:free` models | **connected, live-tested** (glm-5.3:free, nemotron-3.5-lightning:free; streaming; fallback). Account: $0 usage, $0 limit, free tier (shown in `/status`) | ~50 req/day without a deposit | secret `OPENROUTER_API_KEY` |
-| GitHub Models | ready, needs token | low per-model daily limits | secret `GITHUB_MODELS_TOKEN` (fine-grained PAT, Models: read) |
+| GitHub Models | **token added, not working from Cloudflare**: every chat call returns plain-text "OK" (even with documented headers). Kept out of tiers; fallback handles it | low per-model daily limits | secret `GITHUB_MODELS_TOKEN` |
 | NVIDIA NIM | ready, needs key | trial credits, trial-use terms | secret `NVIDIA_API_KEY` |
 | Cerebras | ready, needs key | check current free tier | secret `CEREBRAS_API_KEY` |
 A provider without its secret is skipped automatically. Live fallback into Workers AI verified

@@ -17,21 +17,23 @@ const PROVIDERS = {
   cfai: { binding: true, key: "AI" },
   // Optional free tiers: each is used only once its secret is added in the Cloudflare dashboard.
   openrouter: { url: "https://openrouter.ai/api/v1", key: "OPENROUTER_API_KEY" },
-  github: { url: "https://models.github.ai/inference", key: "GITHUB_MODELS_TOKEN" },
+  github: { url: "https://models.github.ai/inference", key: "GITHUB_MODELS_TOKEN", headers: { accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" } },
   nvidia: { url: "https://integrate.api.nvidia.com/v1", key: "NVIDIA_API_KEY" },
   cerebras: { url: "https://api.cerebras.ai/v1", key: "CEREBRAS_API_KEY" },
 };
 
 // Free-tier models only (Gemini's free tier is the Flash family). Round-robin across providers, so one
 // provider's outage or daily limit never empties a tier. Models a provider no longer lists are skipped.
+// GitHub Models is excluded from the tiers: from Cloudflare Workers it answers every chat request with a plain-text
+// "OK" (tested 18 Dec 2026). Call it explicitly as github/<model> to re-test.
 const DEFAULT_TIERS = {
   fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash-lite", "cfai/@cf/zai-org/glm-4.7-flash", "cerebras/gpt-oss-120b",
-    "github/openai/gpt-4.1-mini", "groq/qwen/qwen3.8-27b", "openrouter/nvidia/nemotron-3.5-lightning:free", "gemini/gemini-3.1-flash-lite",
+    "groq/qwen/qwen3.8-27b", "openrouter/nvidia/nemotron-3.5-lightning:free", "gemini/gemini-3.1-flash-lite",
     "cfai/@cf/meta/llama-3.1-8b-instruct-fast", "gemini/gemini-flash-lite-latest"],
-  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/z-ai/glm-5.3:free",
+  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "openrouter/z-ai/glm-5.3:free",
     "cerebras/gpt-oss-120b", "nvidia/qwen/qwen3-coder-480b-a35b-instruct", "gemini/gemini-3-flash-preview",
     "cfai/@cf/qwen/qwen2.5-coder-32b-instruct", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.5-flash-lite", "groq/openai/gpt-oss-20b"],
-  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "github/openai/gpt-4.1", "openrouter/z-ai/glm-5.3:free",
+  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "openrouter/z-ai/glm-5.3:free",
     "nvidia/deepseek-ai/deepseek-v3.1", "gemini/gemini-flash-latest", "gemini/gemini-3-flash-preview",
     "cfai/@cf/meta/llama-3.3-70b-instruct-fp8-fast", "groq/qwen/qwen3.8-27b", "openrouter/google/gemma-4-31b-it:free", "groq/openai/gpt-oss-20b"],
 };
@@ -84,7 +86,16 @@ async function providerModels(env, provider) {
   if (c && Date.now() - c.at < MODEL_LIST_TTL_MS) return c.ids;
   const p = PROVIDERS[provider];
   if (!env[p.key]) return new Set();
-  if (p.binding || provider === "github") return null; // no OpenAI-style model list: don't filter
+  if (p.binding) return null; // no OpenAI-style model list: don't filter
+  if (provider === "github") {
+    try {
+      const r = await fetch("https://models.github.ai/catalog/models", { headers: { authorization: `Bearer ${env[p.key]}`, accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(10_000) });
+      if (!r.ok) return null;
+      const ids = new Set((await r.json()).map((m) => m.id));
+      modelCache[provider] = { at: Date.now(), ids };
+      return ids;
+    } catch { return null; }
+  }
   try {
     const r = await fetch(`${p.url}/models`, { headers: { authorization: `Bearer ${env[p.key]}` }, signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return null; // unknown: don't filter
@@ -185,13 +196,23 @@ async function route(env, ctx, fmt, body) {
     try {
       res = p.binding ? await workersAI(env, upstream) : await fetch(`${p.url}/chat/completions`, {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}` },
+        headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}`, ...(p.headers || {}) },
         body: JSON.stringify(upstream),
         signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
       });
       status = res.status;
     } catch (e) { text = `network: ${e.message}`; }
 
+    // A success status with a non-JSON body (seen from GitHub Models) counts as a failed attempt.
+    if (res && res.ok && !body.stream) {
+      const raw = await res.text();
+      try { JSON.parse(raw); res = new Response(raw, { status: res.status, headers: res.headers }); }
+      catch {
+        const ct = res.headers.get("content-type") || "?";
+        res = new Response(`non-JSON success (${ct}): ${raw.slice(0, 200)}`, { status: 502 });
+        status = 502;
+      }
+    }
     if (res && res.ok) {
       const log = { fmt, tier, provider: t.provider, model: t.model, status, ok: 1, latency: Date.now() - started, attempt: i + 1 };
       trail.push(`${id}:${status}`);
