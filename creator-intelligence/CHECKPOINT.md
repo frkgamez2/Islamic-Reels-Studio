@@ -17,3 +17,14 @@ added as an OpenAI-compatible provider.
 2. Shorts-Studio: hook scoring via router `fast` tier, caption timing check, approval-queue UI review.
 3. YouTube-Production: script fact-check pass via `strong` tier, thumbnail/title A/B packaging review.
 4. Optional providers: GitHub Models (token saved, returns unusable replies from Workers); Cerebras skipped (card).
+
+## Update 18 Dec 2026 (Master Mission 2)
+- `ai-code` wrapper **verified**: fixed a failing test, tests passed, committed; refuses to run on main/master.
+- **Independent agent on GitHub Actions** (`coding-agent/github-workflow/ai-agent.yml`, installed in Shorts-Studio,
+  YouTube-Production, Islamic-Reels-Studio): edit `.agent/task.md` on the working branch from the GitHub app → Aider runs on
+  free router models, runs tests, commits to the same branch, appends `.agent/history.md` (memory). Needs repo secret
+  `OMNIROUTE_API_KEY` (cannot be set from this session: Actions API blocked). **Not yet run** (no secret yet).
+- Cross-provider fallback observed live during reference analysis: gemini ERR → openrouter 429 → groq 200.
+- Reference register for 20 new Instagram links: REFERENCES-REGISTER-2.md (captions only, videos not watched).
+- 3D-Websites intentionally not changed this round (owner asked for no changes while PR #1 is open).
+- Blocked: vidIQ (no vidIQ connector in this session); Actions secrets (proxy blocks Actions API).
