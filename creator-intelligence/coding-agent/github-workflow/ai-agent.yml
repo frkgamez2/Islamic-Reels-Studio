@@ -23,8 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, ref: "${{ github.ref_name }}" }
-      - name: Check secret
-        run: '[ -n "$OMNIROUTE_API_KEY" ] || { echo "::error::Add repo secret OMNIROUTE_API_KEY"; exit 1; }'
+      - name: Preflight (secret present, router reachable; the key is never printed)
+        run: |
+          [ -n "$OMNIROUTE_API_KEY" ] || { echo "::error::Add repo secret OMNIROUTE_API_KEY"; exit 1; }
+          [ -s .agent/task.md ] || { echo "::error::.agent/task.md is empty"; exit 1; }
+          curl -fsS --max-time 15 "${OMNIROUTE_BASE_URL%/v1}/health" > /dev/null || { echo "::error::router unreachable"; exit 1; }
       - name: Install Aider and project dependencies
         run: |
           pip install -q uv && uv tool install -q --python 3.12 aider-chat && echo "$HOME/.local/bin" >> "$GITHUB_PATH"

@@ -1,4 +1,12 @@
-# Instagram reference register (all links, 19 Dec 2026)
+# Instagram reference register (all links, updated 19 Dec 2026)
+
+**Why 26 rows, not 22.** The 22 collected on 18 Dec were 20 new links plus 2 carousels already covered (DgNd6ydkU1I, Dgxk0t1k1R7,
+so not repeated here). This register adds the 6 earlier reels from REFERENCES.md, re-watched for their audio, which the first
+pass never assessed: 20 + 6 = 26.
+**Final status of every link you sent (30 unique):** 18 videos fully watched (audio transcript + frames). 4 carousels/images
+partly seen (first 1–2 slides; the public embed shows no more). 4 reels inaccessible (embed disables playback, caption only):
+DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1. 4 covered in REFERENCES.md (DgNd6ydkU1I, Dgxk0t1k1R7, DgVW9IukYda fully;
+DgqWmB1kxBq partial). To finish the 4 inaccessible reels, a screen recording of each is needed.
 
 **Reconciliation.** You listed 30 links across Dec 15–19. The Dec 14–15 analysis (REFERENCES.md) covered 10 items: 9 of your list plus
 DgVW9IukYda. It reviewed visuals only, with no audio. On 19 Dec every link was re-fetched. **18 videos were watched:** downloaded, full audio
@@ -17,17 +25,17 @@ DgNd6ydkU1I, Dgxk0t1k1R7, DgqWmB1kxBq and DgVW9IukYda are carousels/posts covere
 | DgL4IsIu-YO | @darveloff | caption only (no video in embed) | - | Claude | Use a Claude skill to execute scriptwriting, voice recording, scene animation, and video rendering via code. |
 | DgZmaH7iKml | @ux.robin | video 6.0s, transcript 0 chars, 8 frames | demo shown | Claude, Codex, Lovable | Use these aesthetic-focused prompts to generate high-fidelity UI mockups for 3D website landing pages before development. |
 | Dgt3Ed8tHuN | @benkimball.ai | video 56.9s, transcript 1333 chars, 8 frames | claims only | Claude, Claude Code, GitHub (video-to-skill repo) | Build an AI agent skill that parses long-form tutorial transcripts to automatically extract and format reusable coding patterns. |
-| DgkT91bE1ul | @agenticbypunit | caption only (no video in embed) | - | Claude Code | Use Claude Code plugins to optimize AI coding workflows. |
+| DgkT91bE1ul | @? | carousel/image: 8 slides fetched, 1 relevant | - | Claude, Claude Code, GitHub | Introductory slide listing 25 best Claude Code plugins by Punit Gupta that make Claude 10x better. |
 | Df6eD4Qo10R | @tiberiu.ai | caption only (no video in embed) | - | Claude Code, Graphify, GitHub, FastAPI | Run Graphify to map codebases locally once so Claude Code reads the map instead of raw files. |
 | Dgm0Y4iC3OM | @biswash.ai | video 41.8s, transcript 773 chars, 8 frames | demo shown | Claude, find-skills, Vercel, Claude Code | Use the find-skills directory to identify and integrate specific MCP skills into the project's internal coding agent to automate repetitive repository tasks. |
 | DgKlzubI_6J | @maxjohnscn | caption only (no video in embed) | - | Claude, Superpowers, Context7, Caveman | Add Superpowers for pre-code planning, Context7 for up-to-date documentation, and Caveman for token reduction in Claude. |
 | DZfrJJguRhM | @benkimball.ai | video 36.4s, transcript 802 chars, 8 frames | demo shown | Claude Code, GitHub, UI UX Pro Max skill, 21st.dev, Model Context Protocol (MCP) | Integrate the UI UX Pro Max skill into the coding agent's system prompt to ensure all generated landing pages utilize professional design palettes and glassmorphism effects. |
 | DewmsCTtljp | @textura.us | video 22.4s, transcript 402 chars, 8 frames | demo shown | textura.us, getlayers.ai, Claude, Obsidian | Integrate the textura.us library prompts into the dev workflow to standardize premium UI outputs for client sites. |
-| Dg2hLhAmGi2 | @alamin.8020ai | caption only (no video in embed) | - | - | none |
-| DhBEbsItoAn | @leadgenman | caption only (no video in embed) | - | HyperFrames | Apply HyperFrames to cut filler words and create short clips automatically. |
+| Dg2hLhAmGi2 | @? | carousel/image: 2 slides fetched, 1 relevant | - |  | The carousel introduces 60 tools, plugins, connectors, and resources to install in Claude to improve productivity and au |
+| DhBEbsItoAn | @? | carousel/image: 3 slides fetched, 2 relevant | - | heygen-com/hyperframes, OpenMontageInc/OpenMontage, browser-use/video-use, lemomo-ai/lemo-opuscar, V | A curated list of ten popular open-source GitHub repositories and skills for video editing, led by heygen-com/hyperframe |
 | DhCtH-FIiB1 | @vedantrele | caption only (no video in embed) | - | - | pending |
 | Dg5csckvaOk | @masudabidin | video 24.3s, transcript 319 chars, 8 frames | demo shown | Claude, Claude Code, Windows, Node.js, ffmpeg | Integrate ffmpeg and Node.js for automated video assembly from AI-generated 3D assets. |
-| DgP9J2aE5H6 | @imaanhidayah | caption only (no video in embed) | - | Claude AI | DM "START" to receive AI workflow or video creation service. |
+| DgP9J2aE5H6 | @? | carousel/image: 8 slides fetched, 1 relevant | - | Claude AI | Tutorial on how to create Islamic animations using Claude AI with free tools and no editing skills. |
 | DfkSMrXS0l7 | @? | video 16.4s, transcript 293 chars, 8 frames | demo shown | Higgsfield, Freefield, GitHub, ComfyUI | Implement a 'no-subscription' comparison graphic when showcasing open-source AI alternatives to paid tools. |
 | DeuHGI5iRW9 | @? | video 50.5s, transcript 1158 chars, 8 frames | demo shown | Claude Code, SuperClip repo, YouTube, localhost:3000 | Clone and test the SuperClip repository to automate the identification of viral segments for our internal podcast clipping workflow. |
 | DfsPYGvCQ3N | @? | video 32.7s, transcript 648 chars, 8 frames | promo/DM bait | Claude, Instagram Insights, content skills | Build a diagnostic prompt for the agent that takes retention CSV data and returns specific 're-hook' timestamps. |

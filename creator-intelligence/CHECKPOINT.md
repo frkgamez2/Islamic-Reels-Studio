@@ -36,3 +36,11 @@ phone for / and /demos/greenline; ai-code re-verified with test override; Action
 `test:` override). 18 reference videos watched (Whisper transcript + Gemini frames); register rewritten.
 Still blocked: Actions run needs repo secret OMNIROUTE_API_KEY (this session cannot set Actions secrets or read runs);
 vidIQ has no connector in this session.
+
+## Update 19 Dec 2026 (round 2)
+- 3D-Websites Greenline: warmer low sun, stronger contrast, deeper haze, eased hero scrim; gate PASS desktop+phone (06cd311).
+  Studio hero verified fine (gate's black frame = intro fade timing).
+- Agent workflow: preflight (secret, task file, router /health), actionlint clean, run step simulated locally end-to-end (key not in
+  commits). Safest first task: coding-agent/FIRST-TASK.md.
+- References reconciled (26 vs 22 explained); 4 carousels partly seen; 4 reels inaccessible (listed in register).
+- HyperFrames evaluated, not integrated (duplicates Remotion). vidIQ connector exists in the directory; owner must connect it.
