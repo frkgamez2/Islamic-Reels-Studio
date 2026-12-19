@@ -1,6 +1,7 @@
 # Independent coding agent on GitHub Actions: Aider + the free creator AI router. Runs without Claude or a computer.
 # Trigger from an iPhone: edit .agent/task.md on a working branch (github.com → file → pencil → Commit changes).
-#   task.md format:  first line optional "tier: fast|coding|strong", optional "files: a.py b.ts", then the task.
+#   task.md format: optional lines "tier: fast|coding|strong", "files: a.py b.ts", "test: <command>" (use "test: none"
+#   to skip tests, e.g. when they need a database), then the task in plain words.
 # The agent edits, runs the repo's tests, fixes failures, commits to the SAME branch and appends a log to
 # .agent/history.md (persistent memory). It never touches main. Cancel a run: Actions tab → run → Cancel.
 # Needs repo secret OMNIROUTE_API_KEY (router client key). Free: GitHub Actions minutes on the free plan, $0 router.
@@ -21,12 +22,12 @@ jobs:
       OMNIROUTE_API_KEY: ${{ secrets.OMNIROUTE_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, ref: "${{ github.ref_name }}" }
       - name: Check secret
         run: '[ -n "$OMNIROUTE_API_KEY" ] || { echo "::error::Add repo secret OMNIROUTE_API_KEY"; exit 1; }'
       - name: Install Aider and project dependencies
         run: |
-          pip install -q uv && uv tool install -q --python 3.12 aider-chat
+          pip install -q uv && uv tool install -q --python 3.12 aider-chat && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --silent || true; fi
           if [ -f pyproject.toml ]; then pip install -q -e ".[dev]" || pip install -q -e . || true; fi
       - name: Run task
@@ -34,7 +35,8 @@ jobs:
           git config user.name "ai-agent"; git config user.email "ai-agent@users.noreply.github.com"
           tier=$(sed -n 's/^tier:[[:space:]]*//p' .agent/task.md | head -1); tier=${tier:-coding}
           files=$(sed -n 's/^files:[[:space:]]*//p' .agent/task.md | head -1)
-          task=$(grep -v -E '^(tier|files):' .agent/task.md)
+          export AI_CODE_TEST_CMD=$(sed -n 's/^test:[[:space:]]*//p' .agent/task.md | head -1)
+          task=$(grep -v -E '^(tier|files|test):' .agent/task.md)
           start=$(git rev-parse HEAD)
           set +e
           creator-intelligence/coding-agent/ai-code "$tier" "$task" $files --yes-always --no-pretty --no-stream 2>&1 | tee /tmp/run.log
