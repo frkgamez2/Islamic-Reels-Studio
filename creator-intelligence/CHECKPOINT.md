@@ -28,3 +28,11 @@ added as an OpenAI-compatible provider.
 - Reference register for 20 new Instagram links: REFERENCES-REGISTER-2.md (captions only, videos not watched).
 - 3D-Websites intentionally not changed this round (owner asked for no changes while PR #1 is open).
 - Blocked: vidIQ (no vidIQ connector in this session); Actions secrets (proxy blocks Actions API).
+
+## Update 19 Dec 2026
+Completed and tested: Shorts caption readability QC (283 passed); Shorts retention drop-off module (tests pass);
+YouTube narration long-sentence QC (180 passed, tsc clean); 3D-Websites production build + delivery gate PASS on desktop and
+phone for / and /demos/greenline; ai-code re-verified with test override; Actions workflow hardened (branch checkout, PATH,
+`test:` override). 18 reference videos watched (Whisper transcript + Gemini frames); register rewritten.
+Still blocked: Actions run needs repo secret OMNIROUTE_API_KEY (this session cannot set Actions secrets or read runs);
+vidIQ has no connector in this session.

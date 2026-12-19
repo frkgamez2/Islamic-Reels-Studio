@@ -1,37 +1,53 @@
-# Instagram reference register (second batch, 18 Dec 2026)
+# Instagram reference register (all links, 19 Dec 2026)
 
-**How examined:** each post's public embed page (`/p/<id>/embed/captioned/`) gave the owner and full caption. A free model on the
-creator router (Gemini, with fallback to Groq) extracted the topic, the tools named and one takeaway, using caption facts only.
-**Videos were NOT watched in this batch.** Visuals, audio and on-screen demos are unassessed. The first ten references were examined
-frame by frame earlier (see REFERENCES.md). DgNd6ydkU1I and Dgxk0t1k1R7 were also covered there.
+**Reconciliation.** You listed 30 links across Dec 15–19. The Dec 14–15 analysis (REFERENCES.md) covered 10 items: 9 of your list plus
+DgVW9IukYda. It reviewed visuals only, with no audio. On 19 Dec every link was re-fetched. **18 videos were watched:** downloaded, full audio
+transcribed with Groq Whisper (free), 8 evenly spaced frames analysed with Gemini vision together with the transcript and caption.
+**8 links** expose no video through the public embed (carousels, or reels with the embed video disabled): caption only, marked below.
+DgNd6ydkU1I, Dgxk0t1k1R7, DgqWmB1kxBq and DgVW9IukYda are carousels/posts covered in REFERENCES.md.
 
-| ID | Owner | Topic | Tools named | Project | Verdict | Takeaway |
-|---|---|---|---|---|---|---|
-| DfS0VWCCjNr | @cookin.code | AI hack offer for Instagram reels | - | none | skip | none |
-| Dg8FK_hIf0u | @ghostless.ai | Using local Wan 2.2 with Claude for controlled video shots | Claude, Higgsfield, Wan 2.2 | YouTube-Production | evaluate | Plug Wan 2.2 into Claude to prompt camera angles, lighting, and movement specs locally. |
-| DgvJia0CJHx | @aiagently | Resource list of 100 tools to install in Claude | Claude | creator-intelligence | skip | none |
-| Dfzd8TCsJaV | @skipthesub | Four repositories for automated video creation using Claude | Claude, HyperFrames, GSAP skills, Blender MCP, Video Shotcraft | YouTube-Production | apply | Use HyperFrames, GSAP skills, Blender MCP, and Video Shotcraft with Claude to automate video creation. |
-| De5dsuzDx6X | @jesserurka | Making animated explainer videos using Claude skills and Fish Audio | Claude, Fish Audio, Drama 3 | YouTube-Production | evaluate | Pair Claude skills with Fish Audio Drama 3 API to generate voiceovers for animated explainers. |
-| DgL4IsIu-YO | @darveloff | Building automated coded reels using a single Claude skill | Claude | Shorts-Studio | evaluate | Use a Claude skill to execute scriptwriting, voice recording, scene animation, and video rendering via code. |
-| DgZmaH7iKml | @ux.robin | 100+ premium AI website prompts for web design tools | Claude, Codex, Lovable | 3D-Websites | evaluate | Paste premade AI website prompts into tools like Claude or Lovable instead of starting from scratch. |
-| Dgt3Ed8tHuN | @benkimball.ai | Converting YouTube tutorials into reusable skills with Claude Code | Claude Code, GitHub | creator-intelligence | evaluate | Use a free GitHub repository to let Claude Code watch YouTube videos and generate reusable skills. |
-| DgkT91bE1ul | @agenticbypunit | 25 free Claude Code plugins to upgrade coding workflows | Claude Code | creator-intelligence | evaluate | Use Claude Code plugins to optimize AI coding workflows. |
-| Df6eD4Qo10R | @tiberiu.ai | Using Graphify to map codebases and save Claude Code tokens | Claude Code, Graphify, GitHub, FastAPI | creator-intelligence | apply | Run Graphify to map codebases locally once so Claude Code reads the map instead of raw files. |
-| Dgm0Y4iC3OM | @biswash.ai | Finding and installing Claude skills automatically with Vercel find-skills | find-skills, Vercel, Claude | creator-intelligence | apply | Install Vercel's find-skills to search thousands of skills and auto-install the best match for your task. |
-| DgKlzubI_6J | @maxjohnscn | Improving Claude workflows using Superpowers, Context7, and Caveman plugins | Claude, Superpowers, Context7, Caveman | creator-intelligence | apply | Add Superpowers for pre-code planning, Context7 for up-to-date documentation, and Caveman for token reduction in Claude. |
-| DZfrJJguRhM | @benkimball.ai | Claude Code builds full website instantly | Claude Code | 3D-Websites | apply | Run Claude Code to generate an entire website in seconds. |
-| DewmsCTtljp | @textura.us | Refined prompts yield premium 3D website frameworks | Claude Code | 3D-Websites | apply | Use strict filtered prompts to receive ready 3D framework, then fine‑tune. |
-| Dg2hLhAmGi2 | @alamin.8020ai | List of 60 Claude tools and resources | - | none | skip | none |
-| DhBEbsItoAn | @leadgenman | Top 10 Claude Code video skills, including HyperFrames | HyperFrames | Shorts-Studio | apply | Apply HyperFrames to cut filler words and create short clips automatically. |
-| DhCtH-FIiB1 | @vedantrele | caption fetched, model analysis missing | - | - | pending | Caption starts: vedantrele 📌 Is this even real? Get 9B+ free token for Claude! Comment below anything & I will share a detailed guide in |
-| Dg5csckvaOk | @masudabidin | Claude generates Islamic reels from plain English | Claude | Shorts-Studio | apply | Prompt Claude with a skill to auto‑write, build 3D reel, and source claims. |
-| DgP9J2aE5H6 | @imaanhidayah | Islamic animations with Claude AI | Claude AI | creator-intelligence | apply | DM "START" to receive AI workflow or video creation service. |
-| DhCgPjEy7u_ | @reelsuniai | Free open-source Instagram Agent Skill for Claude | Instagram Agent Skill, Claude | creator-intelligence | apply | Use the Instagram Agent Skill to auto-generate reels, captions, and profile scores. |
-| DgNd6ydkU1I | @razvanpb | Free AI training offer with disclaimer | - | none | skip | none |
-| Dgxk0t1k1R7 | @innovation | Claude prompts for YouTube channel growth | Claude | YouTube-Production | apply | Request the 7 Claude prompts to automate niche research, scripting, and title creation. |
+| ID | Owner | Examined | Credibility | Tools shown/named | Useful takeaway |
+|---|---|---|---|---|---|
+| DhCgPjEy7u_ | @reelsuniai | video 26.2s, transcript 559 chars, 8 frames | demo shown | Claude, GitHub, Instagram Agent Skill | Integrate a viral research skill that scrapes top-performing niche posts and automatically formats them into actionable script templates. |
+| DfS0VWCCjNr | @cookin.code | video 30.3s, transcript 575 chars, 8 frames | promo/DM bait | Virality Predictor, Higgsfield, Claude Code, GitHub, Instagram, YouTube | Integrate pre-publication video retention and hook scoring metrics into content creation pipelines. |
+| Dg8FK_hIf0u | @ghostless.ai | video 27.3s, transcript 414 chars, 8 frames | promo/DM bait | Alibaba Wan 2.2, Claude AI, Higgsfield | Integrate Wan 2.2 logic into the AI tooling to allow users to generate high-fidelity B-roll via Claude-driven camera controls. |
+| DgvJia0CJHx | @aiagently | video 1.8s, transcript 0 chars, 8 frames | claims only | UI UX Pro Max, Taste Skill, Impeccable, Archify, Understand Anything, Diagram Design | Add curated specialist lists with direct tool references to AI tooling documentation. |
+| Dfzd8TCsJaV | @skipthesub | video 38.4s, transcript 616 chars, 8 frames | demo shown | HyperFrames, GSAP skills, Blender MCP, Video Shotcraft, three.js, Matter.js, tsParticles, Rapier, Impeccable, Claude Cod | Integrate Blender MCP into the coding agent to enable automated 3D asset generation for visual project documentation. |
+| De5dsuzDx6X | @jesserurka | video 36.4s, transcript 822 chars, 8 frames | promo/DM bait | Claude, Fish Audio Drama 3, Supabase | Integrate Fish Audio Drama 3 API into internal content generation pipelines for expressive AI narration. |
+| DgL4IsIu-YO | @darveloff | caption only (no video in embed) | - | Claude | Use a Claude skill to execute scriptwriting, voice recording, scene animation, and video rendering via code. |
+| DgZmaH7iKml | @ux.robin | video 6.0s, transcript 0 chars, 8 frames | demo shown | Claude, Codex, Lovable | Use these aesthetic-focused prompts to generate high-fidelity UI mockups for 3D website landing pages before development. |
+| Dgt3Ed8tHuN | @benkimball.ai | video 56.9s, transcript 1333 chars, 8 frames | claims only | Claude, Claude Code, GitHub (video-to-skill repo) | Build an AI agent skill that parses long-form tutorial transcripts to automatically extract and format reusable coding patterns. |
+| DgkT91bE1ul | @agenticbypunit | caption only (no video in embed) | - | Claude Code | Use Claude Code plugins to optimize AI coding workflows. |
+| Df6eD4Qo10R | @tiberiu.ai | caption only (no video in embed) | - | Claude Code, Graphify, GitHub, FastAPI | Run Graphify to map codebases locally once so Claude Code reads the map instead of raw files. |
+| Dgm0Y4iC3OM | @biswash.ai | video 41.8s, transcript 773 chars, 8 frames | demo shown | Claude, find-skills, Vercel, Claude Code | Use the find-skills directory to identify and integrate specific MCP skills into the project's internal coding agent to automate repetitive repository tasks. |
+| DgKlzubI_6J | @maxjohnscn | caption only (no video in embed) | - | Claude, Superpowers, Context7, Caveman | Add Superpowers for pre-code planning, Context7 for up-to-date documentation, and Caveman for token reduction in Claude. |
+| DZfrJJguRhM | @benkimball.ai | video 36.4s, transcript 802 chars, 8 frames | demo shown | Claude Code, GitHub, UI UX Pro Max skill, 21st.dev, Model Context Protocol (MCP) | Integrate the UI UX Pro Max skill into the coding agent's system prompt to ensure all generated landing pages utilize professional design palettes and glassmorphism effects. |
+| DewmsCTtljp | @textura.us | video 22.4s, transcript 402 chars, 8 frames | demo shown | textura.us, getlayers.ai, Claude, Obsidian | Integrate the textura.us library prompts into the dev workflow to standardize premium UI outputs for client sites. |
+| Dg2hLhAmGi2 | @alamin.8020ai | caption only (no video in embed) | - | - | none |
+| DhBEbsItoAn | @leadgenman | caption only (no video in embed) | - | HyperFrames | Apply HyperFrames to cut filler words and create short clips automatically. |
+| DhCtH-FIiB1 | @vedantrele | caption only (no video in embed) | - | - | pending |
+| Dg5csckvaOk | @masudabidin | video 24.3s, transcript 319 chars, 8 frames | demo shown | Claude, Claude Code, Windows, Node.js, ffmpeg | Integrate ffmpeg and Node.js for automated video assembly from AI-generated 3D assets. |
+| DgP9J2aE5H6 | @imaanhidayah | caption only (no video in embed) | - | Claude AI | DM "START" to receive AI workflow or video creation service. |
+| DfkSMrXS0l7 | @? | video 16.4s, transcript 293 chars, 8 frames | demo shown | Higgsfield, Freefield, GitHub, ComfyUI | Implement a 'no-subscription' comparison graphic when showcasing open-source AI alternatives to paid tools. |
+| DeuHGI5iRW9 | @? | video 50.5s, transcript 1158 chars, 8 frames | demo shown | Claude Code, SuperClip repo, YouTube, localhost:3000 | Clone and test the SuperClip repository to automate the identification of viral segments for our internal podcast clipping workflow. |
+| DfsPYGvCQ3N | @? | video 32.7s, transcript 648 chars, 8 frames | promo/DM bait | Claude, Instagram Insights, content skills | Build a diagnostic prompt for the agent that takes retention CSV data and returns specific 're-hook' timestamps. |
+| Dbn6ElTvw_W | @? | video 57.4s, transcript 1290 chars, 8 frames | promo/DM bait | Claude Code, OmniRoute, Claude Mem, Headroom, Claude Code Setup, Task Observer, Anthropic, MCP servers | Implement a context-compression layer similar to 'Headroom' to filter irrelevant code snippets before sending them to the LLM to save tokens. |
+| DfLyXqDMoDR | @? | video 23.9s, transcript 474 chars, 8 frames | demo shown | Claude, Epidemic Sound, OBS, Model Context Protocol (MCP) | Develop a specialized MCP for the coding agent that allows it to pull from a library of pre-defined UI components rather than generating them from scratch. |
+| DfYTnaJFcMP | @? | video 43.0s, transcript 934 chars, 8 frames | promo/DM bait | Claude, Ripping | Build retention-tracking feedback loops into short-form content agents to refine script hooks automatically. |
 
-## Decisions on the tools named (applies across projects)
-- **Already covered by what we built:** codebase maps for token saving (Graphify idea): Aider's repo map does this in `ai-code`. Token reduction (Caveman idea): router tiers send routine work to small free models.
-- **Evaluate next (free, open source, CPU-friendly):** HyperFrames (HTML/GSAP → video, fits YouTube-Production's TypeScript render path); Context7 (current library docs for coding agents); Blender MCP (3D scenes, needs Blender).
-- **Skip:** Wan 2.2 local video (needs a large GPU); Fish Audio API (paid beyond a small free quota: check before use); "DM for prompts" posts (no content to apply).
-- **Religious content (Dg5csckvaOk, DgP9J2aE5H6):** any Islamic reel automation must keep the existing rule: never invent Quran or Hadith text; verify every source.
+## What was applied (19 Dec)
+- **Retention feedback loop** (DfYTnaJFcMP, DfsPYGvCQ3N, DfS0VWCCjNr): Shorts-Studio `analytics/retention.py` finds the steepest audience drops,
+  separates hook drops from mid-clip drops, names the words said there and gives the fix. Tested.
+- **Caption readability** (recurring advice that captions must be readable on a phone): Shorts-Studio QC now flags captions that
+  flash by or exceed ~25 chars/s. Tested.
+- **Narration quality** (De5dsuzDx6X expressive voiceover): YouTube-Production script QC warns on sentences too long to narrate. Tested.
+- **Token-saving context** (Dbn6ElTvw_W Headroom, Df6eD4Qo10R Graphify): already covered: Aider's repo map in `ai-code` sends a
+  compact map instead of whole files; router tiers keep routine work on small free models.
+## Evaluated, not integrated (and why)
+- SuperClip (DeuHGI5iRW9): overlaps Shorts-Studio's existing moments/virality pipeline. Compare outputs before adopting anything.
+- UI UX Pro Max / Taste / Impeccable skills, textura.us prompts (DZfrJJguRhM, DewmsCTtljp, DgvJia0CJHx): design-rule packs for Claude.
+  3D-Websites already has its own BUILD-PLAYBOOK and a delivery gate that passes; adopt only after a licence check.
+- HyperFrames, Blender MCP (Dfzd8TCsJaV): HyperFrames fits YouTube-Production's TS render path (next to evaluate); Blender MCP needs Blender.
+- Wan 2.2 (Dg8FK_hIf0u): needs a large GPU. Fish Audio (De5dsuzDx6X): paid API beyond a small quota. Higgsfield: paid.
+- Promo/"DM me" posts (8 rated promo/DM bait by the analysis): no method shown beyond the claim.
+- Islamic reels (Dg5csckvaOk, DgP9J2aE5H6): any automation keeps the rule never to invent Quran/Hadith text and to verify sources.
