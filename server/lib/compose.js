@@ -148,26 +148,28 @@ export async function compose(project) {
     footer = [`Translation: ${edition?.name ?? translation}`, spec.ambience && spec.ambience !== 'none' ? `Ambient sound: synthesised ${spec.ambience} (original)` : null].filter(Boolean);
   }
 
-  footer.push(`Visual: ${asset.title} — Poly Haven (CC0)`);
+  footer.push(style.kind === 'illustrated' ? `Visual: original illustration (${asset.title})` : `Visual: ${asset.title} — Poly Haven (CC0)`);
   if (spec.footerExtra) footer.push(spec.footerExtra);
 
   const sceneSpec = {
     durationMs,
     fadeInMs: hook ? 300 : 900,
     seed: parseInt(createHash('md5').update(project.id).digest('hex').slice(0, 8), 16),
-    bg: {
-      kind: 'panorama',
-      band: `/media/${asset.local_path}`,
-      soft: `/media/${asset.meta.soft}`,
-      width: asset.meta.width,
-      bandHeight: asset.meta.bandHeight,
-      bandY0: asset.meta.bandY0,
-      fullHeight: asset.meta.fullHeight,
-      cam: { ...style.cam, yawCenter: spec.yawCenter ?? style.cam.yawCenter ?? 0 },
-      effects: style.effects,
-      grade: style.grade,
-      raysX: style.raysX,
-    },
+    bg: style.kind === 'illustrated'
+      ? { kind: 'illustrated', palette: style.palette, effects: style.effects, grade: style.grade }
+      : {
+        kind: 'panorama',
+        band: `/media/${asset.local_path}`,
+        soft: `/media/${asset.meta.soft}`,
+        width: asset.meta.width,
+        bandHeight: asset.meta.bandHeight,
+        bandY0: asset.meta.bandY0,
+        fullHeight: asset.meta.fullHeight,
+        cam: { ...style.cam, yawCenter: spec.yawCenter ?? style.cam.yawCenter ?? 0 },
+        effects: style.effects,
+        grade: style.grade,
+        raysX: style.raysX,
+      },
     header,
     footer,
     show: { translation: !!opts.translation, transliteration: !!opts.transliteration },

@@ -108,6 +108,94 @@ function drawWrapped(g, image, scale, v, dx, dy, dw, dh) {
   g.drawImage(image, 0, sy, sw - w1, sh, dx + dw * f, dy, dw * (1 - f), dh);
 }
 
+// ---------------------------------------------------------------- illustrated looks
+// Flat, layered silhouette landscapes (sky gradient, sun or crescent, ridges, a distant mosque).
+// Every layer is drawn once into its own canvas; render() only shifts them for parallax.
+let illus = null;
+function ridgeCanvas(width, base, amp, seed, color, mosque) {
+  const rnd = mulberry32(seed);
+  const waves = Array.from({ length: 5 }, (_, i) => ({ f: (0.6 + rnd() * 1.4) * (i + 1), ph: rnd() * 6.283, a: amp / (i + 1.3) }));
+  const c = document.createElement('canvas');
+  c.width = width; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = color;
+  g.beginPath(); g.moveTo(0, H);
+  for (let x = 0; x <= width; x += 6) {
+    const u = x / width * 6.283;
+    let y = base;
+    for (const w of waves) y -= w.a * Math.sin(u * w.f + w.ph);
+    g.lineTo(x, y);
+  }
+  g.lineTo(width, H); g.closePath(); g.fill();
+  if (mosque) {
+    // simple mosque outline standing on the ridge: hall, main dome, two minarets
+    const mx = width * mosque.x, s = mosque.scale;
+    let gy = base; for (const w of waves) gy -= w.a * Math.sin(mx / width * 6.283 * w.f + w.ph);
+    gy += 6 * s;
+    const hallW = 150 * s, hallH = 52 * s;
+    g.fillRect(mx - hallW / 2, gy - hallH, hallW, hallH + 40);
+    g.beginPath(); g.ellipse(mx, gy - hallH, 52 * s, 62 * s, 0, Math.PI, 0); g.fill();
+    g.fillRect(mx - 2 * s, gy - hallH - 84 * s, 4 * s, 24 * s);
+    for (const side of [-1, 1]) {
+      const x = mx + side * (hallW / 2 + 16 * s);
+      g.fillRect(x - 7 * s, gy - 190 * s, 14 * s, 190 * s + 40);
+      g.fillRect(x - 10 * s, gy - 150 * s, 20 * s, 6 * s);
+      g.beginPath(); g.moveTo(x - 8 * s, gy - 190 * s); g.lineTo(x, gy - 222 * s); g.lineTo(x + 8 * s, gy - 190 * s); g.fill();
+    }
+    for (const side of [-1, 1]) {
+      g.beginPath(); g.ellipse(mx + side * 50 * s, gy - hallH, 20 * s, 24 * s, 0, Math.PI, 0); g.fill();
+    }
+  }
+  return c;
+}
+function initIllustrated(rnd) {
+  const pal = spec.bg.palette;
+  const width = Math.round(W * 1.35);
+  const layers = pal.layers.map((color, i) => ridgeCanvas(width, H * (0.6 + i * 0.09), H * (0.05 - i * 0.008), 101 + i * 37 + (spec.seed || 0) % 997, color,
+    i === (pal.mosqueLayer ?? 1) ? { x: 0.56, scale: 1.05 - i * 0.12 } : null));
+  let orb = null;
+  if (pal.orb) {
+    orb = document.createElement('canvas'); orb.width = orb.height = 520;
+    const g = orb.getContext('2d'), r = pal.orb.r;
+    const glow = g.createRadialGradient(260, 260, r * 0.6, 260, 260, 255);
+    glow.addColorStop(0, pal.orb.glow); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 520, 520);
+    g.fillStyle = pal.orb.color; g.beginPath(); g.arc(260, 260, r, 0, 6.283); g.fill();
+    if (pal.orb.crescent) {
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.arc(260 + r * 0.42, 260 - r * 0.18, r * 0.88, 0, 6.283); g.fill();
+    }
+  }
+  const pts = pal.stars ? Array.from({ length: 180 }, () => ({ x: rnd() * W, y: rnd() * H * 0.5, r: 0.6 + rnd() * 1.4, a: 0.3 + rnd() * 0.6, f: 0.5 + rnd() * 2, ph: rnd() * 6.28 })) : [];
+  illus = { layers, orb, pts, width };
+}
+function drawIllustrated(t) {
+  const pal = spec.bg.palette, p = easeInOut(t / spec.durationMs);
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.78);
+  pal.sky.forEach((c, i) => sky.addColorStop(i / (pal.sky.length - 1), c));
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const s of illus.pts) {
+    ctx.globalAlpha = s.a * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t / 1000 * s.f + s.ph))) * (1 - s.y / (H * 0.5));
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+  }
+  ctx.restore();
+  if (illus.orb) {
+    const o = pal.orb;
+    ctx.drawImage(illus.orb, W * o.x - 260, H * o.y - 260 - p * o.rise);
+  }
+  illus.layers.forEach((c, i) => {
+    const drift = (illus.width - W) * (0.15 + p * (0.25 + i * 0.22));
+    ctx.drawImage(c, -drift, 0);
+    // atmospheric haze between layers
+    if (i < illus.layers.length - 1) {
+      const hz = ctx.createLinearGradient(0, H * (0.5 + i * 0.09), 0, H);
+      hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(1, pal.haze);
+      ctx.fillStyle = hz; ctx.fillRect(0, H * (0.5 + i * 0.09), W, H);
+    }
+  });
+}
+
 // ---------------------------------------------------------------- effects
 function drawStars(t, v) {
   const pxPerDeg = spec.bg.width / 360;
@@ -302,9 +390,10 @@ async function init(s) {
     img = await loadImage(spec.bg.band);
     if (spec.bg.effects.includes('rain-glass')) soft = await loadImage(spec.bg.soft);
   }
+  if (spec.bg.kind === 'illustrated') initIllustrated(rnd);
   noise = makeNoise(256, 11);
   grains = [makeGrain(1), makeGrain(2), makeGrain(3)];
-  for (let i = 0; i < 320; i++) stars.push({ x: rnd() * spec.bg.width, y: rnd() * spec.bg.bandHeight * 0.6, r: 0.6 + rnd() * 1.3, a: 0.25 + rnd() * 0.5, f: 0.6 + rnd() * 2.2, ph: rnd() * 6.28 });
+  if (spec.bg.kind === 'panorama') for (let i = 0; i < 320; i++) stars.push({ x: rnd() * spec.bg.width, y: rnd() * spec.bg.bandHeight * 0.6, r: 0.6 + rnd() * 1.3, a: 0.25 + rnd() * 0.5, f: 0.6 + rnd() * 2.2, ph: rnd() * 6.28 });
   if (spec.bg.effects.includes('rain-glass')) {
     refr = document.createElement('canvas'); refr.width = 270; refr.height = 480;
     refrCtx = refr.getContext('2d');
@@ -365,6 +454,8 @@ function render(t) {
   if (v) {
     if (spec.bg.effects.includes('rain-glass')) drawWrapped(ctx, soft, soft.width / img.width, v, 0, 0, W, H);
     else drawWrapped(ctx, img, 1, v, 0, 0, W, H);
+  } else if (spec.bg.kind === 'illustrated') {
+    drawIllustrated(t);
   } else {
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#0d1b2a'); g.addColorStop(1, '#03060b');
