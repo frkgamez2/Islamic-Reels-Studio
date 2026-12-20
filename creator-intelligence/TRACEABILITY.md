@@ -38,8 +38,8 @@ became a real change in a project. Each change has a commit and the evidence beh
 | T9 | Find where viewers drop off, then fix that moment | DfsPYGvCQ3N, DfYTnaJFcMP, DfS0VWCCjNr | Shorts-Studio | `analytics/retention.py` (19 Dec, earlier round) | Its tests |
 | T10 | Deliver the title's promise in minute 1 | DgqWmB1kxBq (mistake 2) | YouTube-Production | Already implemented (`checkTitlePromise`) | Existing tests |
 | T11 | Send the model less context | Df6eD4Qo10R (Graphify), Dbn6ElTvw_W (Headroom) | coding agent | Already covered by Aider's repo map | — |
-| T12 | Free multi-provider failover | DhCtH-FIiB1, DeZzNXlTELF (FreeLLMAPI) | Router | Models with 0 successes in 6 h (≥4 tries) are tried last; a 100 s budget stops a chain of slow failures (worker.js). **Not deployed:** deploying changes production and needs your OK | `omniroute-worker/test-routing.mjs` (offline, mocked network): PASS |
-| T13 | Skeptic/expert dialogue that restates each claim as a payoff | DeZzNXlTELF | Shorts-Studio | **Not done** (story-writer change; the characters in that reel are copyrighted, so only the structure could be used) | — |
+| T12 | Free multi-provider failover | DhCtH-FIiB1, DeZzNXlTELF (FreeLLMAPI) | Router | Models with 0 successes in 6 h (≥4 tries) are tried last; a 100 s budget stops a chain of slow failures (worker.js). Identical requests in flight share one upstream call, temperature-0 repeats are cached for 2 min, and each attempt's timeout is learned from the model's own successful latencies (12–45 s instead of a flat 45 s). **Not deployed:** deploying changes production and needs your OK | `test-routing.mjs` and `test-efficiency.mjs` (offline, mocked network): PASS. 3 identical concurrent requests → 1 upstream call |
+| T13 | Skeptic/expert dialogue that restates each claim as a payoff | DeZzNXlTELF | YouTube-Production | Companion Shorts can render as a dialogue (`--dialogue`): fact-free skeptic questions in a second Kokoro voice between the verbatim, verified expert lines. The review workflow renders Short #1 this way (ded4511). Only the structure is used; none of that reel's characters | 2 tests (expert lines unchanged and in order; questions carry no figures or names, no repeats); unit suite 153 pass |
 | T14 | Design rule packs and premium UI prompt libraries | DZfrJJguRhM, DewmsCTtljp, DgZmaH7iKml, DgvJia0CJHx | 3D-Websites | **Not applied:** RainTech keeps its Base44 direction (no competing redesign), and the delivery gate already enforces type, palette and contrast | Gate and axe results, 19–20 Dec |
 
 **Deliberately not adopted**
@@ -54,8 +54,11 @@ became a real change in a project. Each change has a commit and the evidence beh
 - **Fully read (7):** DgNd6ydkU1I, Dgxk0t1k1R7, DgVW9IukYda (REFERENCES.md); DgkT91bE1ul 7/7, Dg2hLhAmGi2 12/12, DgP9J2aE5H6 5/5,
   DgqWmB1kxBq 9/9.
   - Craft they share: the cover is one big figure plus a two-line promise, then one item per slide with a visible slide counter.
-  - DgqWmB1kxBq's 5 lessons are mapped to T1, T8 and T10. Its lessons 1 and 5 (pick topics that already went viral; new
-    thumbnails for old videos with low CTR) need real channel analytics: **not built, and no analytics are invented.**
+  - DgqWmB1kxBq's 5 lessons are mapped to T1, T8 and T10. Its lessons 1 and 5 are now built from real data only (f318c1b):
+    - **Proven topics:** topic scoring gains a "Proven" signal from public YouTube Data API numbers: a competitor video counts as
+      an outlier at 3× or more its channel's average views. With no API data the signal is left empty, not guessed.
+    - **Thumbnail refresh / Part 2:** `npm run channel:plan -- studio.csv` reads your own YouTube Studio export. It flags
+      videos that hold viewers but have low CTR (new thumbnail), and hits worth a Part 2. It needs at least 5 rated videos.
 - **Partial (2):**
   - DhBEbsItoAn: 3 slides seen; the rest need a login.
   - DhDJ3HEDXGz: cover and caption only; Instagram returned 429 on retry.

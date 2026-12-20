@@ -234,11 +234,22 @@ let healthCache = { at: 0, map: new Map() };
 async function recentHealth(env) {
   if (!env.DB || Date.now() - healthCache.at < 60_000) return healthCache.map;
   try {
-    const rows = (await env.DB.prepare("SELECT provider, model, COUNT(*) n, SUM(ok) ok FROM calls WHERE ts > ? GROUP BY provider, model")
+    const rows = (await env.DB.prepare(`SELECT provider, model, COUNT(*) n, SUM(ok) ok, AVG(CASE WHEN ok = 1 THEN latency_ms END) avg_ok,
+      MAX(CASE WHEN ok = 1 THEN latency_ms END) max_ok FROM calls WHERE ts > ? GROUP BY provider, model`)
       .bind(Date.now() - 6 * 3600_000).all()).results || [];
-    healthCache = { at: Date.now(), map: new Map(rows.map((r) => [`${r.provider}/${r.model}`, { n: Number(r.n), ok: Number(r.ok) }])) };
+    healthCache = { at: Date.now(), map: new Map(rows.map((r) => [`${r.provider}/${r.model}`,
+      { n: Number(r.n), ok: Number(r.ok), avgOk: Number(r.avg_ok) || 0, maxOk: Number(r.max_ok) || 0 }])) };
   } catch { healthCache.at = Date.now(); }
   return healthCache.map;
+}
+
+// Per-attempt timeout learned from the model's own successful calls: a model that answers in 2 s and has
+// not answered after 12 s is not going to; waiting the full 45 s just delays the next model in the chain.
+// Long generations (big max_tokens) and models with too little history keep the flat 45 s.
+const MIN_ATTEMPT_TIMEOUT_MS = 12_000;
+export function attemptTimeoutMs(h, body) {
+  if (!h || h.ok < 3 || !h.maxOk || (body?.max_tokens || 0) > 2048) return ATTEMPT_TIMEOUT_MS;
+  return Math.round(Math.min(ATTEMPT_TIMEOUT_MS, Math.max(MIN_ATTEMPT_TIMEOUT_MS, 3 * h.avgOk, 1.5 * h.maxOk)));
 }
 
 const shouldFallBack = (status) => status === 0 || status === 400 || status === 401 || status === 403 || status === 404
@@ -311,7 +322,7 @@ async function route(env, ctx, fmt, body) {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}`, ...(p.headers || {}) },
         body: JSON.stringify(upstream),
-        signal: AbortSignal.timeout(Math.min(ATTEMPT_TIMEOUT_MS, Math.max(5_000, left))),
+        signal: AbortSignal.timeout(Math.min(attemptTimeoutMs(health.get(id), body), Math.max(5_000, left))),
       });
       status = res.status;
     } catch (e) { text = `network: ${e.message}`; }
@@ -367,23 +378,61 @@ function routerHeaders(r, tokensIn, tokensOut) {
   };
 }
 
+// Duplicate suppression (per isolate). Identical requests in flight share one upstream call: clients that
+// retry after their own timeout, or fan-out code that asks the same thing twice, no longer spend quota twice.
+// Deterministic requests (temperature 0) are also answered from a 2-minute cache.
+const inflight = new Map();
+const recent = new Map();
+const RECENT_TTL_MS = 120_000, RECENT_MAX = 200;
+async function requestKey(body) {
+  const d = await crypto.subtle.digest("SHA-256", enc.encode(JSON.stringify(body)));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+export const dedupeStats = { upstream: 0, inflight: 0, cache: 0 };
+async function routeJson(env, ctx, fmt, body) {
+  const key = await requestKey(body);
+  const cacheable = body.temperature === 0;
+  const hit = cacheable ? recent.get(key) : null;
+  if (hit && Date.now() - hit.at < RECENT_TTL_MS) { dedupeStats.cache++; return { ...hit.value, shared: "cache" }; }
+  if (inflight.has(key)) { dedupeStats.inflight++; return { ...(await inflight.get(key)), shared: "inflight" }; }
+  dedupeStats.upstream++;
+  const p = (async () => {
+    const r = await route(env, ctx, fmt, body);
+    if (r.error) return { error: { status: r.error.status, text: await r.error.text(), headers: Object.fromEntries(r.error.headers) } };
+    const data = await r.res.json();
+    ctx.waitUntil(writeCall(env, { ...r.log, tokensIn: data.usage?.prompt_tokens, tokensOut: data.usage?.completion_tokens }));
+    return { r, data };
+  })();
+  inflight.set(key, p);
+  try {
+    const v = await p;
+    if (cacheable && !v.error) {
+      recent.set(key, { at: Date.now(), value: v });
+      if (recent.size > RECENT_MAX) recent.delete(recent.keys().next().value);
+    }
+    return v;
+  } finally { inflight.delete(key); }
+}
+const rebuildError = (e) => new Response(e.text, { status: e.status, headers: e.headers });
+
 async function handleOpenAI(req, env, ctx) {
   const body = await req.json().catch(() => null);
   if (!body || !Array.isArray(body.messages)) return json({ error: { message: "body must be JSON with messages[]", type: "invalid_request_error" } }, 400);
   const requested = body.model;
   if (body.stream) body.stream_options = { include_usage: true, ...(body.stream_options || {}) };
-  const r = await route(env, ctx, "openai", body);
-  if (r.error) return r.error;
   if (body.stream) {
+    const r = await route(env, ctx, "openai", body);
+    if (r.error) return r.error;
     ctx.waitUntil(writeCall(env, r.log));
     return new Response(r.res.body, { status: 200, headers: { "content-type": "text/event-stream", "cache-control": "no-cache", ...routerHeaders(r) } });
   }
-  const data = await r.res.json();
-  const tin = data.usage?.prompt_tokens, tout = data.usage?.completion_tokens;
-  ctx.waitUntil(writeCall(env, { ...r.log, tokensIn: tin, tokensOut: tout }));
-  data.model = `${r.target.provider}/${r.target.model}`;
-  data.omniroute = { requested, provider: r.target.provider, model: r.target.model, attempts: r.trail };
-  return json(data, 200, routerHeaders(r, tin, tout));
+  const v = await routeJson(env, ctx, "openai", body);
+  if (v.error) return rebuildError(v.error);
+  const { r } = v;
+  const tin = v.data.usage?.prompt_tokens, tout = v.data.usage?.completion_tokens;
+  const data = { ...v.data, model: `${r.target.provider}/${r.target.model}`,
+    omniroute: { requested, provider: r.target.provider, model: r.target.model, attempts: r.trail, shared: v.shared || null } };
+  return json(data, 200, { ...routerHeaders(r, tin, tout), ...(v.shared ? { "x-omniroute-shared": v.shared } : {}) });
 }
 
 // Anthropic Messages format → OpenAI → back. Text content only (no tool use).
@@ -402,14 +451,13 @@ function anthropicToOpenAI(b) {
 async function handleAnthropic(req, env, ctx) {
   const b = await req.json().catch(() => null);
   if (!b || !Array.isArray(b.messages)) return json({ type: "error", error: { type: "invalid_request_error", message: "body must be JSON with messages[]" } }, 400);
-  const r = await route(env, ctx, "anthropic", anthropicToOpenAI(b));
-  if (r.error) {
-    const e = await r.error.json();
-    return json({ type: "error", error: { type: r.error.status === 429 ? "rate_limit_error" : "api_error", message: e.error.message } }, r.error.status);
+  const v = await routeJson(env, ctx, "anthropic", { ...anthropicToOpenAI(b), stream: false });
+  if (v.error) {
+    const e = JSON.parse(v.error.text);
+    return json({ type: "error", error: { type: v.error.status === 429 ? "rate_limit_error" : "api_error", message: e.error.message } }, v.error.status);
   }
-  const d = await r.res.json();
+  const { r, data: d } = v;
   const tin = d.usage?.prompt_tokens ?? 0, tout = d.usage?.completion_tokens ?? 0;
-  ctx.waitUntil(writeCall(env, { ...r.log, tokensIn: tin, tokensOut: tout }));
   const fr = d.choices?.[0]?.finish_reason;
   const msg = {
     id: `msg_${d.id || crypto.randomUUID()}`, type: "message", role: "assistant", model: `${r.target.provider}/${r.target.model}`,
@@ -459,6 +507,7 @@ async function handleStatus(env) {
     providersConfigured: providers,
     tiers: Object.fromEntries(Object.keys(DEFAULT_TIERS).map((t) => [t, tierList(env, t)])),
     last24h: d[0], last7d: w[0], byModel24h: byModel,
+    duplicateSuppressionThisIsolate: { ...dedupeStats },
     coolingDownNow: cool.map((c) => ({ target: c.target, secondsLeft: Math.round((c.until - now) / 1000), reason: c.reason })),
     recentFailures: fails.map((f) => ({ ...f, at: new Date(f.ts).toISOString(), ts: undefined })),
     estimatedCostUsd: 0,
