@@ -44,6 +44,9 @@ const MEASURED_LIMITS = {
 };
 
 const ATTEMPT_TIMEOUT_MS = 45_000;
+// Whole-request budget across the fallback chain: past it, no new attempt is started (clients give up anyway,
+// and a chain of slow failures otherwise holds a request for minutes).
+const CHAIN_BUDGET_MS = 100_000;
 const MODEL_LIST_TTL_MS = 3_600_000;
 const modelCache = {}; // provider -> { at, ids:Set } (per isolate)
 let schemaReady = false;
@@ -283,15 +286,23 @@ async function route(env, ctx, fmt, body) {
   // Cooling models stay in the chain as a last resort, soonest-recovering first.
   const health = await recentHealth(env);
   const weak = (t) => { const h = health.get(`${t.provider}/${t.model}`); return h && h.n >= 4 && h.ok / h.n < 0.5 ? 1 : 0; };
-  ready.sort((a, b) => weak(a) - weak(b)); // stable: keeps the tier's preference order otherwise
-  const order = [...ready, ...targets.filter((t) => cooling.has(`${t.provider}/${t.model}`))
-    .sort((a, b) => cooling.get(`${a.provider}/${a.model}`) - cooling.get(`${b.provider}/${b.model}`))];
+  // "Dead": at least 4 attempts in 6 h and not one success. Tried only after everything else, cooling models included
+  // (seen Dec 2026: a model at 0/7 that took ~36 s per failure sat in the middle of the coding chain).
+  const dead = (t) => { const h = health.get(`${t.provider}/${t.model}`); return !!h && h.n >= 4 && h.ok === 0; };
+  const alive = ready.filter((t) => !dead(t));
+  alive.sort((a, b) => weak(a) - weak(b)); // stable: keeps the tier's preference order otherwise
+  const order = [...alive, ...targets.filter((t) => cooling.has(`${t.provider}/${t.model}`))
+    .sort((a, b) => cooling.get(`${a.provider}/${a.model}`) - cooling.get(`${b.provider}/${b.model}`)),
+    ...ready.filter(dead)];
   const skipped = targets.length - ready.length;
 
   let last = null;
   const trail = [];
+  const chainStart = Date.now();
   for (let i = 0; i < order.length; i++) {
     const t = order[i], id = `${t.provider}/${t.model}`, p = PROVIDERS[t.provider];
+    const left = CHAIN_BUDGET_MS - (Date.now() - chainStart);
+    if (i > 0 && left < 5_000) { trail.push("budget:stop"); break; }
     const started = Date.now();
     const upstream = { ...body, model: t.model };
     let status = 0, text = "", res = null;
@@ -300,7 +311,7 @@ async function route(env, ctx, fmt, body) {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}`, ...(p.headers || {}) },
         body: JSON.stringify(upstream),
-        signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
+        signal: AbortSignal.timeout(Math.min(ATTEMPT_TIMEOUT_MS, Math.max(5_000, left))),
       });
       status = res.status;
     } catch (e) { text = `network: ${e.message}`; }
