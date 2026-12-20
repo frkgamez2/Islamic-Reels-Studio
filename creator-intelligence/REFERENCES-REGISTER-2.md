@@ -59,3 +59,12 @@ DgNd6ydkU1I, Dgxk0t1k1R7, DgqWmB1kxBq and DgVW9IukYda are carousels/posts covere
 - Wan 2.2 (Dg8FK_hIf0u): needs a large GPU. Fish Audio (De5dsuzDx6X): paid API beyond a small quota. Higgsfield: paid.
 - Promo/"DM me" posts (8 rated promo/DM bait by the analysis): no method shown beyond the claim.
 - Islamic reels (Dg5csckvaOk, DgP9J2aE5H6): any automation keeps the rule never to invent Quran/Hadith text and to verify sources.
+
+## Update 20 Dec 2026
+- The 4 playback-disabled reels (DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1) remain caption-only: a direct page fetch
+  was not permitted from this session. A screen recording of each is still the only way to watch them.
+- Applied from captions: **Caveman-style token reduction** (DgKlzubI_6J) → `coding-agent/CONVENTIONS.md`, read by every ai-code run
+  in all four repos (terse replies, minimal diffs). **Graphify** (Df6eD4Qo10R) stays covered by Aider's repo map.
+  **Code-driven script→voice→animation→render** (DgL4IsIu-YO) already exists in YouTube-Production and Shorts-Studio.
+- Applied from watched videos this round: SuperClip/virality ideas → Shorts-Studio editor second opinion; retention re-hook loop →
+  YouTube-Production long-form drop-off finder (ported from Shorts-Studio).

@@ -22,7 +22,7 @@ if [ -n "${AI_CODE_TEST_CMD:-}" ]; then test_cmd=$AI_CODE_TEST_CMD; [ "$test_cmd
 elif [ -f package.json ] && grep -q '"test"' package.json; then test_cmd="npm test --silent"
 elif [ -f pyproject.toml ] || [ -d tests ]; then test_cmd="python3 -m pytest -q -x"
 else test_cmd=""; fi
-read_args=(); for f in CLAUDE.md AGENTS.md CONVENTIONS.md docs/BUILD-PLAYBOOK.md creator-intelligence/QUALITY.md; do [ -f "$f" ] && read_args+=(--read "$f"); done
+read_args=(--read "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/CONVENTIONS.md"); for f in CLAUDE.md AGENTS.md CONVENTIONS.md docs/BUILD-PLAYBOOK.md creator-intelligence/QUALITY.md; do [ -f "$f" ] && read_args+=(--read "$f"); done
 g=$(git rev-parse --git-dir); grep -qxF ".aider*" "$g/info/exclude" 2>/dev/null || echo ".aider*" >> "$g/info/exclude"
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 exec aider --model "openai/$tier" --edit-format whole --model-settings-file "$here/aider-models.yml" --model-metadata-file "$here/aider-metadata.json" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \

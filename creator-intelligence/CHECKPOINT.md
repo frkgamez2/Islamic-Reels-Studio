@@ -49,7 +49,7 @@ vidIQ has no connector in this session.
 - **Agent sign-in without a secret:** the Actions workflow now uses GitHub's built-in OIDC identity token when repo secret
   `OMNIROUTE_API_KEY` is absent. Router endpoint `POST /auth/github` verifies GitHub's signature, issuer, audience
   `creator-ai-router` and owner `frkgamez2`, then issues a 2-hour HMAC session key (masked in logs). Code done, actionlint
-  clean, negative paths designed; **router redeploy needs owner approval** (this session's deploy call was held for approval).
+  clean. **Router redeployed 20 Dec (owner-approved), live:** client key 200, forged session 401, invalid GitHub token refused.
 - **ai-code fixes (live-verified):** free providers were cutting replies at ~1.7K tokens (empty/truncated files). Added
   `aider-models.yml` + `aider-metadata.json` (max_tokens 8–12K, $0 cost metadata); `.aider*` kept out of commits;
   `--no-gitignore`. New `auto` tier (default): strong for refactor/security/architecture, fast for short tasks, else coding.
@@ -59,3 +59,7 @@ vidIQ has no connector in this session.
 - **3D-Websites RainTech:** scanned fir foliage (Poly Haven fir_tree_01), mowed-lawn blades/stripes, spray breakup, mountain
   erosion detail, window interiors, graded ledgestone/cedar/slate, iPhone hero shows the irrigation. Gate PASS 6/6.
 - Still blocked: Actions secrets API (proxy), vidIQ connector (owner must connect), 4 Instagram reels with playback disabled.
+- **Phone agent first real run succeeded** (Shorts-Studio run 50580582140): signed in via GitHub OIDC (no secret), Aider on the
+  router edited `second_opinion.py`, committed, logged `.agent/history.md`; its 4 tests pass. Live fallback re-verified: coding tier
+  `gemini/gemini-3.5-flash: ERR > groq/gpt-oss-120b: 200`.
+- Deploy script fix: Node fetch ignores HTTPS_PROXY; deploy.mjs re-runs itself with NODE_USE_ENV_PROXY=1.
