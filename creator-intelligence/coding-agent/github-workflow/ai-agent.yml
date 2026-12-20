@@ -41,6 +41,9 @@ jobs:
         with: { python-version: "3.12" }
       - name: Install Aider and project dependencies
         run: |
+          if grep -rqs --include=*.py --include=*.ts -m1 "ffmpeg" --exclude-dir=node_modules --exclude-dir=creator-intelligence .; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null   # media tests need it
+          fi
           pip install -q uv && uv tool install -q --python 3.12 aider-chat && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --silent || true; fi
           if [ -f pyproject.toml ]; then
