@@ -63,3 +63,9 @@ vidIQ has no connector in this session.
   router edited `second_opinion.py`, committed, logged `.agent/history.md`; its 4 tests pass. Live fallback re-verified: coding tier
   `gemini/gemini-3.5-flash: ERR > groq/gpt-oss-120b: 200`.
 - Deploy script fix: Node fetch ignores HTTPS_PROXY; deploy.mjs re-runs itself with NODE_USE_ENV_PROXY=1.
+- **Gemini root cause:** `gemini-3.5-flash` returns 503 "high demand" on the free tier (Google-side). Fix: `gemini-3-flash-preview`
+  (21/23 ok) leads coding/strong; 503-overload cools 5 min, timeouts 10 min (were 30 s); attempt timeout 45 s; models with <50% success
+  over the last 6 h (n>=4) are demoted automatically. Deployed and verified: coding/strong answer from Gemini in ~1.5 s, fast from Groq.
+- **Agent runs 2–4:** Shorts and YouTube CSV-import drafts both reported "success" with red tests (old workflow) → fixed by hand
+  (Shorts 296 pass; YouTube unit suite 96 pass, tsc clean) and the workflow now re-runs tests, drops red commits and fails the run.
+  New `.agent/queue.md` (up to 5 tasks per trigger). YouTube-Production gained `npm run test:unit` (no database needed).

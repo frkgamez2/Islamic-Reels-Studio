@@ -10,14 +10,14 @@ name: ai-agent
 on:
   push:
     branches: ["claude/**", "agent/**"]
-    paths: [".agent/task.md"]
+    paths: [".agent/task.md", ".agent/queue.md"]
 concurrency: { group: "ai-agent-${{ github.ref }}", cancel-in-progress: false }
 permissions: { contents: write, id-token: write }
 jobs:
   run:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       OMNIROUTE_BASE_URL: https://creator-ai-router.creator-ai-router-a7ac05.workers.dev/v1
       OMNIROUTE_API_KEY: ${{ secrets.OMNIROUTE_API_KEY }}
@@ -41,19 +41,38 @@ jobs:
           pip install -q uv && uv tool install -q --python 3.12 aider-chat && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --silent || true; fi
           if [ -f pyproject.toml ]; then pip install -q -e ".[dev]" || pip install -q -e . || true; fi
-      - name: Run task
+      - name: Run task, then queued tasks
         run: |
           git config user.name "ai-agent"; git config user.email "ai-agent@users.noreply.github.com"
-          tier=$(sed -n 's/^tier:[[:space:]]*//p' .agent/task.md | head -1); tier=${tier:-auto}
+          tier0=$(sed -n 's/^tier:[[:space:]]*//p' .agent/task.md | head -1)
           files=$(sed -n 's/^files:[[:space:]]*//p' .agent/task.md | head -1)
           export AI_CODE_TEST_CMD=$(sed -n 's/^test:[[:space:]]*//p' .agent/task.md | head -1)
-          task=$(grep -v -E '^(tier|files|test):' .agent/task.md)
-          start=$(git rev-parse HEAD)
-          set +e
-          creator-intelligence/coding-agent/ai-code "$tier" "$task" $files --yes-always --no-pretty --no-stream 2>&1 | tee /tmp/run.log
-          code=${PIPESTATUS[0]}
-          set -e
-          { echo; echo "## $(date -u +%FT%TZ) run ${GITHUB_RUN_ID} (tier $tier, exit $code)"; echo "Task: $(echo "$task" | head -3)";
-            echo "Commits:"; git log --oneline "$start"..HEAD | sed 's/^/- /';
-            echo "Last output:"; echo '```'; grep -E "Applied|Commit|passed|failed|Error|error" /tmp/run.log | tail -15; echo '```'; } >> .agent/history.md
-          git add .agent/history.md && git commit -qm "agent: log run ${GITHUB_RUN_ID}" && git push -q origin HEAD:${GITHUB_REF_NAME}
+          failed=0
+          run_one() {  # $1 = task text. Red tests -> the task's commits are dropped, so the branch stays green.
+            local task=$1 tier=${tier0:-auto} start code verdict="not run (no test command)" dropped=""
+            start=$(git rev-parse HEAD)
+            set +e
+            creator-intelligence/coding-agent/ai-code "$tier" "$task" $files --yes-always --no-pretty --no-stream > /tmp/run.log 2>&1
+            code=$?
+            if [ -n "$AI_CODE_TEST_CMD" ] && [ "$AI_CODE_TEST_CMD" != none ]; then
+              if bash -c "$AI_CODE_TEST_CMD" > /tmp/final-tests.log 2>&1; then verdict=passed; else verdict=FAILED; code=1; failed=1; fi
+            fi
+            set -e
+            local commits; commits=$(git log --oneline "$start"..HEAD | sed 's/^/- /')
+            if [ "$verdict" = FAILED ]; then rm -rf /tmp/agent-keep; cp -r .agent /tmp/agent-keep; git reset -q --hard "$start"; rm -rf .agent; cp -r /tmp/agent-keep .agent; dropped=" (commits dropped: tests failed)"; tail -30 /tmp/final-tests.log; fi
+            { echo; echo "## $(date -u +%FT%TZ) run ${GITHUB_RUN_ID} (tier $tier, exit $code)"; echo "Task: $(echo "$task" | head -3)";
+              echo "Final tests: $verdict"; echo "Commits$dropped:"; echo "$commits";
+              echo "Last output:"; echo '```'; grep -E "Applied|Commit|passed|failed|Error|error" /tmp/run.log | tail -15; echo '```'; } >> .agent/history.md
+          }
+          run_one "$(grep -v -E '^(tier|files|test):' .agent/task.md)"
+          # Queue: each "- [ ] task" line in .agent/queue.md runs next (up to 5 per trigger), then is ticked "- [x]".
+          if [ -f .agent/queue.md ]; then
+            for n in 1 2 3 4 5; do
+              line=$(grep -n -m1 '^- \[ \] ' .agent/queue.md || true); [ -n "$line" ] || break
+              num=${line%%:*}; text=${line#*:- \[ \] }
+              run_one "$text"
+              sed -i "${num}s/^- \[ \] /- [x] /" .agent/queue.md
+            done
+          fi
+          git add .agent && git commit -qm "agent: log run ${GITHUB_RUN_ID}" && git push -q origin HEAD:${GITHUB_REF_NAME}
+          [ "$failed" = 0 ] || { echo "::error::a task's tests failed; its commits were dropped (see .agent/history.md)"; exit 1; }

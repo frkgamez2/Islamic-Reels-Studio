@@ -30,11 +30,11 @@ const DEFAULT_TIERS = {
   fast: ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash-lite", "cfai/@cf/zai-org/glm-4.7-flash", "cerebras/gpt-oss-120b",
     "groq/qwen/qwen3.8-27b", "openrouter/nvidia/nemotron-3.5-lightning:free", "gemini/gemini-3.1-flash-lite",
     "cfai/@cf/meta/llama-3.1-8b-instruct-fast", "gemini/gemini-flash-lite-latest"],
-  coding: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "openrouter/z-ai/glm-5.3:free",
-    "cerebras/gpt-oss-120b", "nvidia/qwen/qwen3-coder-480b-a35b-instruct", "gemini/gemini-3-flash-preview",
+  coding: ["gemini/gemini-3-flash-preview", "groq/openai/gpt-oss-120b", "openrouter/z-ai/glm-5.3:free",
+    "cerebras/gpt-oss-120b", "nvidia/qwen/qwen3-coder-480b-a35b-instruct", "gemini/gemini-3.5-flash",
     "cfai/@cf/qwen/qwen2.5-coder-32b-instruct", "groq/qwen/qwen3.8-27b", "gemini/gemini-3.5-flash-lite", "groq/openai/gpt-oss-20b"],
-  strong: ["gemini/gemini-3.5-flash", "groq/openai/gpt-oss-120b", "openrouter/z-ai/glm-5.3:free",
-    "nvidia/deepseek-ai/deepseek-v3.1", "gemini/gemini-flash-latest", "gemini/gemini-3-flash-preview",
+  strong: ["gemini/gemini-3-flash-preview", "groq/openai/gpt-oss-120b", "openrouter/z-ai/glm-5.3:free",
+    "nvidia/deepseek-ai/deepseek-v3.1", "gemini/gemini-flash-latest", "gemini/gemini-3.5-flash",
     "cfai/@cf/meta/llama-3.3-70b-instruct-fp8-fast", "groq/qwen/qwen3.8-27b", "openrouter/google/gemma-4-31b-it:free", "groq/openai/gpt-oss-20b"],
 };
 
@@ -43,7 +43,7 @@ const MEASURED_LIMITS = {
   gemini: "free tier: Flash family only, per-project requests/min and requests/day (see ai.google.dev rate limits)",
 };
 
-const ATTEMPT_TIMEOUT_MS = 60_000;
+const ATTEMPT_TIMEOUT_MS = 45_000;
 const MODEL_LIST_TTL_MS = 3_600_000;
 const modelCache = {}; // provider -> { at, ids:Set } (per isolate)
 let schemaReady = false;
@@ -193,8 +193,23 @@ function cooldownFor(status, text, headers) {
   }
   if (status === 404) return 3600;      // model retired or not offered on this key
   if (status === 401 || status === 403 || (status === 400 && /api[ _-]?key/i.test(text))) return 1800; // bad provider key
+  if (/timeout|timed out|aborted/i.test(text)) return 600;            // a timeout costs up to a minute: skip for 10 min
+  if (status === 503 && /high demand|overloaded|unavailable/i.test(text)) return 300;
   if (status >= 500 || status === 0) return 30;
   return 0;
+}
+
+
+let healthCache = { at: 0, map: new Map() };
+// Success rate per model over the last 6 hours (cached 60 s per isolate), used to demote unreliable models.
+async function recentHealth(env) {
+  if (!env.DB || Date.now() - healthCache.at < 60_000) return healthCache.map;
+  try {
+    const rows = (await env.DB.prepare("SELECT provider, model, COUNT(*) n, SUM(ok) ok FROM calls WHERE ts > ? GROUP BY provider, model")
+      .bind(Date.now() - 6 * 3600_000).all()).results || [];
+    healthCache = { at: Date.now(), map: new Map(rows.map((r) => [`${r.provider}/${r.model}`, { n: Number(r.n), ok: Number(r.ok) }])) };
+  } catch { healthCache.at = Date.now(); }
+  return healthCache.map;
 }
 
 const shouldFallBack = (status) => status === 0 || status === 400 || status === 401 || status === 403 || status === 404
@@ -237,6 +252,9 @@ async function route(env, ctx, fmt, body) {
   // Try models that are not cooling down first; if all are, try them anyway, soonest-recovering first.
   const ready = targets.filter((t) => !cooling.has(`${t.provider}/${t.model}`));
   // Cooling models stay in the chain as a last resort, soonest-recovering first.
+  const health = await recentHealth(env);
+  const weak = (t) => { const h = health.get(`${t.provider}/${t.model}`); return h && h.n >= 4 && h.ok / h.n < 0.5 ? 1 : 0; };
+  ready.sort((a, b) => weak(a) - weak(b)); // stable: keeps the tier's preference order otherwise
   const order = [...ready, ...targets.filter((t) => cooling.has(`${t.provider}/${t.model}`))
     .sort((a, b) => cooling.get(`${a.provider}/${a.model}`) - cooling.get(`${b.provider}/${b.model}`))];
   const skipped = targets.length - ready.length;
