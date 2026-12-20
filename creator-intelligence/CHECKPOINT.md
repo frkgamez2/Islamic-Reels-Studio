@@ -69,3 +69,14 @@ vidIQ has no connector in this session.
 - **Agent runs 2–4:** Shorts and YouTube CSV-import drafts both reported "success" with red tests (old workflow) → fixed by hand
   (Shorts 296 pass; YouTube unit suite 96 pass, tsc clean) and the workflow now re-runs tests, drops red commits and fails the run.
   New `.agent/queue.md` (up to 5 tasks per trigger). YouTube-Production gained `npm run test:unit` (no database needed).
+- **Phone agent verified end to end on GitHub (20 Dec):** queue runs in Shorts-Studio (`summarize`, run 50587344971, tests passed;
+  full suite 299 pass) and YouTube-Production (`averageRetention`, run 50587664945, tests passed; unit 98 pass, tsc clean).
+  The safety net proved itself live: two earlier queue runs had red tests → commits dropped automatically, branch stayed green.
+  Root cause of those reds: runner Python could not install `kokoro-onnx` so pytest was never installed → workflow now uses
+  Python 3.12 and installs dependencies one by one when the full install fails.
+- **3D-Websites:** JSON-LD (schema.org HomeAndConstructionBusiness) on client templates (agent draft + completion), lawn colour pass.
+  Gate PASS 6/6.
+- **Instagram:** no connector or legitimate public route plays the 4 playback-disabled reels (registry checked: vidIQ, Windsor,
+  Supermetrics etc. only read your own accounts). Direct page scraping is refused by this session's safety policy. Caption findings applied.
+- **When Claude usage runs out:** add `- [ ] task (files: …) (test: …)` lines to `.agent/queue.md` (ready lines in `.agent/backlog.md`)
+  from the GitHub app; the free agent runs up to 5 per edit, tests each, keeps only green work, and logs everything in `.agent/history.md`.
