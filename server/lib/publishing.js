@@ -180,7 +180,7 @@ async function accessToken(platform, fetchImpl) {
 export function schedule({ projectId, platform, scheduledAt, caption, hashtags }, actor) {
   if (!PLATFORMS[platform]) throw httpError(400, 'Unknown platform');
   const project = getProject(projectId);
-  const gate = publishGate(project);
+  const gate = publishGate(project, { platform });
   if (!gate.allowed) throw httpError(409, 'Publishing is blocked', { reasons: gate.reasons });
   const acct = getDb().prepare('SELECT status FROM social_accounts WHERE platform=?').get(platform);
   if (acct?.status !== 'connected') throw httpError(409, `${PLATFORMS[platform].name} is not connected. Connect it in Settings → Accounts first.`);
@@ -298,7 +298,7 @@ export async function publishJob(job, { fetchImpl = fetch } = {}) {
   const pub = getPublication(job.payload.publicationId);
   if (pub.status !== 'scheduled' && pub.status !== 'retrying') return { skipped: pub.status };
   const project = getProject(pub.project_id);
-  const gate = publishGate(project);
+  const gate = publishGate(project, { platform: pub.platform });
   if (!gate.allowed || project.render.id !== pub.render_id) {
     getDb().prepare("UPDATE publications SET status='blocked', error=? WHERE id=?").run(gate.reasons.join(' ') || 'Render changed after scheduling', pub.id);
     throw Object.assign(new Error('Publish gate closed: ' + gate.reasons.join(' ')), { permanent: true });

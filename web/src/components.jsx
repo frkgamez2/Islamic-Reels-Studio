@@ -137,12 +137,23 @@ export const TOPICS = [
   ['patience', 'Patience'], ['tawakkul', 'Trusting Allah'], ['forgiveness', 'Forgiveness'], ['gratitude', 'Gratitude'], ['dua', 'Dua'], ['hope', 'Hope'], ['remembrance', 'Remembrance'],
 ].map(([value, label]) => ({ value, label }));
 
-/** Rights evidence editor for a source. Evidence is mandatory for granting statuses. */
+/** Rights evidence editor for a source. Evidence is mandatory for granting statuses; a grant can be scoped
+ *  to platforms and an end date, and the publish gate enforces both. */
+const RIGHTS_PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook'];
 export function RightsForm({ source, onSaved }) {
-  const [f, setF] = useState({ license_status: source.license_status, edit_allowed: source.edit_allowed, repost_allowed: source.repost_allowed, commercial_allowed: source.commercial_allowed, rights_evidence: source.rights_evidence || '' });
+  const [f, setF] = useState({ license_status: source.license_status, edit_allowed: source.edit_allowed, repost_allowed: source.repost_allowed, commercial_allowed: source.commercial_allowed,
+    rights_evidence: source.rights_evidence || '', rights_contact: source.rights_contact || '', rights_expires_at: (source.rights_expires_at || '').slice(0, 10), rights_platforms: source.rights_platforms ?? null });
+  const [draft, setDraft] = useState(null);
   const [run, busy] = useAction();
   const yn = ['unknown', 'yes', 'no'];
   const save = async () => { const r = await run(() => put(`/api/sources/${encodeURIComponent(source.id)}/rights`, f), 'Rights updated'); if (r) onSaved?.(r); };
+  const makeDraft = async () => setDraft(await run(() => post(`/api/sources/${encodeURIComponent(source.id)}/permission-request`,
+    { platforms: f.rights_platforms ?? RIGHTS_PLATFORMS, commercial: f.commercial_allowed === 'yes' })));
+  const togglePlatform = (p) => {
+    const cur = f.rights_platforms ?? RIGHTS_PLATFORMS;
+    const next = cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p];
+    setF({ ...f, rights_platforms: next.length === RIGHTS_PLATFORMS.length ? null : next });
+  };
   return (
     <div className="form cols">
       <Field label="License status" wide>
@@ -151,10 +162,25 @@ export function RightsForm({ source, onSaved }) {
       <Field label="Editing allowed"><Select value={f.edit_allowed} onChange={(v) => setF({ ...f, edit_allowed: v })} options={yn} /></Field>
       <Field label="Reposting allowed"><Select value={f.repost_allowed} onChange={(v) => setF({ ...f, repost_allowed: v })} options={yn} /></Field>
       <Field label="Commercial use allowed"><Select value={f.commercial_allowed} onChange={(v) => setF({ ...f, commercial_allowed: v })} options={yn} /></Field>
+      <Field label="Platforms covered" hint="Publishing to an unticked platform is blocked." wide>
+        <div className="row">{RIGHTS_PLATFORMS.map((p) => (
+          <label key={p}><input type="checkbox" checked={(f.rights_platforms ?? RIGHTS_PLATFORMS).includes(p)} onChange={() => togglePlatform(p)} /> {p}</label>))}
+        </div>
+      </Field>
+      <Field label="Permission ends" hint="Leave empty if open-ended."><input type="date" value={f.rights_expires_at} onChange={(e) => setF({ ...f, rights_expires_at: e.target.value })} /></Field>
+      <Field label="Rights holder contact"><input value={f.rights_contact} onChange={(e) => setF({ ...f, rights_contact: e.target.value })} placeholder="who you asked, and how" /></Field>
       <Field label="Evidence (required to grant)" hint="e.g. written permission (date, from whom), license URL, contract reference." wide>
         <textarea value={f.rights_evidence} onChange={(e) => setF({ ...f, rights_evidence: e.target.value })} />
       </Field>
-      <div className="wide"><Button kind="primary" onClick={save} busy={busy}>Save rights</Button></div>
+      <div className="wide row">
+        <Button kind="primary" onClick={save} busy={busy}>Save rights</Button>
+        <Button onClick={makeDraft} busy={busy}>Draft permission request</Button>
+      </div>
+      {draft && (
+        <Field label={draft.subject} hint="Copy, fill in your name, send it to the rights holder, then set the status to “permission requested”." wide>
+          <textarea readOnly rows={14} value={draft.body} onFocus={(e) => e.target.select()} />
+        </Field>
+      )}
     </div>
   );
 }

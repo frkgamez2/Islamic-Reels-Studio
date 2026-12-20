@@ -120,6 +120,8 @@ export async function buildApp({ logger = !config.isTest } = {}) {
     api.post('/api/sources', async (req) => reciters.createSource(req.body || {}, actor(req)));
     api.get('/api/sources/:id', async (req) => reciters.getSource(id(req)));
     api.put('/api/sources/:id/rights', async (req) => reciters.updateRights(id(req), req.body || {}, actor(req)));
+    api.post('/api/sources/:id/permission-request', async (req) => reciters.permissionRequestDraft(id(req), req.body || {}));
+    api.get('/api/permissions', async () => reciters.permissionTracker());
     api.get('/api/sources/:id/ayah-audio', async (req) => {
       const folder = reciters.everyayahFolder(id(req));
       if (!folder) throw httpError(409, 'Only per-ayah sources can be tap-synced here');

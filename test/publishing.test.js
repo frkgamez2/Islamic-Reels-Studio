@@ -6,6 +6,14 @@ import { encrypt } from '../server/lib/auth.js';
 import { review } from '../server/lib/production.js';
 import { schedule, publishJob, getPublication, platformVariant, retryPublication, autoPublishTick, accountStatus, markPublishFailed } from '../server/lib/publishing.js';
 import { getProject } from '../server/lib/production.js';
+import { seedReciters, updateRights } from '../server/lib/reciters.js';
+
+// These fixtures stand for reels whose recitation permission was documented (QC passed);
+// the gate now re-checks the source itself, so record that grant.
+test.before(() => {
+  seedReciters();
+  updateRights('everyayah:Alafasy_128kbps', { license_status: 'permission_documented', edit_allowed: 'yes', repost_allowed: 'yes', rights_evidence: 'Test fixture grant' }, 'test');
+});
 
 const connect = (platform, meta = {}) => getDb().prepare(`INSERT OR REPLACE INTO social_accounts (platform, status, account_name, token_enc, scopes, expires_at, meta, updated_at) VALUES (?,?,?,?,?,?,?,?)`)
   .run(platform, 'connected', 'Test', encrypt({ access_token: 'tok' }), null, null, JSON.stringify(meta), now());

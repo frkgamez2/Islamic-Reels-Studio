@@ -14,7 +14,7 @@ import { httpError } from './auth.js';
 import { validateRange } from './quran.js';
 import { getStyle } from './visuals.js';
 import { checkOriginalText } from './accuracy.js';
-import { getSource } from './reciters.js';
+import { getSource, rightsSummary } from './reciters.js';
 
 // Renders are cached by spec; the renderer's own code is part of the key so a renderer
 // change (layout, legibility, effects) produces fresh videos instead of reusing stale ones.
@@ -222,10 +222,17 @@ export function review(id, { decision, notes }, actor) {
 }
 
 /** The single gate every publish path goes through. */
-export function publishGate(project) {
+export function publishGate(project, { platform, at = new Date() } = {}) {
   const reasons = [];
   if (!project.render || project.render.status !== 'done') reasons.push('No finished render.');
   if (project.render?.qc?.publishBlocked) reasons.push(...project.render.qc.blockers);
+  // QC checked rights at render time; a grant can lapse or not cover this platform, so re-check now.
+  const srcId = project.spec?.quran?.sourceId;
+  if (srcId && !project.render?.qc?.publishBlocked) {
+    const row = getDb().prepare('SELECT * FROM sources WHERE id=?').get(srcId);
+    const r = row ? rightsSummary(row, { at, platform }) : null;
+    if (!r?.publishable) reasons.push(...(r?.problems ?? ['Recitation source not found.']));
+  }
   const approval = project.reviews.find((r) => r.render_id === project.render?.id && r.decision === 'approve');
   if (getSetting('manual_approval') !== false && !approval) reasons.push('Not approved by the owner (manual approval is enabled).');
   if (project.status === 'rejected') reasons.push('Project was rejected.');

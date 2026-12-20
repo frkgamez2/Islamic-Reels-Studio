@@ -85,6 +85,11 @@ const MIGRATIONS = [
    CREATE UNIQUE INDEX publications_no_dupes ON publications(render_id, platform) WHERE status NOT IN ('cancelled', 'failed', 'blocked');`,
   `CREATE TABLE ai_usage (id INTEGER PRIMARY KEY, at TEXT NOT NULL, purpose TEXT, tier TEXT, provider TEXT, model TEXT,
      tokens_in INTEGER NOT NULL DEFAULT 0, tokens_out INTEGER NOT NULL DEFAULT 0, ok INTEGER NOT NULL, error TEXT);`,
+  // permission scope: which platforms a grant covers, when it lapses, who granted it, when it was requested
+  `ALTER TABLE sources ADD COLUMN rights_platforms TEXT;
+   ALTER TABLE sources ADD COLUMN rights_expires_at TEXT;
+   ALTER TABLE sources ADD COLUMN rights_contact TEXT;
+   ALTER TABLE sources ADD COLUMN permission_requested_at TEXT;`,
 ];
 
 export function now() {

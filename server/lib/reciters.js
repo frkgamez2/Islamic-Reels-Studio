@@ -90,12 +90,17 @@ export function hydrateSource(s) {
     ...s,
     tags: parseJson(s.tags, []),
     source_timestamps: parseJson(s.source_timestamps),
+    rights_platforms: parseJson(s.rights_platforms, null),
     rights: rightsSummary(s),
   };
 }
 
-export function rightsSummary(s) {
-  const granted = GRANTING.has(s.license_status);
+export const RIGHTS_PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook'];
+
+/** Rights as of `at`: a grant that has lapsed is not a grant; `platform` checks the grant's scope. */
+export function rightsSummary(s, { at = new Date(), platform } = {}) {
+  const expired = !!s.rights_expires_at && new Date(s.rights_expires_at) <= at;
+  const granted = GRANTING.has(s.license_status) && !expired;
   const canEdit = granted && s.edit_allowed === 'yes';
   const canRepost = granted && s.repost_allowed === 'yes';
   const canCommercial = granted && s.commercial_allowed === 'yes';
@@ -104,7 +109,11 @@ export function rightsSummary(s) {
   if (s.edit_allowed !== 'yes') problems.push('Editing permission not confirmed.');
   if (s.repost_allowed !== 'yes') problems.push('Reposting permission not confirmed.');
   if (granted && !s.rights_evidence) problems.push('No rights evidence recorded.');
-  return { canEdit, canRepost, canCommercial, publishable: canEdit && canRepost && !!s.rights_evidence, problems };
+  if (expired) problems.push(`Permission expired on ${s.rights_expires_at.slice(0, 10)} — renew it before publishing.`);
+  const scope = parseJson(s.rights_platforms, null);
+  const platformOk = !platform || !scope || scope.includes(platform);
+  if (!platformOk) problems.push(`Permission covers ${scope.join(', ') || 'no platforms'}, not ${platform}.`);
+  return { canEdit, canRepost, canCommercial, expired, platforms: scope, publishable: canEdit && canRepost && !!s.rights_evidence && platformOk, problems };
 }
 
 export function listSources({ reciterId, surah, style, kind, q } = {}) {
@@ -155,8 +164,74 @@ export function updateRights(id, body, actor) {
   const evidence = body.rights_evidence ?? s.rights_evidence;
   if (GRANTING.has(status) && !String(evidence || '').trim())
     throw httpError(400, 'Rights evidence (e.g. written permission, license URL, contract reference) is required for this status');
+  let platforms = s.rights_platforms ?? null;
+  if (body.rights_platforms !== undefined) {
+    if (body.rights_platforms !== null && (!Array.isArray(body.rights_platforms) || body.rights_platforms.some((x) => !RIGHTS_PLATFORMS.includes(x))))
+      throw httpError(400, `rights_platforms must be null (all platforms) or a list of: ${RIGHTS_PLATFORMS.join(', ')}`);
+    platforms = body.rights_platforms === null ? null : JSON.stringify([...new Set(body.rights_platforms)]);
+  }
+  let expires = s.rights_expires_at ?? null;
+  if (body.rights_expires_at !== undefined) {
+    if (body.rights_expires_at && Number.isNaN(+new Date(body.rights_expires_at))) throw httpError(400, 'rights_expires_at must be a date');
+    expires = body.rights_expires_at ? new Date(body.rights_expires_at).toISOString() : null;
+  }
+  const contact = body.rights_contact !== undefined ? (String(body.rights_contact || '').trim() || null) : s.rights_contact ?? null;
+  const requestedAt = status === 'permission_requested' && s.license_status !== 'permission_requested' ? now() : s.permission_requested_at ?? null;
   getDb().prepare(`UPDATE sources SET license_status=?, edit_allowed=?, repost_allowed=?, commercial_allowed=?, rights_evidence=?,
-    rights_verified_by=?, rights_verified_at=? WHERE id=?`).run(status, edit, repost, commercial, evidence ?? null, actor, now(), id);
-  audit(actor, 'source.rights_updated', id, { status, edit, repost, commercial });
+    rights_verified_by=?, rights_verified_at=?, rights_platforms=?, rights_expires_at=?, rights_contact=?, permission_requested_at=? WHERE id=?`)
+    .run(status, edit, repost, commercial, evidence ?? null, actor, now(), platforms, expires, contact, requestedAt, id);
+  audit(actor, 'source.rights_updated', id, { status, edit, repost, commercial, platforms, expires });
   return getSource(id);
+}
+
+const PLATFORM_NAMES = { youtube: 'YouTube Shorts', instagram: 'Instagram Reels', tiktok: 'TikTok', facebook: 'Facebook Reels' };
+
+/** A permission-request letter for the rights holder. It states exactly what will be done with the recording
+ *  so the answer can be recorded as scoped evidence. It quotes no Quranic text and invents no facts: the
+ *  reciter, source URL and channel come from the database or the owner. */
+export function permissionRequestDraft(id, { channelName, platforms = RIGHTS_PLATFORMS, commercial = false, surahs } = {}) {
+  const s = getSource(id);
+  const r = s.reciter_id ? getReciter(s.reciter_id) : null;
+  const who = r ? r.name : 'the reciter';
+  const where = platforms.filter((p) => PLATFORM_NAMES[p]).map((p) => PLATFORM_NAMES[p]);
+  if (!where.length) throw httpError(400, `platforms must include one of: ${RIGHTS_PLATFORMS.join(', ')}`);
+  const channel = String(channelName || '').trim() || '[your channel name]';
+  const range = Array.isArray(surahs) && surahs.length ? `Surahs ${surahs.map(Number).filter((n) => n >= 1 && n <= 114).join(', ')}` : 'short passages (typically 3–10 ayat)';
+  const subject = `Permission request: short Quran recitation reels using ${who}'s recitation`;
+  const body = [
+    'As-salamu alaykum wa rahmatullahi wa barakatuh,',
+    '',
+    `I run "${channel}", which publishes short Quran recitation reels. I would like permission to use ${who}'s recitation`
+      + (s.url ? ` from ${s.url}` : '') + ' in these reels.',
+    '',
+    'Exactly how the recording would be used:',
+    `• Content: ${range}, recited audio unaltered in pitch and speed; only trimmed at ayah boundaries, with a short fade in/out.`,
+    '• Picture: the Arabic text from the Tanzil Uthmani text with a published translation, shown in sync with the recitation, over calm original backgrounds (no music, no images of people).',
+    `• Credit: "Recited by ${who}" on screen and in every caption, with a link to your official page if you wish.`,
+    `• Platforms: ${where.join(', ')}.`,
+    `• Monetisation: ${commercial ? 'the channel may be monetised by the platform; I am asking for commercial use.' : 'not monetised — non-commercial use only.'}`,
+    '',
+    'If you agree, could you reply confirming (1) that editing as described is allowed, (2) that posting on the platforms above is allowed, '
+      + (commercial ? '(3) that commercial use is allowed, ' : '') + 'and any end date or conditions. I will remove any reel on request.',
+    '',
+    'JazakAllahu khayran,',
+    '[your name]',
+  ].join('\n');
+  return { sourceId: id, reciter: who, subject, body, platforms: platforms.filter((p) => PLATFORM_NAMES[p]), commercial: !!commercial };
+}
+
+/** Where every source stands: waiting requests (follow up after 14 days), grants about to lapse (30 days). */
+export function permissionTracker({ at = new Date() } = {}) {
+  const day = 86400000;
+  return getDb().prepare("SELECT * FROM sources WHERE kind != 'video' ORDER BY id").all().map(hydrateSource).map((s) => {
+    const waitingDays = s.license_status === 'permission_requested' && s.permission_requested_at ? Math.floor((at - new Date(s.permission_requested_at)) / day) : null;
+    const expiresInDays = s.rights_expires_at ? Math.floor((new Date(s.rights_expires_at) - at) / day) : null;
+    let action = null;
+    if (s.license_status === 'unverified') action = 'request_permission';
+    else if (waitingDays !== null && waitingDays >= 14) action = 'follow_up';
+    else if (s.rights.expired) action = 'renew';
+    else if (expiresInDays !== null && expiresInDays <= 30 && s.rights.publishable) action = 'renew_soon';
+    return { id: s.id, title: s.title, reciter_id: s.reciter_id, license_status: s.license_status, contact: s.rights_contact,
+      platforms: s.rights_platforms, waitingDays, expiresInDays, publishable: s.rights.publishable, action };
+  });
 }

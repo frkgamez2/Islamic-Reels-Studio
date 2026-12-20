@@ -46,3 +46,43 @@ test('hooks blocked by the accuracy engine cannot be saved; no ambience under re
   assert.throws(() => createProject({ title: 'x', format: 'recitation-hook', spec: { ...base, hook: { text: 'The Prophet said this will change your life' } } }, 't'), /accuracy engine/);
   assert.throws(() => createProject({ title: 'x', format: 'recitation-arabic', spec: { ...base, ambience: 'rain' } }, 't'), /No background sound/);
 });
+
+test('permission scope: a lapsed grant or an uncovered platform closes the publish gate', async () => {
+  setSetting('manual_approval', false);
+  const id = await fakeRenderedProject();
+  updateRights('everyayah:Alafasy_128kbps', { license_status: 'permission_documented', edit_allowed: 'yes', repost_allowed: 'yes',
+    rights_evidence: 'Email from rights holder 2026-12-01', rights_platforms: ['youtube'], rights_expires_at: '2027-06-30' }, 'test');
+  assert.equal(publishGate(getProject(id), { platform: 'youtube' }).allowed, true);
+  const ig = publishGate(getProject(id), { platform: 'instagram' });
+  assert.equal(ig.allowed, false);
+  assert.match(ig.reasons.join(' '), /covers youtube, not instagram/);
+  const late = publishGate(getProject(id), { platform: 'youtube', at: new Date('2027-07-01') });
+  assert.equal(late.allowed, false);
+  assert.match(late.reasons.join(' '), /expired on 2027-06-30/);
+  assert.throws(() => updateRights('everyayah:Alafasy_128kbps', { rights_platforms: ['myspace'] }, 'test'), /rights_platforms/);
+  updateRights('everyayah:Alafasy_128kbps', { rights_platforms: null, rights_expires_at: null }, 'test');
+  assert.equal(publishGate(getProject(id), { platform: 'instagram' }).allowed, true);
+  setSetting('manual_approval', true);
+});
+
+test('permission request: scoped letter from database facts, then tracked until follow-up', async () => {
+  const { permissionRequestDraft, permissionTracker } = await import('../server/lib/reciters.js');
+  const d = permissionRequestDraft('everyayah:MaherAlMuaiqly128kbps',
+    { channelName: 'Quiet Ayat', platforms: ['youtube', 'tiktok'], surahs: [94, 112] });
+  assert.equal(d.reciter, 'Maher Al-Muaiqly');
+  assert.match(d.body, /"Quiet Ayat"/);
+  assert.match(d.body, /YouTube Shorts, TikTok/);
+  assert.match(d.body, /Surahs 94, 112/);
+  assert.match(d.body, /non-commercial/);
+  assert.match(d.body, /https:\/\/everyayah\.com\/data\/MaherAlMuaiqly128kbps\//);
+  assert.throws(() => permissionRequestDraft('everyayah:MaherAlMuaiqly128kbps', { platforms: ['myspace'] }), /platforms/);
+
+  let row = permissionTracker().find((r) => r.id === 'everyayah:MaherAlMuaiqly128kbps');
+  assert.equal(row.action, 'request_permission');
+  updateRights('everyayah:MaherAlMuaiqly128kbps', { license_status: 'permission_requested', rights_contact: 'official site contact form' }, 'test');
+  const in15days = new Date(Date.now() + 15 * 86400000);
+  row = permissionTracker({ at: in15days }).find((r) => r.id === 'everyayah:MaherAlMuaiqly128kbps');
+  assert.equal(row.waitingDays, 15);
+  assert.equal(row.action, 'follow_up');
+  assert.equal(row.contact, 'official site contact form');
+});
