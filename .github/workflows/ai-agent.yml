@@ -51,9 +51,15 @@ jobs:
           failed=0
           run_one() {  # $1 = task text. Red tests -> the task's commits are dropped, so the branch stays green.
             local task=$1 tier=${tier0:-auto} start code verdict="not run (no test command)" dropped=""
+            # a queue line may carry its own "(test: ...)" / "(files: ...)" / "(tier: ...)"; otherwise task.md's apply
+            local files_t=$files test_t=$AI_CODE_TEST_CMD v
+            v=$(grep -oP '\(files:\s*\K[^)]+' <<<"$task" || true); [ -n "$v" ] && files_t=$v
+            v=$(grep -oP '\(test:\s*\K[^)]+' <<<"$task" || true); [ -n "$v" ] && test_t=$v
+            v=$(grep -oP '\(tier:\s*\K[a-z]+' <<<"$task" || true); [ -n "$v" ] && tier=$v
+            local AI_CODE_TEST_CMD=$test_t; export AI_CODE_TEST_CMD
             start=$(git rev-parse HEAD)
             set +e
-            creator-intelligence/coding-agent/ai-code "$tier" "$task" $files --yes-always --no-pretty --no-stream > /tmp/run.log 2>&1
+            creator-intelligence/coding-agent/ai-code "$tier" "$task" $files_t --yes-always --no-pretty --no-stream > /tmp/run.log 2>&1
             code=$?
             if [ -n "$AI_CODE_TEST_CMD" ] && [ "$AI_CODE_TEST_CMD" != none ]; then
               if bash -c "$AI_CODE_TEST_CMD" > /tmp/final-tests.log 2>&1; then verdict=passed; else verdict=FAILED; code=1; failed=1; fi
