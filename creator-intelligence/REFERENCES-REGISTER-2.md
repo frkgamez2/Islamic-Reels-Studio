@@ -88,3 +88,23 @@ are not readable from this session; links sent only there cannot be seen.
   (not the embed) gave the full caption and the cover frame, but no video URL. Instagram serves the video only to signed-in
   sessions, so it was not watched. Seen on the covers: big-number hero ("$100", "24 things to install"), a two-line
   promise, and a live-HUD frame ("REC", "TOKEN METER · LIVE"). All 4 are comment-for-DM promos.
+
+## Update 20 Dec 2026 (c): new link plus re-check
+**Total unique links: 32** (31 + DeZzNXlTELF). **Fully analysed: 25. Partly inspected: 3. Video not watchable: 4.**
+- **DeZzNXlTELF** (@petergriffin.ai, 65.6 s, 1.7M views): **fully watched.** Video downloaded from the public embed; 12 frames
+  reviewed; full audio transcribed (Gemini audio via the free router). Format: split screen. Top half is a "proof" panel
+  (screenshots, logos, a usage-limit meter); bottom half has two cartoon characters over blurred parkour gameplay; captions
+  are 1–2 words with the keyword coloured. Script: skeptic asks, expert answers. Each item is a claim, then the skeptic
+  restates it as a relatable payoff ("So Claude finally remembers things?"), then the next item. Tools named: FreeLLMAPI
+  (multi-model auto-switching; our router already does this), Strix (open-source app security scanner; worth a TRIAL on
+  shipped sites), Claude-Mem (covered by .agent/history.md), Agent Reach, claude-code-setup. Ends with a comment-for-DM CTA.
+  The characters are copyrighted, so we take only the dialogue *structure*, never the characters.
+- **Carousels re-checked with the public embed's sidecar data (new method):** Dg2hLhAmGi2 now shows all 12 slides
+  ("60 things… in 10 teams", cover + 10 team slides + CTA). DgkT91bE1ul shows 7/7 and DgP9J2aE5H6 shows 5/5; each slide's own
+  counter confirms the set is complete. All three are now **fully inspected**.
+  DgP9J2aE5H6 (Islamic animations) shows 4 illustrated looks (Dusk, Warm, Ember, Story): silhouette landscapes in warm
+  gradients. Islamic-Reels-Studio already has 8 photographic HDRI looks; an illustrated-silhouette look would be a new
+  art pipeline. **Planned, not built.**
+- **Still partial:** DhBEbsItoAn, DgqWmB1kxBq, DhDJ3HEDXGz. The embed now serves 1 image and no sidecar.
+- **Still video not watchable:** DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1. The embed returns a cover with
+  "Watch on Instagram" and no video URL. Re-checked once on 20 Dec; not retried further.
