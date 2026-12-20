@@ -36,7 +36,7 @@ export const VISUAL_STYLES = [
       layers: ['#6b3a5c', '#4a2648', '#2e1733', '#170b1d'], haze: 'rgba(40,16,40,0.22)', mosqueLayer: 1 } },
   { id: 'illustrated-night', name: 'Illustrated: Crescent Night', kind: 'illustrated', effects: ['grain', 'vignette'], mood: ['peaceful', 'reflective'],
     palette: { sky: ['#050a1f', '#0d1b3d', '#1d3566', '#3d5a8a'], stars: true, orb: { x: 0.76, y: 0.31, r: 52, color: '#f4ecd0', glow: 'rgba(200,210,255,0.35)', crescent: true, rise: 0 },
-      layers: ['#1f3358', '#162643', '#0d1830', '#060c1a'], haze: 'rgba(10,20,45,0.25)', mosqueLayer: 2 } },
+      layers: ['#2c4a78', '#203a63', '#16294a', '#0c1830'], haze: 'rgba(10,20,45,0.2)', mosqueLayer: 1 } },
   { id: 'illustrated-ember', name: 'Illustrated: Ember Desert', kind: 'illustrated', effects: ['grain', 'vignette'], mood: ['powerful', 'awe'],
     palette: { sky: ['#3a1208', '#8a2c10', '#d2561c', '#f39a3c', '#fbd38a'], orb: { x: 0.5, y: 0.62, r: 95, color: '#fff0c8', glow: 'rgba(255,170,80,0.6)', rise: 60 },
       layers: ['#b8521f', '#8a3714', '#5c220b', '#2e1005'], haze: 'rgba(80,25,5,0.2)', mosqueLayer: 2 } },

@@ -55,3 +55,18 @@ test('passage advice flags partial surahs for review and recognises complete one
   assert.equal(passageAdvice(94, 5, 6)[0].level, 'review');
   assert.equal(getBasmala({}).key, '1:1');
 });
+
+test('ayah 1 never shows the Basmala as part of the ayah (except Al-Fatiha); 27:30 keeps it', () => {
+  const a = getAyahs(94, 1, 1)[0];
+  assert.equal(a.basmalaRemoved, true);
+  assert.equal(a.words.length, 4);
+  assert.ok(!a.text.includes('ٱلرَّحِيمِ'));
+  assert.equal(a.words[0].index, 0);
+  assert.equal(getAyahs(95, 1, 1)[0].words.length, 2); // variant spelling بِّسْمِ is handled too
+  assert.equal(getAyahs(1, 1, 1)[0].basmalaRemoved, false);
+  assert.equal(getAyahs(9, 1, 1)[0].basmalaRemoved, false);
+  assert.ok(getAyahs(27, 30, 30)[0].text.includes('بِسْمِ'));
+  let n = 0;
+  for (let s = 1; s <= 114; s++) if (getAyahs(s, 1, 1)[0].basmalaRemoved) n++;
+  assert.equal(n, 112);
+});

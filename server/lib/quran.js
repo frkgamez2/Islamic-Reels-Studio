@@ -30,12 +30,21 @@ export function getAyahs(surah, from, to, { translation = 'en.sahih', transliter
   const rows = ref.prepare('SELECT * FROM ayahs WHERE surah = ? AND ayah BETWEEN ? AND ? ORDER BY ayah').all(r.surah.number, r.from, r.to);
   const tr = ref.prepare('SELECT text FROM translations WHERE edition = ? AND surah = ? AND ayah = ?');
   const words = ref.prepare('SELECT idx, text, pause FROM words WHERE surah = ? AND ayah = ? ORDER BY idx');
-  return rows.map((a) => ({
+  return rows.map((a) => {
+    let ws = words.all(a.surah, a.ayah).map((w) => ({ index: w.idx, text: w.text, pause: w.pause }));
+    let text = a.text;
+    const stripped = leadingBasmalaWords(a.surah, a.ayah, ws);
+    if (stripped) {
+      ws = ws.slice(stripped).map((w, i) => ({ ...w, index: i }));
+      text = ws.map((w) => w.text + (w.pause ? ' ' + w.pause : '')).join(' ');
+    }
+    return {
     surah: a.surah,
     ayah: a.ayah,
     key: `${a.surah}:${a.ayah}`,
-    text: a.text,
-    words: words.all(a.surah, a.ayah).map((w) => ({ index: w.idx, text: w.text, pause: w.pause })),
+    text,
+    basmalaRemoved: !!stripped,
+    words: ws,
     translation: tr.get(translation, a.surah, a.ayah)?.text ?? null,
     translationEdition: translation,
     transliteration: transliteration ? tr.get('en.transliteration', a.surah, a.ayah)?.text ?? null : null,
@@ -44,7 +53,19 @@ export function getAyahs(surah, from, to, { translation = 'en.sahih', transliter
     sajda: !!a.sajda,
     crossVerified: !!a.cross_verified,
     ayahNumberAr: arabicNumber(a.ayah),
-  }));
+    };
+  });
+}
+
+// The bundled Uthmani export (alquran.cloud format) prefixes the Basmala to ayah 1 of every surah except
+// Al-Fatiha (where it IS ayah 1) and At-Tawbah (which has none). The Basmala is not part of those ayat:
+// the translation and transliteration of e.g. 94:1 do not contain it, and the recitation of ayah 1 does
+// not either. Return how many leading words to drop (0 when the ayah does not start with it).
+const BASMALA_SKELETON = ['بسم', 'الله', 'الرحمن', 'الرحيم'];
+const basmalaSkel = (w) => w.normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[ٱأإآ]/g, 'ا');
+export function leadingBasmalaWords(surah, ayah, ws) {
+  if (ayah !== 1 || surah === 1 || surah === 9 || ws.length <= 4) return 0;
+  return BASMALA_SKELETON.every((b, i) => basmalaSkel(ws[i].text) === b) ? 4 : 0;
 }
 
 export function getBasmala(opts) {

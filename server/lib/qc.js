@@ -167,7 +167,11 @@ export async function runQc({ project, composed, renderResult, outFile }) {
       src.rights.publishable ? `${src.license_status}; evidence: ${src.rights_evidence}` : `${src.rights.problems.join(' ')} Record written permission from the rights holder in Sources before publishing.`));
     checks.push(check('rights', 'Reciter attribution shown', composed.attribution.reciter ? 'pass' : 'fail', `On screen: "Recited by ${composed.attribution.reciter}" and source "${composed.attribution.source}".`));
   }
-  checks.push(check('rights', 'Background footage licence', composed.style.asset.license === 'CC0' ? 'pass' : 'review', `${composed.style.asset.title} by ${composed.style.asset.author} — ${composed.style.asset.license} (${composed.style.asset.url})`));
+  const bg = composed.style.asset;
+  const ownArt = bg.license === 'Original' && String(bg.id || '').startsWith('procedural:');
+  checks.push(check('rights', 'Background visual licence', bg.license === 'CC0' || ownArt ? 'pass' : 'review',
+    ownArt ? `${bg.title}: drawn by the studio's own renderer (original procedural illustration, no third-party asset).`
+      : `${bg.title} by ${bg.author} — ${bg.license}${bg.url ? ` (${bg.url})` : ''}`));
 
   // ---------------- summary
   const blockingFail = checks.filter((c) => c.blocking && c.status === 'fail');
