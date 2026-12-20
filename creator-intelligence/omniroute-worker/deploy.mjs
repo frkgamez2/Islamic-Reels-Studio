@@ -4,6 +4,12 @@
 // exist yet, generates a client key, stores it there (mode 600) and sets it as the CLIENT_API_KEY secret.
 // It never prints a secret. GEMINI_API_KEY and GROQ_API_KEY are added by the owner in the dashboard.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+// Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY=1: behind a proxy, re-run with it enabled.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+  process.exit(r.status ?? 1);
+}
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 const API = "https://api.cloudflare.com/client/v4";
