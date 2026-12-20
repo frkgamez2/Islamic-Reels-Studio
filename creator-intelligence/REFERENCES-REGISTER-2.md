@@ -56,7 +56,7 @@ DgNd6ydkU1I, Dgxk0t1k1R7, DgqWmB1kxBq and DgVW9IukYda are carousels/posts covere
 - UI UX Pro Max / Taste / Impeccable skills, textura.us prompts (DZfrJJguRhM, DewmsCTtljp, DgvJia0CJHx): design-rule packs for Claude.
   3D-Websites already has its own BUILD-PLAYBOOK and a delivery gate that passes; adopt only after a licence check.
 - HyperFrames, Blender MCP (Dfzd8TCsJaV): HyperFrames fits YouTube-Production's TS render path (next to evaluate); Blender MCP needs Blender.
-- Wan 2.2 (Dg8FK_hIf0u): needs a large GPU. Fish Audio (De5dsuzDx6X): paid API beyond a small quota. Higgsfield: paid.
+- Wan 2.2 (Dg8FK_hIf0u): needs a large GPU. Fish Audio (De5dsuzDx6X): paid API beyond a small quota. Higgsfield: credit-based, approval only (TOOL-SELECTION.md).
 - Promo/"DM me" posts (8 rated promo/DM bait by the analysis): no method shown beyond the claim.
 - Islamic reels (Dg5csckvaOk, DgP9J2aE5H6): any automation keeps the rule never to invent Quran/Hadith text and to verify sources.
 
@@ -68,3 +68,8 @@ DgNd6ydkU1I, Dgxk0t1k1R7, DgqWmB1kxBq and DgVW9IukYda are carousels/posts covere
   **Code-driven script→voice→animation→render** (DgL4IsIu-YO) already exists in YouTube-Production and Shorts-Studio.
 - Applied from watched videos this round: SuperClip/virality ideas → Shorts-Studio editor second opinion; retention re-hook loop →
   YouTube-Production long-form drop-off finder (ported from Shorts-Studio).
+
+## Update 20 Dec 2026 (b)
+- **DhDJ3HEDXGz**: inaccessible. The public embed page returned no caption, owner or media URL (login wall), so nothing
+  was applied. A screen recording is needed to analyse it.
+- Higgsfield is now an approval-only premium option (see TOOL-SELECTION.md); it is no longer simply "paid: rejected".

@@ -17,6 +17,7 @@ and no project code. Each project applies what fits it in its own repository.
 | [REFERENCES.md](REFERENCES.md) | Every reference studied: what it is, how it was checked, what to take from it |
 | [TECHNIQUES.md](TECHNIQUES.md) | The 19 technique areas. Each technique gives what it is, why it works, where it fits, how to build it, which projects benefit and how to test it |
 | [TOOLS.md](TOOLS.md) | Tools and repositories evaluated, with licence, cost, fit and a decision |
+| [TOOL-SELECTION.md](TOOL-SELECTION.md) | Which engine for which task: free defaults, Higgsfield as an approval-only premium option, coding tiers |
 | [OMNIROUTE.md](OMNIROUTE.md) | Multi-model fallback research and setup plan |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | vidIQ, YouTube, TikTok, Instagram: what is connected, and what is not |
 | [QUALITY.md](QUALITY.md) | Cross-project quality-control checklist (videos and websites) |

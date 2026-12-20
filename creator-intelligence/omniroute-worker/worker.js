@@ -181,14 +181,40 @@ async function resolveTargets(env, requested) {
   return { tier: tier || "explicit", targets: out };
 }
 
-function cooldownFor(status, text, headers) {
+// Free-tier per-minute caps (tokens in + requested out) that a single request can exceed outright: sending a
+// bigger request only earns a 413/429 "Request too large", so such models are skipped for that request.
+const REQUEST_TOKEN_CAP = { "groq/openai/gpt-oss-20b": 8000, "groq/openai/gpt-oss-120b": 8000, "groq/qwen/qwen3.8-27b": 6000 };
+const OUTPUT_TOKEN_CAP = { "groq/qwen/qwen3.8-27b": 1000 };
+function estimateTokens(body) {
+  let chars = 0;
+  for (const m of body.messages || []) chars += typeof m.content === "string" ? m.content.length : JSON.stringify(m.content || "").length;
+  return Math.ceil(chars / 3.6);
+}
+function fitsRequest(id, body) {
+  const out = Math.min(body.max_tokens || 1024, OUTPUT_TOKEN_CAP[id] ?? Infinity);
+  return !(id in REQUEST_TOKEN_CAP) || estimateTokens(body) + out <= REQUEST_TOKEN_CAP[id];
+}
+// Seconds until the next daily quota reset: Gemini free tier resets at midnight Pacific (08:00 UTC, PST),
+// Workers AI neurons at 00:00 UTC; others are assumed to reset at 00:00 UTC.
+function untilDailyReset(provider, now = new Date()) {
+  const hour = provider === "gemini" ? 8 : 0;
+  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour, 5));
+  if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
+  return Math.ceil((next - now) / 1000);
+}
+
+function cooldownFor(status, text, headers, provider = "") {
+  // Too large for this model's per-minute cap: says nothing about smaller requests, so no cooldown.
+  if ((status === 413 || status === 429) && /request too large|reduce your message size/i.test(text)) return 0;
   const retry = Number(headers.get("retry-after"));
   const m = /try again in (?:(\d+)m)?([\d.]+)s/i.exec(text) || /retry in ([\d.]+)s/i.exec(text);
   let s = null;
   if (Number.isFinite(retry) && retry > 0) s = retry;
   else if (m) s = m.length === 3 ? Number(m[1] || 0) * 60 + Number(m[2]) : Number(m[1]);
   if (status === 429) {
-    if (/per day|daily|RPD|TPD|quota/i.test(text) && !s) s = 3600;
+    // Daily allowance used up: wait for the reset instead of retrying every hour.
+    if (/per day|daily|RequestsPerDay|RPD|TPD|free allocation/i.test(text)) s = Math.max(s ?? 0, untilDailyReset(provider));
+    else if (/quota/i.test(text) && !s) s = 3600;
     return Math.min(Math.max(s ?? 60, 5), 86_400);
   }
   if (status === 404) return 3600;      // model retired or not offered on this key
@@ -240,7 +266,7 @@ async function workersAI(env, b) {
 // Call the chain. Returns { res, target, attempts, upstreamJson } or a final error response.
 async function route(env, ctx, fmt, body) {
   await ensureSchema(env);
-  const { tier, targets } = await resolveTargets(env, body.model);
+  let { tier, targets } = await resolveTargets(env, body.model);
   if (!targets.length) return { error: json({ error: { message: `no configured provider can serve model "${body.model}"`, type: "invalid_request_error" } }, 400) };
 
   const now = Date.now();
@@ -250,6 +276,9 @@ async function route(env, ctx, fmt, body) {
     for (const r of rows) cooling.set(r.target, r.until);
   }
   // Try models that are not cooling down first; if all are, try them anyway, soonest-recovering first.
+  // Models whose per-minute cap this single request exceeds are left out entirely (unless nothing else is left).
+  const fitting = targets.filter((t) => fitsRequest(`${t.provider}/${t.model}`, body));
+  if (fitting.length) targets = fitting;
   const ready = targets.filter((t) => !cooling.has(`${t.provider}/${t.model}`));
   // Cooling models stay in the chain as a last resort, soonest-recovering first.
   const health = await recentHealth(env);
@@ -292,7 +321,7 @@ async function route(env, ctx, fmt, body) {
       return { res, target: t, attempts: i + 1, skipped, trail, log };
     }
     if (res) text = await res.text().catch(() => "");
-    const cd = cooldownFor(status, text, res ? res.headers : new Headers());
+    const cd = cooldownFor(status, text, res ? res.headers : new Headers(), t.provider);
     trail.push(`${id}:${status || "ERR"}`);
     const err = redact(text);
     ctx.waitUntil(writeCall(env, { fmt, tier, provider: t.provider, model: t.model, status, ok: 0, latency: Date.now() - started, attempt: i + 1, error: err }));
