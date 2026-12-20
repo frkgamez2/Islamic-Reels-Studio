@@ -82,6 +82,8 @@ jobs:
             fi
             set -e
             local commits; commits=$(git log --oneline "$start"..HEAD | sed 's/^/- /')
+            echo "::group::agent output"; tail -60 /tmp/run.log; echo "::endgroup::"
+            if [ -z "$commits" ]; then verdict="NO CHANGE (agent made no commit)"; code=1; failed=1; fi
             if [ "$verdict" = FAILED ]; then rm -rf /tmp/agent-keep; cp -r .agent /tmp/agent-keep; git reset -q --hard "$start"; rm -rf .agent; cp -r /tmp/agent-keep .agent; dropped=" (commits dropped: tests failed)"; tail -30 /tmp/final-tests.log; fi
             { echo; echo "## $(date -u +%FT%TZ) run ${GITHUB_RUN_ID} (tier $tier, exit $code)"; echo "Task: $(echo "$task" | head -3)";
               echo "Final tests: $verdict"; echo "Commits$dropped:"; echo "$commits";
