@@ -44,3 +44,18 @@ vidIQ has no connector in this session.
   commits). Safest first task: coding-agent/FIRST-TASK.md.
 - References reconciled (26 vs 22 explained); 4 carousels partly seen; 4 reels inaccessible (listed in register).
 - HyperFrames evaluated, not integrated (duplicates Remotion). vidIQ connector exists in the directory; owner must connect it.
+
+## Update 20 Dec 2026 (complete-execution round)
+- **Agent sign-in without a secret:** the Actions workflow now uses GitHub's built-in OIDC identity token when repo secret
+  `OMNIROUTE_API_KEY` is absent. Router endpoint `POST /auth/github` verifies GitHub's signature, issuer, audience
+  `creator-ai-router` and owner `frkgamez2`, then issues a 2-hour HMAC session key (masked in logs). Code done, actionlint
+  clean, negative paths designed; **router redeploy needs owner approval** (this session's deploy call was held for approval).
+- **ai-code fixes (live-verified):** free providers were cutting replies at ~1.7K tokens (empty/truncated files). Added
+  `aider-models.yml` + `aider-metadata.json` (max_tokens 8–12K, $0 cost metadata); `.aider*` kept out of commits;
+  `--no-gitignore`. New `auto` tier (default): strong for refactor/security/architecture, fast for short tasks, else coding.
+- **Delegated to the free agent this round (then reviewed):** Shorts-Studio `media/second_opinion.py` (editor second opinion on
+  the clip shortlist, router fast tier, no-op offline; 290 tests pass; live router call promoted the stronger clip) and
+  YouTube-Production `analytics/retention.ts` (long-form drop-off finder with re-hook advice per script section; 18 tests, tsc clean).
+- **3D-Websites RainTech:** scanned fir foliage (Poly Haven fir_tree_01), mowed-lawn blades/stripes, spray breakup, mountain
+  erosion detail, window interiors, graded ledgestone/cedar/slate, iPhone hero shows the irrigation. Gate PASS 6/6.
+- Still blocked: Actions secrets API (proxy), vidIQ connector (owner must connect), 4 Instagram reels with playback disabled.

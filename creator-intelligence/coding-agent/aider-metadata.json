@@ -1,0 +1,5 @@
+{
+  "openai/fast": { "max_input_tokens": 32000, "max_output_tokens": 8000, "input_cost_per_token": 0, "output_cost_per_token": 0, "litellm_provider": "openai", "mode": "chat" },
+  "openai/coding": { "max_input_tokens": 64000, "max_output_tokens": 12000, "input_cost_per_token": 0, "output_cost_per_token": 0, "litellm_provider": "openai", "mode": "chat" },
+  "openai/strong": { "max_input_tokens": 64000, "max_output_tokens": 12000, "input_cost_per_token": 0, "output_cost_per_token": 0, "litellm_provider": "openai", "mode": "chat" }
+}

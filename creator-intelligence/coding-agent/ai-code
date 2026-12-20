@@ -1,12 +1,19 @@
 #!/usr/bin/env bash
 # Free coding agent: Aider on the creator AI router (Gemini, Groq, Workers AI, OpenRouter with automatic fallback).
-#   ai-code [fast|coding|strong] "task" [files...]    run inside any of the four repos
+#   ai-code [auto|fast|coding|strong] "task" [files...]    run inside any of the four repos
+#   auto (default): strong for design/refactor/security/architecture work, fast for short single-step tasks, else coding.
 # Needs: OMNIROUTE_BASE_URL (router /v1 URL) and OMNIROUTE_API_KEY (router client key) in the environment.
 # Aider edits files, runs the repo's tests after each edit (--auto-test) and fixes failures, and commits each
 # change on the current branch. It never pushes; review with `git log -p` and push yourself.
 set -euo pipefail
-tier=coding; case "${1:-}" in fast|coding|strong) tier=$1; shift;; esac
-task=${1:?usage: ai-code [fast|coding|strong] "task" [files...]}; shift
+tier=auto; case "${1:-}" in auto|fast|coding|strong) tier=$1; shift;; esac
+task=${1:?usage: ai-code [auto|fast|coding|strong] "task" [files...]}; shift
+if [ "$tier" = auto ]; then
+  if grep -qiE 'refactor|architect|redesign|security|migrat|concurren|race condition' <<<"$task"; then tier=strong
+  elif [ ${#task} -lt 160 ] && [ $# -le 1 ]; then tier=fast
+  else tier=coding; fi
+  echo "ai-code: tier $tier (auto)" >&2
+fi
 : "${OMNIROUTE_BASE_URL:?set OMNIROUTE_BASE_URL}" "${OMNIROUTE_API_KEY:?set OMNIROUTE_API_KEY}"
 export OPENAI_API_BASE=$OMNIROUTE_BASE_URL OPENAI_API_KEY=$OMNIROUTE_API_KEY
 branch=$(git rev-parse --abbrev-ref HEAD)
@@ -16,5 +23,7 @@ elif [ -f package.json ] && grep -q '"test"' package.json; then test_cmd="npm te
 elif [ -f pyproject.toml ] || [ -d tests ]; then test_cmd="python3 -m pytest -q -x"
 else test_cmd=""; fi
 read_args=(); for f in CLAUDE.md AGENTS.md CONVENTIONS.md docs/BUILD-PLAYBOOK.md creator-intelligence/QUALITY.md; do [ -f "$f" ] && read_args+=(--read "$f"); done
-exec aider --model "openai/$tier" --edit-format whole --no-show-model-warnings --no-check-update --no-analytics \
+g=$(git rev-parse --git-dir); grep -qxF ".aider*" "$g/info/exclude" 2>/dev/null || echo ".aider*" >> "$g/info/exclude"
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+exec aider --model "openai/$tier" --edit-format whole --model-settings-file "$here/aider-models.yml" --model-metadata-file "$here/aider-metadata.json" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \
   --map-tokens 1024 "${read_args[@]}" ${test_cmd:+--test-cmd "$test_cmd" --auto-test} --message "$task" "$@"

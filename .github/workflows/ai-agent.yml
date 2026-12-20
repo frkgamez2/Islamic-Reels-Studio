@@ -1,17 +1,18 @@
 # Independent coding agent on GitHub Actions: Aider + the free creator AI router. Runs without Claude or a computer.
 # Trigger from an iPhone: edit .agent/task.md on a working branch (github.com → file → pencil → Commit changes).
-#   task.md format: optional lines "tier: fast|coding|strong", "files: a.py b.ts", "test: <command>" (use "test: none"
+#   task.md format: optional lines "tier: auto|fast|coding|strong", "files: a.py b.ts", "test: <command>" (use "test: none"
 #   to skip tests, e.g. when they need a database), then the task in plain words.
 # The agent edits, runs the repo's tests, fixes failures, commits to the SAME branch and appends a log to
 # .agent/history.md (persistent memory). It never touches main. Cancel a run: Actions tab → run → Cancel.
-# Needs repo secret OMNIROUTE_API_KEY (router client key). Free: GitHub Actions minutes on the free plan, $0 router.
+# Router sign-in: uses repo secret OMNIROUTE_API_KEY if present; otherwise GitHub's built-in OIDC identity token is
+# exchanged at the router for a 2-hour session key (no secret to add). Free: Actions minutes on the free plan, $0 router.
 name: ai-agent
 on:
   push:
     branches: ["claude/**", "agent/**"]
     paths: [".agent/task.md"]
 concurrency: { group: "ai-agent-${{ github.ref }}", cancel-in-progress: false }
-permissions: { contents: write }
+permissions: { contents: write, id-token: write }
 jobs:
   run:
     if: github.actor != 'github-actions[bot]'
@@ -23,11 +24,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, ref: "${{ github.ref_name }}" }
-      - name: Preflight (secret present, router reachable; the key is never printed)
+      - name: Preflight and router sign-in (no key is ever printed)
         run: |
-          [ -n "$OMNIROUTE_API_KEY" ] || { echo "::error::Add repo secret OMNIROUTE_API_KEY"; exit 1; }
           [ -s .agent/task.md ] || { echo "::error::.agent/task.md is empty"; exit 1; }
-          curl -fsS --max-time 15 "${OMNIROUTE_BASE_URL%/v1}/health" > /dev/null || { echo "::error::router unreachable"; exit 1; }
+          R="${OMNIROUTE_BASE_URL%/v1}"
+          curl -fsS --max-time 15 "$R/health" > /dev/null || { echo "::error::router unreachable"; exit 1; }
+          if [ -z "$OMNIROUTE_API_KEY" ]; then
+            oidc=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=creator-ai-router" | jq -r .value)
+            key=$(curl -fsS -X POST -H "Authorization: Bearer $oidc" "$R/auth/github" | jq -r .token)
+            [ -n "$key" ] && [ "$key" != null ] || { echo "::error::router refused GitHub sign-in"; exit 1; }
+            echo "::add-mask::$key"; echo "OMNIROUTE_API_KEY=$key" >> "$GITHUB_ENV"
+            echo "Signed in to the router with the GitHub identity token"
+          fi
       - name: Install Aider and project dependencies
         run: |
           pip install -q uv && uv tool install -q --python 3.12 aider-chat && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
@@ -36,7 +44,7 @@ jobs:
       - name: Run task
         run: |
           git config user.name "ai-agent"; git config user.email "ai-agent@users.noreply.github.com"
-          tier=$(sed -n 's/^tier:[[:space:]]*//p' .agent/task.md | head -1); tier=${tier:-coding}
+          tier=$(sed -n 's/^tier:[[:space:]]*//p' .agent/task.md | head -1); tier=${tier:-auto}
           files=$(sed -n 's/^files:[[:space:]]*//p' .agent/task.md | head -1)
           export AI_CODE_TEST_CMD=$(sed -n 's/^test:[[:space:]]*//p' .agent/task.md | head -1)
           task=$(grep -v -E '^(tier|files|test):' .agent/task.md)

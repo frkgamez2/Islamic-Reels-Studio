@@ -52,15 +52,70 @@ const json = (obj, status = 200, headers = {}) =>
   new Response(JSON.stringify(obj, null, 2), { status, headers: { "content-type": "application/json", ...headers } });
 const redact = (s) => String(s ?? "").replace(/\b(org|acct|project|user)_[A-Za-z0-9]+/g, "$1_…").slice(0, 500);
 
-function authorized(req, env) {
-  const want = env.CLIENT_API_KEY;
-  if (!want) return false;
-  const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  const got = bearer || req.headers.get("x-api-key") || "";
-  if (got.length !== want.length) return false;
+function keyMatches(got, want) {
+  if (!want || got.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
   return diff === 0;
+}
+
+// --- GitHub Actions sign-in without a stored secret -------------------------------------------------------------
+// A workflow with `permissions: id-token: write` asks GitHub for an OIDC token (audience "creator-ai-router") and
+// POSTs it to /auth/github. The router checks GitHub's signature, issuer, audience, expiry and that the repository
+// belongs to an allowed owner, then returns a short-lived session token (HMAC-signed with the client key).
+const GH_ISS = "https://token.actions.githubusercontent.com";
+const GH_AUD = "creator-ai-router";
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const enc = new TextEncoder();
+let jwksCache = { at: 0, keys: [] };
+async function hmac(env, data) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(`gha-session:${env.CLIENT_API_KEY}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", k, enc.encode(data)));
+}
+async function verifyGithubOidc(jwt, env) {
+  const [h, p, sig] = jwt.split(".");
+  if (!sig) throw new Error("malformed token");
+  const header = JSON.parse(new TextDecoder().decode(unb64u(h)));
+  const claims = JSON.parse(new TextDecoder().decode(unb64u(p)));
+  if (header.alg !== "RS256") throw new Error("unexpected alg");
+  if (Date.now() - jwksCache.at > 3600_000 || !jwksCache.keys.some((k) => k.kid === header.kid)) {
+    const r = await fetch(`${GH_ISS}/.well-known/jwks`, { signal: AbortSignal.timeout(8000) });
+    jwksCache = { at: Date.now(), keys: (await r.json()).keys || [] };
+  }
+  const jwk = jwksCache.keys.find((k) => k.kid === header.kid);
+  if (!jwk) throw new Error("unknown signing key");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, unb64u(sig), enc.encode(`${h}.${p}`)))) throw new Error("bad signature");
+  const now = Date.now() / 1000;
+  if (claims.iss !== GH_ISS || claims.aud !== GH_AUD) throw new Error("wrong issuer or audience");
+  if (!(claims.exp > now) || (claims.nbf && claims.nbf > now + 60)) throw new Error("expired");
+  const owners = (env.GH_ALLOWED_OWNERS || "frkgamez2").toLowerCase().split(",").map((x) => x.trim());
+  if (!owners.includes(String(claims.repository_owner || "").toLowerCase())) throw new Error("repository owner not allowed");
+  return claims;
+}
+async function issueSession(req, env) {
+  const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  let claims;
+  try { claims = await verifyGithubOidc(jwt, env); } catch (e) {
+    return json({ error: { message: `github sign-in refused: ${e.message}`, type: "authentication_error" } }, 401);
+  }
+  const ttl = 2 * 3600;
+  const payload = b64u(enc.encode(JSON.stringify({ repo: claims.repository, exp: Math.floor(Date.now() / 1000) + ttl })));
+  return json({ token: `gha1.${payload}.${await hmac(env, payload)}`, expires_in: ttl, repository: claims.repository });
+}
+async function sessionValid(tok, env) {
+  const [v, payload, sig] = tok.split(".");
+  if (v !== "gha1" || !sig || !env.CLIENT_API_KEY) return false;
+  if (!keyMatches(sig, await hmac(env, payload))) return false;
+  try { return JSON.parse(new TextDecoder().decode(unb64u(payload))).exp > Date.now() / 1000; } catch { return false; }
+}
+
+async function authorized(req, env) {
+  const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const got = bearer || req.headers.get("x-api-key") || "";
+  if (keyMatches(got, env.CLIENT_API_KEY || "")) return true;
+  return got.startsWith("gha1.") ? sessionValid(got, env) : false;
 }
 
 async function ensureSchema(env) {
@@ -393,7 +448,8 @@ export default {
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
     if (path === "/" || path === "/health") return json({ ok: true, service: "creator AI router", endpoints: ["/v1/chat/completions", "/v1/messages", "/v1/models", "/status"] });
-    if (!authorized(req, env)) return json({ error: { message: "missing or invalid API key", type: "authentication_error" } }, 401);
+    if (req.method === "POST" && path === "/auth/github") return await issueSession(req, env);
+    if (!(await authorized(req, env))) return json({ error: { message: "missing or invalid API key", type: "authentication_error" } }, 401);
     try {
       if (req.method === "POST" && path === "/v1/chat/completions") return await handleOpenAI(req, env, ctx);
       if (req.method === "POST" && path === "/v1/messages") return await handleAnthropic(req, env, ctx);

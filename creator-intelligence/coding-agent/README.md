@@ -14,3 +14,9 @@ Use: `./install.sh` once, then in any of the four repos on a working branch:
 Tiers: `fast` for small edits, `coding` (default) for features and bugs, `strong` for multi-file or tricky work.
 It refuses to run on main/master, reads CLAUDE.md, AGENTS.md and the playbooks as context, and never pushes.
 Limits: free models are weaker than Claude on large refactors; give focused tasks and name the files.
+
+## Phone-triggered runs (GitHub Actions) — no secret required
+Edit `.agent/task.md` on a `claude/**` or `agent/**` branch in the GitHub app and commit. The `ai-agent` workflow signs in to
+the router with GitHub's OIDC identity token (or repo secret `OMNIROUTE_API_KEY` if you ever add one), runs `ai-code`
+(tier `auto` unless the file says `tier:`), runs tests, commits to the same branch and appends `.agent/history.md`.
+Model limits: `aider-models.yml` / `aider-metadata.json` (output up to 12K tokens; all $0).
