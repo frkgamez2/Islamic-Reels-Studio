@@ -108,3 +108,41 @@ are not readable from this session; links sent only there cannot be seen.
 - **Still partial:** DhBEbsItoAn, DgqWmB1kxBq, DhDJ3HEDXGz. The embed now serves 1 image and no sidecar.
 - **Still video not watchable:** DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1. The embed returns a cover with
   "Watch on Instagram" and no video URL. Re-checked once on 20 Dec; not retried further.
+
+## Update 20 Dec 2026 (d): all four "not watchable" videos now watched
+**Total unique links: 32. Fully analysed: 30. Partly inspected: 2. Video not watchable: 0.**
+- **New method:** yt-dlp (free, no login) uses Instagram's public GraphQL endpoint, which returns the CDN video URL. Rate limits
+  (HTTP 429) come quickly, so requests were spaced 20–90 s apart. Each reel was analysed as an 8-frame contact sheet plus its
+  full audio, in one Gemini request through the free router (4 requests, all first-try successes, $0).
+- **Df6eD4Qo10R** (@tiberiu.ai, 34 s, "Graphify"): quantified-pain hook ("your $20 plan feels like $100"), then a token-map tool
+  that sends only the relevant code to Claude. The "150K stars" claim looks inflated (the screen shows 14.4K forks). Our
+  coding flow already gets this from Aider's repo map. **Not integrated.**
+- **DgKlzubI_6J** (@maxjohnscn, 13.7 s, music only, so the content is the on-screen list): "24 things to install in Claude",
+  in three groups of 8. Plugins: gstack, superpowers, codex-plugin-cc, financial-services, claude-for-legal, claude-skills,
+  marketingskills, context7. Skills: frontend-design, find-skills, skill-creator, office skills, hyperframes, claude-seo,
+  web-design-guidelines, caveman. MCPs: granola, notion, slack, zapier, perplexity, apify, shopify, stripe. Caveman's "65%
+  fewer tokens" claim is unverified. **List only; nothing installed** (several are paid services).
+- **DhCtH-FIiB1** (@vedantrele, 30 s, Hindi): "9 billion free tokens" from two GitHub aggregator repos (FreeLLMAPI-style).
+  The headline is misleading: the total depends on each provider's daily free limits. It is the same idea as our router,
+  which already does multi-provider failover with cooldowns. **No change.**
+- **DgL4IsIu-YO** (@darveloff, 44 s): a Claude skill that builds reels in code (script → voice → animation → render), from a
+  library of scenes taken from viral reels, hook patterns, pacing rules and kinetic captions. It scores its own motion and
+  fixes weak moments. The growth claims (17,488 followers in 2 weeks, 1M views) are unverifiable. YouTube-Production and
+  Shorts-Studio already have code pipelines with motion and freeze QC. **Already covered.**
+- **DgqWmB1kxBq** (@scottsmithyta, the most repeated link): **all 9/9 slides now read** (taken from the carousel data on the
+  public post page) plus the full caption. "$452,000 faceless channel: 5 mistakes":
+  1. making okay videos instead of picking topics that already blew up;
+  2. a title that promises more than the video shows (deliver in minute 1);
+  3. bad length (60–90 min videos earn $15.74 RPM vs $10.18 for 10–20 min);
+  4. not making a Part 2 of every hit (got 3× views);
+  5. not putting new thumbnails on old videos with high retention but low CTR.
+  - #2 was already enforced by YouTube-Production's title-promise check.
+  - 1, 4 and 5 need real channel analytics. **Not built, because no analytics are invented.**
+  - The RPM figures are the creator's own claim.
+- **DgP9J2aE5H6** follow-up: Islamic-Reels-Studio now has 4 original illustrated silhouette looks (Dusk, Crescent Night, Ember
+  Desert, Dawn Hills), drawn procedurally. They are our own art, not copies of that creator's illustrations.
+- **Still partial (honest):**
+  - **DhBEbsItoAn:** a carousel. yt-dlp reports "no video", and the page without a login does not include the carousel
+    data. 3 slides were seen earlier.
+  - **DhDJ3HEDXGz:** an image post. Rate-limited (429) on the retry, so only the cover and caption have been seen.
+  - Not retried further, to avoid hammering Instagram.
