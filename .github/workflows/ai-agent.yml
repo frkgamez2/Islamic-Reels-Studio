@@ -42,6 +42,7 @@ jobs:
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --silent || true; fi
           if [ -f pyproject.toml ]; then pip install -q -e ".[dev]" || pip install -q -e . || true; fi
       - name: Run task, then queued tasks
+        env: { BEFORE: "${{ github.event.before }}" }
         run: |
           git config user.name "ai-agent"; git config user.email "ai-agent@users.noreply.github.com"
           tier0=$(sed -n 's/^tier:[[:space:]]*//p' .agent/task.md | head -1)
@@ -64,7 +65,11 @@ jobs:
               echo "Final tests: $verdict"; echo "Commits$dropped:"; echo "$commits";
               echo "Last output:"; echo '```'; grep -E "Applied|Commit|passed|failed|Error|error" /tmp/run.log | tail -15; echo '```'; } >> .agent/history.md
           }
-          run_one "$(grep -v -E '^(tier|files|test):' .agent/task.md)"
+          # task.md runs only when this push changed it (a queue-only edit runs just the queue)
+          if [ "$BEFORE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BEFORE" 2>/dev/null \
+             || git diff --name-only "$BEFORE" HEAD | grep -qx .agent/task.md; then
+            run_one "$(grep -v -E '^(tier|files|test):' .agent/task.md)"
+          fi
           # Queue: each "- [ ] task" line in .agent/queue.md runs next (up to 5 per trigger), then is ticked "- [x]".
           if [ -f .agent/queue.md ]; then
             for n in 1 2 3 4 5; do
