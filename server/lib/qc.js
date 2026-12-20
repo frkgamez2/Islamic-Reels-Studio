@@ -8,6 +8,7 @@ import { getSource } from './reciters.js';
 import { checkContent } from './accuracy.js';
 import { getDb } from './db.js';
 import { FORMATS } from './compose.js';
+import { translationReadingIssues } from './reading.js';
 
 const run = promisify(execFile);
 const SAFE = { left: 60, right: 1020, top: 190, bottom: 1520 };
@@ -81,6 +82,13 @@ export async function runQc({ project, composed, renderResult, outFile }) {
     const ed = getEdition(spec.translation || 'en.sahih');
     checks.push(check('religious', 'Translation matches published edition', trOk ? 'pass' : 'fail', trOk ? `Verbatim ${ed?.name}.` : textIssues.join(' ')));
     checks.push(check('rights', 'Translation licence', ed?.commercial_use === 'public_domain_ca' ? 'pass' : 'review', ed?.license_note ?? 'Unknown edition', false));
+  }
+  if (scene.show.translation) {
+    const timed = segs.map((s) => ({ id: s.id, startMs: s.showFrom ?? s.startMs, endMs: s.showTo ?? s.endMs, translation: s.translation }))
+      .filter((s) => Number.isFinite(s.startMs) && Number.isFinite(s.endMs) && s.endMs > s.startMs);
+    const slow = translationReadingIssues(timed);
+    checks.push(check('subtitles', 'Translation readable in time', slow.length ? 'review' : 'pass',
+      slow.length ? slow.map((x) => `${x.id}: ${x.reason} (${x.cps} chars/s, ${x.durationMs} ms)`).join('; ') : `All ${timed.length} translations at or under 20 chars/s and on screen at least 1.2 s.`, false));
   }
   if (scene.show.transliteration) checks.push(check('religious', 'Transliteration matches reference', tlOk ? 'pass' : 'fail', tlOk ? 'Tanzil transliteration (display form).' : textIssues.join(' ')));
 
