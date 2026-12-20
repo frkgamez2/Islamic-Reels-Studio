@@ -73,3 +73,18 @@ DgNd6ydkU1I, Dgxk0t1k1R7, DgqWmB1kxBq and DgVW9IukYda are carousels/posts covere
 - **DhDJ3HEDXGz**: inaccessible. The public embed page returned no caption, owner or media URL (login wall), so nothing
   was applied. A screen recording is needed to analyse it.
 - Higgsfield is now an approval-only premium option (see TOOL-SELECTION.md); it is no longer simply "paid: rejected".
+
+## Master inventory (20 Dec 2026, final pass)
+**Searched:** this session's full transcript, which includes the earlier conversations it continues (every
+`instagram.com/{p,reel}/ID` match), plus REFERENCES.md, this register and TECHNIQUES.md. Other claude.ai conversations
+are not readable from this session; links sent only there cannot be seen.
+**Total unique links: 31** (most repeated: DgqWmB1kxBq ×27 mentions, DhDJ3HEDXGz ×10).
+- **Fully analysed: 21.** 18 videos (downloaded; full audio transcribed; 8 frames reviewed; rows above), plus DgNd6ydkU1I,
+  Dgxk0t1k1R7 and DgVW9IukYda (REFERENCES.md).
+- **Partly inspected: 6.** Carousels where only the publicly served slides were seen: DgkT91bE1ul, Dg2hLhAmGi2, DhBEbsItoAn,
+  DgP9J2aE5H6, DgqWmB1kxBq. Plus DhDJ3HEDXGz: an image post (cinematic cover still and caption: "Eight AI teams to install in
+  Claude: forty open-source tools… Comment TEAM"). Further slides need a login.
+- **Video not watchable: 4.** DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1. New method on 20 Dec: the public post page
+  (not the embed) gave the full caption and the cover frame, but no video URL. Instagram serves the video only to signed-in
+  sessions, so it was not watched. Seen on the covers: big-number hero ("$100", "24 things to install"), a two-line
+  promise, and a live-HUD frame ("REC", "TOKEN METER · LIVE"). All 4 are comment-for-DM promos.
