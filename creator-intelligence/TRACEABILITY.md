@@ -1,6 +1,6 @@
 # Instagram → implementation traceability (20 Dec 2026)
 
-**What this is:** every Instagram link you sent (32 unique), what made each one work, and where a technique from it
+**What this is:** every Instagram link you sent (37 unique as of 21 Dec: rows 1–34 plus sections #35–#37 at the end; audit in IG-RESEARCH.md), what made each one work, and where a technique from it
 became a real change in a project. Each change has a commit and the evidence behind it.
 
 **How each reference was examined**

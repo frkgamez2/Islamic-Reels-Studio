@@ -17,7 +17,7 @@ re-checked.
 | GSAP (+ ScrollTrigger, SplitText) | Free licence since 2025 | Websites: yes (in 3D). Frame-pure video: no; Remotion springs are simpler there | ADOPTED in 3D only |
 | Remotion | Free for individuals and small companies, company licence above that threshold | YT's video compositor | ADOPTED (YT). Check its licence if the business grows |
 | **Blender 4.x** (Cycles/EEVEE) | GPL, free | True global illumination and skinned characters. CPU-only here, so minutes per frame | **TRIAL** for hero shots: YT reconstructions, World3D hero inserts |
-| HyperFrames (heygen-com, seen in REF 1) | Open source | Edit footage or build videos in HTML and render to MP4: the same idea as our Remotion and World3D pipelines | WATCH. No gap it fills today |
+| HyperFrames (heygen-com, seen in REF 1) | Open source | Edit footage or build videos in HTML and render to MP4: the same idea as our Remotion and World3D pipelines | WATCH. No gap in the render engine; its chart and map catalog is a reference for YT graphics (IG-RESEARCH.md) |
 | **gsap-skills (greensock) + threejs-skills (CloudAI-X)** (REF 1, IG #36) | MIT | Official GSAP skills + three.js asset pipeline/materials/lighting/performance skills | **ADOPTED** in 3D-Websites and premium `.claude/skills/` (Dec 21). Was WATCH: possible reference material for prompts. Nothing to install in the pipelines |
 | MotionClone (REF 1, ICLR 2025) | Research code; check its licence | Copies motion from a reference video onto generated clips: AI video generation | NO for documentary (it invents detail); WATCH for fiction |
 | Freefield (REF 3) | Open source; some models non-commercial | ComfyUI app suite; needs a 24 GB GPU or paid cloud GPU | NO for now: no GPU, licences vary per model |
@@ -53,3 +53,6 @@ re-checked.
 | smooothy (vallafederico, IG #36) | MIT, npm | Smooth draggable sliders with parallax for websites | READY: use when a design needs a slider |
 | details.so, osmo.supply (IG #36) | Paid memberships | Website section references and GSAP component vault | NO ($0 rule) |
 | Wan 2.2 (REF #37, Wan-Video/Wan2.2) | Apache 2.0 (verified) | Open text/image-to-video, 720p 24 fps, ~5 s clips; ComfyUI can be driven by Claude | NO for now: needs a ≥24 GB NVIDIA GPU (official README); none available at $0 |
+| video-use (browser-use, IG #31) | MIT (verified) | Claude edits raw footage, then checks each cut (filmstrip + waveform) | NO install (needs a paid ElevenLabs key; SS already cuts fillers). PORT its post-render cut check to Shorts |
+| OpenMontage (IG #31) | AGPL-3.0 (verified) | Agent video pipelines, Backlot status board, Pexels/Pixabay stock | Ideas only (AGPL). Led to the Pexels/Pixabay finding |
+| Pexels / Pixabay APIs (via OpenMontage) | Free keys; free-to-use licences | Professional stock photos and video by search | WANTED: needs owner action A in IG-RESEARCH.md |
