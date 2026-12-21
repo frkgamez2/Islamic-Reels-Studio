@@ -18,7 +18,7 @@ re-checked.
 | Remotion | Free for individuals and small companies, company licence above that threshold | YT's video compositor | ADOPTED (YT). Check its licence if the business grows |
 | **Blender 4.x** (Cycles/EEVEE) | GPL, free | True global illumination and skinned characters. CPU-only here, so minutes per frame | **TRIAL** for hero shots: YT reconstructions, World3D hero inserts |
 | HyperFrames (heygen-com, seen in REF 1) | Open source | Edit footage or build videos in HTML and render to MP4: the same idea as our Remotion and World3D pipelines | WATCH. No gap it fills today |
-| motion-skills / threejs-skills / awesome-claude-video-skills (REF 1) | Open source | Prompt "skills" that teach an agent motion and three.js | WATCH: possible reference material for prompts. Nothing to install in the pipelines |
+| **gsap-skills (greensock) + threejs-skills (CloudAI-X)** (REF 1, IG #36) | MIT | Official GSAP skills + three.js asset pipeline/materials/lighting/performance skills | **ADOPTED** in 3D-Websites and premium `.claude/skills/` (Dec 21). Was WATCH: possible reference material for prompts. Nothing to install in the pipelines |
 | MotionClone (REF 1, ICLR 2025) | Research code; check its licence | Copies motion from a reference video onto generated clips: AI video generation | NO for documentary (it invents detail); WATCH for fiction |
 | Freefield (REF 3) | Open source; some models non-commercial | ComfyUI app suite; needs a 24 GB GPU or paid cloud GPU | NO for now: no GPU, licences vary per model |
 
@@ -49,3 +49,6 @@ re-checked.
 | vidIQ connector | Free tier plus paid credits | YouTube research and analytics | **Connect it** (INTEGRATIONS.md). Paid credits only with your OK |
 | Windsor.ai / Supermetrics connectors | Paid | Cross-platform social analytics and posting | WATCH: only if the native APIs are too much work |
 | Instagram trial reels (REF 9) | Native feature | Test reels on non-followers | ADOPT as a manual workflow now; automation only through the official API |
+
+| smooothy (vallafederico, IG #36) | MIT, npm | Smooth draggable sliders with parallax for websites | READY: use when a design needs a slider |
+| details.so, osmo.supply (IG #36) | Paid memberships | Website section references and GSAP component vault | NO ($0 rule) |

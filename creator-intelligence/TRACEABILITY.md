@@ -392,3 +392,9 @@ characters, unverifiable growth claims.
 - Tools named: Hallmark (Nutlope/hallmark, MIT), Astryx (meta/astryx, MIT), Hairline (repo not identified), 21st.dev Magic MCP (needs API key), Unslop (heydamir/unslop, CC BY 4.0).
 - 3D-Websites: Hallmark + Unslop installed at `.claude/skills/` with licences. Applied to the pizzeria page: sentence-case labels instead of tracked caps with status dots, no italic accent word in headings, no tilt-on-hover cards. Hallmark's credited Wikimedia photo library is the image source (Commons API rate-limited from this network at the time).
 - Not done: Astryx (would replace the RainTech/Base44 design), 21st Magic (key), Hallmark generated stills (paid Together key).
+
+### #36 Dg9c6GXpAEb (@ayzz.thedesigner, "5 resources behind every premium site"), watched 90.7 s
+- Message: a premium site needs better references, not better prompts (matches VISUAL-STANDARD.md and Hallmark's reference-first flow).
+- Named: details.so (award-winning website sections, has an MCP; paid membership), smooothy (vallafederico/smooothy, MIT, npm: smooth draggable sliders with parallax), osmo.supply (paid GSAP/Webflow component vault), annnimate (ready-made interactions; no source found), real colour palettes.
+- Adopted: GSAP official skills (greensock/gsap-skills, MIT) and three.js skills (CloudAI-X/threejs-skills, MIT) in 3D-Websites and premium `.claude/skills/`. smooothy recorded in TOOLS.md as the slider to use when a design needs one (no current RainTech section needs a slider; Base44 layout uses grids).
+- Not adopted: details.so, osmo.supply (paid), annnimate (no source).
