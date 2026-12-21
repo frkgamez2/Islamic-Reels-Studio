@@ -65,6 +65,13 @@ Supporting records in this folder:
 
 **Denied once, do not retry:** a GitHub Actions workflow that fetches blocked Instagram assets through a runner (refused as undermining oversight).
 
+## 1b. Claude usage exhaustion (21 Dec)
+- A Claude app limit cannot be routed around: it stops this conversation.
+- The free agent (Aider on the free router, GitHub Actions) carries on from `.agent/queue.md`.
+- Claude now writes its unfinished steps there before each push (rule in every CLAUDE.md).
+- **Proven:** a queued task was built, tested and committed by the free agent alone (3D-Websites run 50731230564, commits 5be58e6 and 935b1dc).
+- See OMNIROUTE.md, "When Claude usage runs out".
+
 ## 2. Current priorities and their status
 
 | Priority (latest instruction) | Status |

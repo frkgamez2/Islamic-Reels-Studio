@@ -21,6 +21,8 @@ Commit and push only to that branch. Never push to, merge into or modify main wi
 - Phone agent: add `- [ ] task (files: …) (test: …)` to `.agent/queue.md` on the working branch; it runs tests and keeps only green commits (`.agent/history.md`).
 - `creator-intelligence/` is identical in all four repos; change it in all four at once.
 
+- **Handoff (Claude usage can run out mid-task):** before each push, write every unfinished step as `- [ ] … (files: …) (test: …)` in `.agent/queue.md`. The push starts the free agent, which continues the work without Claude. See creator-intelligence/OMNIROUTE.md, "When Claude usage runs out".
+
 ## Tests
 ```
 npm test

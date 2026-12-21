@@ -291,3 +291,22 @@ same client key working after a simulated free-host restart.
 3. Space secrets (`INITIAL_PASSWORD`, `CLIENT_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`).
 4. I then run every project's live test against the Space and test Gemini ↔ Groq fallback for real.
 Exact steps: [`omniroute-host/SETUP-IPHONE.md`](omniroute-host/SETUP-IPHONE.md).
+
+## When Claude usage runs out (21 Dec 2026): what switches and what cannot
+- **Claude app / subscription limit** (what ran out): it limits this Claude conversation itself. No router, OmniRoute
+  included, can make the Claude app answer with another model. API fallback does **not** fix this.
+- **Anthropic API quota**: only matters to code that calls Anthropic's API. Our projects call the free router instead, so
+  they don't depend on it.
+- **Other providers' limits** (Gemini, Groq, Workers AI, OpenRouter daily quotas): the router switches between these
+  automatically (test-failover 21/21; live 429s observed and skipped).
+- **What keeps the work going:** a separate coding agent that never uses Claude. It is Aider on the free router, running
+  on GitHub Actions (`ai-agent.yml`, all 4 repos), and it loads CLAUDE.md, which points to MASTER.md, so project context
+  carries over with no re-prompting.
+  - **Handoff rule:** Claude writes each unfinished step to `.agent/queue.md` as it works and pushes it. The push starts
+    the free agent at once (up to 5 tasks per run, tests each, keeps only green commits, logs to `.agent/history.md`).
+  - When Claude stops, the queued work continues with no action from you. To add work later, edit `.agent/queue.md` in
+    the GitHub app.
+- **Limits:**
+  - Scheduled (timed) runs would need the workflow on `main` (GitHub runs schedules only from the default branch). Not
+    done without your approval.
+  - Free models are weaker than Claude. Tasks should be small and come with a test.

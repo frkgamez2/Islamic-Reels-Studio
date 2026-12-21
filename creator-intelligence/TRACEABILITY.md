@@ -55,7 +55,7 @@ became a real change in a project. Each change has a commit and the evidence beh
 **Found by testing real outputs (not from Instagram)**
 - Islamic-Reels-Studio showed the Basmala fused into ayah 1 of 112 surahs. Fixed in 35c9cdd and tested on all 114.
 
-## Per-link checklist (all 33 references, 21 Dec 2026)
+## Per-link checklist (all 34 references, 21 Dec 2026)
 Status: **Implemented** = every useful technique from it is built and tested in the commits named. **Partly accessible** =
 built from what could be seen; the limitation is stated. Not adopted: comment-for-DM calls to action, third-party
 characters, unverifiable growth claims.
@@ -95,6 +95,7 @@ characters, unverifiable growth claims.
 | 31 | DhBEbsItoAn | carousel, **3 slides only** (rest behind login) | repos seen (hyperframes, OpenMontage, video-use) recorded in TOOLS.md; nothing else visible to build from | Partly accessible |
 | 33 | De7qogiuoD5 | video, full (30 s, 6 cuts, −14.1 LUFS; added 21 Dec) | material chosen for the brand T19 (d6e2d8f); title text at the start T15. Its comment-for-link call to action and paid prompt library not adopted | Implemented |
 | 32 | DhDJ3HEDXGz | image post, **cover and caption only** (login wall, then 429) | "Eight AI teams" caption only; no technique visible | Partly accessible |
+| 34 | Dgpuo65qB5q | video, full (34.9 s, embed route; added 21 Dec) | reference-first build: start a new site from the closest existing design for its industry → `designReference(brief)` in 3D-Websites (5be58e6, 935b1dc, **built by the free agent** in run 50731230564; test:ai 10 pass, tsc clean). Shorts got the matching T16 pace check (b385a6c). The promoted "motionsites" skill is not installed (original repo not found, copies carry no clear licence); comment-for-guide CTA not adopted | Implemented |
 
 ## Carousels and image posts (9)
 - **Fully read (7):** DgNd6ydkU1I, Dgxk0t1k1R7, DgVW9IukYda (REFERENCES.md); DgkT91bE1ul 7/7, Dg2hLhAmGi2 12/12, DgP9J2aE5H6 5/5,
