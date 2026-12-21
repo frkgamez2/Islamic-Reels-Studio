@@ -42,9 +42,10 @@ became a real change in a project. Each change has a commit and the evidence beh
 | T13 | Skeptic/expert dialogue that restates each claim as a payoff | DeZzNXlTELF | YouTube-Production | Companion Shorts can render as a dialogue (`--dialogue`): fact-free skeptic questions in a second Kokoro voice between the verbatim, verified expert lines. The review workflow renders Short #1 this way (ded4511). Only the structure is used; none of that reel's characters | 2 tests (expert lines unchanged and in order; questions carry no figures or names, no repeats); unit suite 153 pass. Skeptic lines now show as a chat bubble, never split, without key-word emphasis (dcdd767) |
 | T14 | Design rule packs and premium UI prompt libraries | DZfrJJguRhM, DewmsCTtljp, DgZmaH7iKml, DgvJia0CJHx | 3D-Websites | **Not applied:** RainTech keeps its Base44 direction (no competing redesign), and the delivery gate already enforces type, palette and contrast | Gate and axe results, 19–20 Dec |
 | T15 | On-screen promise and progress: headline at the start, a progress bar, boxed key words | DfLyXqDMoDR, DeuHGI5iRW9, DewmsCTtljp, DgZmaH7iKml (headline); Dgt3Ed8tHuN (progress); DhCtH-FIiB1, DgL4IsIu-YO, Df6eD4Qo10R (pill) | Shorts-Studio | Story renders get a 2.8 s title headline and a top progress bar; clips get the bar; new `pill` caption style with a dark backing box (ec26418). YouTube Shorts already had both a progress line and the hook on screen; Islamic already shows ayah progress dots | Rendered test frame shows all three; 3 new tests; suite 317 pass |
-| T16 | Speech pace 2.5–4.4 words/s | all 23 videos (measured) | YouTube-Production | QC measures words/s on every render and warns outside the range (68476a2) | Test; unit suite 164 pass; the review render on 68476a2 reports `words_per_second` |
+| T16 | Speech pace 2.5–4.4 words/s | all 23 videos (measured) | YouTube-Production | QC measures words/s on every render and warns outside the range (68476a2) | Test; unit suite 164 pass. Real review Short measured 2.37 words/s (warning), so Shorts now narrate at Kokoro speed 1.12 (256583a): re-rendered 2.56 words/s, no warning, 47.4 s, −14.2 LUFS, QC PASSED |
 | T17 | Companion carousel: big-figure cover, one point per slide, slide counter | DgNd6ydkU1I, Dgxk0t1k1R7, DgVW9IukYda, DgkT91bE1ul, Dg2hLhAmGi2, DgP9J2aE5H6 | YouTube-Production, Islamic-Reels-Studio | `npm run carousel`: YouTube slides quote the script verbatim (eb288dd); Islamic slides are one verified ayah each, with translation, reference and a sources slide (276c22a). No call to action | Rendered: Apollo 11 (5 slides, cover "384,400 KM") and Surah Ash-Sharh 94:1–8 (10 slides); 3 + 3 tests |
 | T18 | Every hit has a sound: soft click when text pops in | DgL4IsIu-YO, DfLyXqDMoDR, DeuHGI5iRW9, DfYTnaJFcMP | YouTube-Production | Tick on lower thirds and title cards (26fa9d2). Shorts already had whooshes and emphasis hits. Islamic: deliberately no SFX or music under recitation | Test; unit suite 168 pass |
+| T19 | Pick the 3D material for what the brand should feel like, never a default grey | De7qogiuoD5 | 3D-Websites | `materialForBrand(brief)`: frosted glass / brushed metal / soft matte / liquid chrome / gold / ceramic, with the words that decided it and a default-grey check; `BrushedMetalMaterial` and `BrandMaterial` presets (d6e2d8f, render in docs/brand-materials.png, 7460b98) | Six materials rendered under one light (docs/brand-materials.png); 3 tests; test:ai 6 pass; tsc clean |
 
 **Deliberately not adopted**
 - Comment-for-DM calls to action (13 references): we don't publish.
@@ -54,7 +55,7 @@ became a real change in a project. Each change has a commit and the evidence beh
 **Found by testing real outputs (not from Instagram)**
 - Islamic-Reels-Studio showed the Basmala fused into ayah 1 of 112 surahs. Fixed in 35c9cdd and tested on all 114.
 
-## Per-link checklist (all 32 references, 21 Dec 2026)
+## Per-link checklist (all 33 references, 21 Dec 2026)
 Status: **Implemented** = every useful technique from it is built and tested in the commits named. **Partly accessible** =
 built from what could be seen; the limitation is stated. Not adopted: comment-for-DM calls to action, third-party
 characters, unverifiable growth claims.
@@ -92,6 +93,7 @@ characters, unverifiable growth claims.
 | 29 | DgP9J2aE5H6 | carousel 5/5 | 4 illustrated looks T7 (1bb90fb, 35c9cdd); Islamic carousel T17 (276c22a) | Implemented |
 | 30 | DgqWmB1kxBq | post 9/9 | lessons → T1, T8, T10; proven topics and thumbnail refresh / Part 2 (f318c1b) | Implemented (real data needs your API key or Studio CSV) |
 | 31 | DhBEbsItoAn | carousel, **3 slides only** (rest behind login) | repos seen (hyperframes, OpenMontage, video-use) recorded in TOOLS.md; nothing else visible to build from | Partly accessible |
+| 33 | De7qogiuoD5 | video, full (30 s, 6 cuts, −14.1 LUFS; added 21 Dec) | material chosen for the brand T19 (d6e2d8f); title text at the start T15. Its comment-for-link call to action and paid prompt library not adopted | Implemented |
 | 32 | DhDJ3HEDXGz | image post, **cover and caption only** (login wall, then 429) | "Eight AI teams" caption only; no technique visible | Partly accessible |
 
 ## Carousels and image posts (9)
