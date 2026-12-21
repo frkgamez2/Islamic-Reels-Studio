@@ -25,5 +25,6 @@ else test_cmd=""; fi
 read_args=(--read "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/CONVENTIONS.md"); for f in CLAUDE.md AGENTS.md CONVENTIONS.md docs/BUILD-PLAYBOOK.md creator-intelligence/QUALITY.md; do [ -f "$f" ] && read_args+=(--read "$f"); done
 g=$(git rev-parse --git-dir); grep -qxF ".aider*" "$g/info/exclude" 2>/dev/null || echo ".aider*" >> "$g/info/exclude"
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-exec aider --model "openai/$tier" --edit-format whole --model-settings-file "$here/aider-models.yml" --model-metadata-file "$here/aider-metadata.json" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \
+# AI_CODE_MODEL pins a router chain ("provider/model,provider/model"); the workflow uses it to retry on other providers.
+exec aider --model "openai/${AI_CODE_MODEL:-$tier}" --edit-format whole --model-settings-file "$here/aider-models.yml" --model-metadata-file "$here/aider-metadata.json" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \
   --map-tokens 1024 "${read_args[@]}" ${test_cmd:+--test-cmd "$test_cmd" --auto-test} --message "$task" "$@"

@@ -75,19 +75,36 @@ jobs:
             v=$(grep -oP '\(tier:\s*\K[a-z]+' <<<"$task" || true); [ -n "$v" ] && tier=$v
             local AI_CODE_TEST_CMD=$test_t; export AI_CODE_TEST_CMD
             start=$(git rev-parse HEAD)
-            set +e
-            creator-intelligence/coding-agent/ai-code "$tier" "$task" $files_t --yes-always --no-pretty --no-stream > /tmp/run.log 2>&1
-            code=$?
-            if [ -n "$AI_CODE_TEST_CMD" ] && [ "$AI_CODE_TEST_CMD" != none ]; then
-              if bash -c "$AI_CODE_TEST_CMD" > /tmp/final-tests.log 2>&1; then verdict=passed; else verdict=FAILED; code=1; failed=1; fi
-            fi
-            set -e
-            local commits; commits=$(git log --oneline "$start"..HEAD | sed 's/^/- /')
-            echo "::group::agent output"; tail -60 /tmp/run.log; echo "::endgroup::"
-            if [ -z "$commits" ]; then verdict="NO CHANGE (agent made no commit)"; code=1; failed=1; fi
+            # Up to 3 attempts, each on a different provider chain; a retry sees the previous failure. A failed
+            # attempt's diff is kept in .agent/failed/ so no work is lost, then the branch goes back to green.
+            local models=("" "groq/openai/gpt-oss-120b,gemini/gemini-3-flash-preview" "cfai/@cf/qwen/qwen2.5-coder-32b-instruct,groq/qwen/qwen3.8-27b")
+            local attempt msg=$task commits="" tried=""
+            for attempt in 1 2 3; do
+              set +e
+              AI_CODE_MODEL=${models[$((attempt-1))]} creator-intelligence/coding-agent/ai-code "$tier" "$msg" $files_t --yes-always --no-pretty --no-stream > /tmp/run.log 2>&1
+              code=$?; verdict="not run (no test command)"
+              if [ -n "$AI_CODE_TEST_CMD" ] && [ "$AI_CODE_TEST_CMD" != none ]; then
+                if bash -c "$AI_CODE_TEST_CMD" > /tmp/final-tests.log 2>&1; then verdict=passed; else verdict=FAILED; code=1; fi
+              fi
+              set -e
+              commits=$(git log --oneline "$start"..HEAD | sed 's/^/- /')
+              echo "::group::agent output (attempt $attempt)"; tail -60 /tmp/run.log; echo "::endgroup::"
+              if [ -z "$commits" ] && [ "$verdict" != FAILED ]; then verdict="NO CHANGE (agent made no commit)"; code=1; fi
+              tried="$tried ${models[$((attempt-1))]:-tier:$tier}"
+              [ "$code" = 0 ] && break
+              mkdir -p /tmp/agent-failed; git diff "$start" > "/tmp/agent-failed/run-${GITHUB_RUN_ID}-$(date +%s)-attempt$attempt.patch" || true
+              rm -rf /tmp/agent-keep; cp -r .agent /tmp/agent-keep; git reset -q --hard "$start"; git clean -qfd -e .agent; rm -rf .agent; cp -r /tmp/agent-keep .agent
+              [ "$verdict" = FAILED ] && tail -30 /tmp/final-tests.log
+              msg="$task
+
+          A previous attempt failed (${verdict}). Last test output:
+          $(tail -25 /tmp/final-tests.log 2>/dev/null; grep -E "Error|error" /tmp/run.log | tail -5)
+          Fix the cause; keep the change small."
+            done
+            mkdir -p .agent/failed; cp /tmp/agent-failed/*.patch .agent/failed/ 2>/dev/null || true; rm -rf /tmp/agent-failed
+            if [ "$code" != 0 ]; then failed=1; dropped=" (all attempts failed, branch left green; diffs in .agent/failed/)"; fi
             last_ok=1; [ "$code" = 0 ] || last_ok=0
-            if [ "$verdict" = FAILED ]; then rm -rf /tmp/agent-keep; cp -r .agent /tmp/agent-keep; git reset -q --hard "$start"; rm -rf .agent; cp -r /tmp/agent-keep .agent; dropped=" (commits dropped: tests failed)"; tail -30 /tmp/final-tests.log; fi
-            { echo; echo "## $(date -u +%FT%TZ) run ${GITHUB_RUN_ID} (tier $tier, exit $code)"; echo "Task: $(echo "$task" | head -3)";
+            { echo; echo "## $(date -u +%FT%TZ) run ${GITHUB_RUN_ID} (tier $tier, exit $code, attempts $attempt:$tried)"; echo "Task: $(echo "$task" | head -3)";
               echo "Final tests: $verdict"; echo "Commits$dropped:"; echo "$commits";
               echo "Last output:"; echo '```'; grep -E "Applied|Commit|passed|failed|Error|error" /tmp/run.log | tail -15; echo '```'; } >> .agent/history.md
           }
@@ -98,13 +115,16 @@ jobs:
           fi
           # Queue: each "- [ ] task" line in .agent/queue.md runs next (up to 5 per trigger), then is ticked "- [x]" (passed) or "- [!]" (failed).
           if [ -f .agent/queue.md ]; then
+            # one automatic retry for tasks that failed in an earlier run (not this one), then they stay [!]
+            sed -i -E '/\(retry\)/! s/^- \[!\] (.*) \(FAILED in run [0-9]+[^)]*\)$/- [ ] \1 (retry)/' .agent/queue.md
             for n in 1 2 3 4 5; do
               line=$(grep -n -m1 '^- \[ \] ' .agent/queue.md || true); [ -n "$line" ] || break
               num=${line%%:*}; text=${line#*:- \[ \] }
               run_one "$text"
-              # failures stay visible: "- [!] ... (FAILED in run N: see .agent/history.md)"; re-open by changing [!] to [ ]
+              # failures stay visible: "- [!] ... (FAILED in run N after 3 providers: see .agent/history.md)"; the next push
+              # re-opens [!] tasks once (they become "- [ ] ... (retry)"), so a temporary provider outage does not lose a task
               if [ "$last_ok" = 1 ]; then sed -i "${num}s/^- \[ \] /- [x] /" .agent/queue.md
-              else sed -i "${num}s/^- \[ \] \(.*\)$/- [!] \1 (FAILED in run ${GITHUB_RUN_ID}: see .agent\/history.md)/" .agent/queue.md; fi
+              else sed -i "${num}s/^- \[ \] \(.*\)$/- [!] \1 (FAILED in run ${GITHUB_RUN_ID} after 3 providers: see .agent\/history.md)/" .agent/queue.md; fi
             done
           fi
           git add .agent && git commit -qm "agent: log run ${GITHUB_RUN_ID}" && git push -q origin HEAD:${GITHUB_REF_NAME}

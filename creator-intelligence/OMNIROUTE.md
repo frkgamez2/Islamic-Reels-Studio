@@ -310,3 +310,10 @@ Exact steps: [`omniroute-host/SETUP-IPHONE.md`](omniroute-host/SETUP-IPHONE.md).
   - Scheduled (timed) runs would need the workflow on `main` (GitHub runs schedules only from the default branch). Not
     done without your approval.
   - Free models are weaker than Claude. Tasks should be small and come with a test.
+
+
+## Failed agent tasks (recovery)
+Each queued task gets up to 3 attempts on different provider chains (the task's tier, then Groq-first, then Workers-AI-first);
+a retry is told why the last attempt failed. A failed attempt's diff is saved in `.agent/failed/*.patch` before the branch is
+reset, so work is never lost. A task that still fails is marked `- [!] … (FAILED in run N after 3 providers …)`; the next push
+re-opens it once as `- [ ] … (retry)`. After that it stays `[!]` until someone edits it back to `[ ]`.
