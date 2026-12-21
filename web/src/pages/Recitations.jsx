@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { put } from '../api.js';
-import { Async, Badge, Button, Card, Empty, KV, Notice, PageHeader, useAction, useApi, dt } from '../ui.jsx';
+import { post, put } from '../api.js';
+import { Async, Badge, Button, Card, Empty, Field, KV, Notice, PageHeader, useAction, useApi, dt } from '../ui.jsx';
 import { RightsForm } from '../components.jsx';
 import TapSync from './TapSync.jsx';
 
@@ -69,6 +69,7 @@ function ReciterDetail({ id, onBack }) {
                   {s.rights.problems.length > 0 && <Notice tone="gold" title="Publishing blocked:">{s.rights.problems.join(' ')}</Notice>}
                   <details style={{ marginTop: 10 }}><summary className="small">Record permission / rights evidence</summary><div style={{ marginTop: 12 }}><RightsForm source={s} onSaved={q.reload} /></div></details>
                   {s.provider === 'everyayah' && <div className="row gap" style={{ marginTop: 12 }}><Button onClick={() => setSync(s)}>Word timing (tap-sync)</Button></div>}
+                  {s.provider === 'mp3quran' && <WordAlignImport source={s} />}
                 </Card>
               ))}
             </div>
@@ -88,5 +89,22 @@ function ReciterDetail({ id, onBack }) {
         </>
       )}
     </Async>
+  );
+}
+
+/** Import the CC BY quran-word-align timings for one surah of an mp3quran.net recording. Ayahs whose words do
+ *  not match the Tanzil text word for word, or that the reciter reads with a repeat, stay verse-level. */
+function WordAlignImport({ source }) {
+  const [surah, setSurah] = useState('');
+  const [result, setResult] = useState(null);
+  const [run, busy] = useAction();
+  const go = async () => setResult(await run(() => post(`/api/sources/${encodeURIComponent(source.id)}/timings/quran-word-align`, { surah: Number(surah) }),
+    (x) => `Surah ${x.surah}: ${x.accepted} ayahs word-timed${x.rejected.length ? `, ${x.rejected.length} left verse-level` : ''}`));
+  return (
+    <div className="row gap" style={{ marginTop: 12, alignItems: 'flex-end' }}>
+      <Field label="Surah number"><input inputMode="numeric" value={surah} onChange={(e) => setSurah(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /></Field>
+      <Button onClick={go} busy={busy} disabled={!(Number(surah) >= 1 && Number(surah) <= 114)}>Import word timings (CC BY)</Button>
+      {result?.rejected?.length > 0 && <span className="small">{result.rejected.map((r) => `${r.ayah}: ${r.reason}`).join(' · ')}</span>}
+    </div>
   );
 }

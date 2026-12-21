@@ -8,7 +8,8 @@ import path from 'node:path';
 import { config } from './config.js';
 import { getDb, now } from './db.js';
 import { getAyahs, getSurah } from './quran.js';
-import { getSource, everyayahFolder } from './reciters.js';
+import { getSource, everyayahFolder, mp3quranSource } from './reciters.js';
+import { rasmForm } from './arabic.js';
 import { httpError } from './auth.js';
 
 const run = promisify(execFile);
@@ -50,9 +51,37 @@ export async function fetchEveryAyah(folder, surah, ayah, { basmala = false } = 
   throw new Error(`Could not download ${url}: ${lastErr?.message}. Is everyayah.com allowed by the network policy?`);
 }
 
-/** Decode to 48 kHz stereo PCM WAV and return exact duration (from sample count). */
-async function toWav(input, out) {
-  await run('ffmpeg', ['-y', '-v', 'error', '-i', input, '-ac', '2', '-ar', String(SR), '-c:a', 'pcm_s16le', out]);
+async function download(url, file, minBytes = 1000) {
+  if (existsSync(file) && statSync(file).size > minBytes) return file;
+  mkdirSync(path.dirname(file), { recursive: true });
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) { lastErr = new Error(`HTTP ${res.status} for ${url}`); if (res.status === 404) break; throw lastErr; }
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < minBytes) throw new Error(`Suspiciously small file from ${url}`);
+      writeFileSync(file + '.part', buf);
+      renameSync(file + '.part', file);
+      return file;
+    } catch (e) { lastErr = e; await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt)); }
+  }
+  throw new Error(`Could not download ${url}: ${lastErr?.message}. Is ${new URL(url).host} allowed by the network policy?`);
+}
+
+/** Download (once) a full-surah recording from mp3quran.net. */
+export async function fetchMp3QuranSurah(sourceId, surah) {
+  const m = mp3quranSource(sourceId);
+  getSurah(surah);
+  return download(`${m.folder}${pad3(surah)}.mp3`, path.join(config.mediaDir, 'mp3quran', m.slug, `${pad3(surah)}.mp3`), 20_000);
+}
+
+/** Decode to 48 kHz stereo PCM WAV and return exact duration (from sample count). An optional
+ *  [startMs, endMs] cuts one ayah out of a full-surah recording (decode-accurate seek, 30/60 ms fades). */
+async function toWav(input, out, trim) {
+  const cut = trim ? ['-ss', (trim.startMs / 1000).toFixed(3), '-to', (trim.endMs / 1000).toFixed(3)] : [];
+  const fade = trim ? ['-af', 'afade=t=in:d=0.03,areverse,afade=t=in:d=0.06,areverse'] : [];
+  await run('ffmpeg', ['-y', '-v', 'error', '-i', input, ...cut, ...fade, '-ac', '2', '-ar', String(SR), '-c:a', 'pcm_s16le', out]);
   const buf = readFileSync(out);
   const dataIdx = buf.indexOf('data', 12, 'ascii');
   const bytes = buf.readUInt32LE(dataIdx + 4);
@@ -79,15 +108,31 @@ export async function analyseAudio(file) {
  */
 export async function buildPassageAudio({ sourceId, surah, from, to, includeBasmala = true, gapMs = 450, leadInMs = 1200, tailMs = 1800 }) {
   const folder = everyayahFolder(sourceId);
-  if (!folder) throw httpError(400, 'Passage assembly currently requires a per-ayah source (EveryAyah-style). For continuous uploads use alignment review.');
+  const mq = folder ? null : mp3quranSource(sourceId);
+  if (!folder && !mq) throw httpError(400, 'Passage assembly needs a per-ayah source (EveryAyah-style) or a word-timed mp3quran.net source. For continuous uploads use alignment review.');
   getSource(sourceId);
   getSurah(surah);
   const segs = [];
-  const withBasmala = includeBasmala && from === 1 && surah !== 1 && surah !== 9;
-  if (withBasmala) segs.push({ kind: 'basmala', surah: 1, ayah: 1, file: await fetchEveryAyah(folder, 0, 0, { basmala: true }) });
-  for (let a = from; a <= to; a++) segs.push({ kind: 'ayah', surah, ayah: a, file: await fetchEveryAyah(folder, surah, a) });
-
-  const key = createHash('sha1').update(JSON.stringify({ folder, surah, from, to, withBasmala, gapMs, leadInMs, tailMs, v: 2 })).digest('hex').slice(0, 16);
+  let withBasmala = includeBasmala && from === 1 && surah !== 1 && surah !== 9;
+  if (mq) {
+    // Full-surah file: each ayah is cut at the edges of its own timed words (imported, cited timings).
+    const spans = getDb().prepare("SELECT level, ayah, start_ms, end_ms FROM timings WHERE source_id=? AND surah=? AND level IN ('ayah','basmala')").all(sourceId, surah);
+    for (let a = from; a <= to; a++)
+      if (!spans.some((r) => r.level === 'ayah' && r.ayah === a)) throw httpError(409, `No imported timings for ${surah}:${a} on this recording — import the surah's word timings first.`);
+    const file = await fetchMp3QuranSurah(sourceId, surah);
+    const basm = spans.find((r) => r.level === 'basmala');
+    if (withBasmala && !basm) withBasmala = false; // no clearly timed basmala in the reciter's own voice: leave it out rather than guess
+    if (withBasmala) segs.push({ kind: 'basmala', surah: 1, ayah: 1, file, trim: { startMs: basm.start_ms, endMs: basm.end_ms } });
+    for (let a = from; a <= to; a++) {
+      const sp = spans.find((r) => r.level === 'ayah' && r.ayah === a);
+      segs.push({ kind: 'ayah', surah, ayah: a, file, trim: { startMs: sp.start_ms, endMs: sp.end_ms } });
+    }
+  } else {
+    if (withBasmala) segs.push({ kind: 'basmala', surah: 1, ayah: 1, file: await fetchEveryAyah(folder, 0, 0, { basmala: true }) });
+    for (let a = from; a <= to; a++) segs.push({ kind: 'ayah', surah, ayah: a, file: await fetchEveryAyah(folder, surah, a) });
+  }
+  const key = createHash('sha1').update(JSON.stringify({ sourceId, folder, surah, from, to, withBasmala, gapMs, leadInMs, tailMs,
+    trims: segs.map((x) => x.trim || null), v: 3 })).digest('hex').slice(0, 16);
   const dir = path.join(config.cacheDir, 'passages', key);
   mkdirSync(dir, { recursive: true });
   const manifestFile = path.join(dir, 'manifest.json');
@@ -106,10 +151,10 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i];
     const wav = path.join(dir, `seg${i}.wav`);
-    const dur = await toWav(s.file, wav);
+    const dur = await toWav(s.file, wav, s.trim);
     const stats = await analyseAudio(wav);
     segments.push({ kind: s.kind, surah: s.surah, ayah: s.ayah, startMs: t, endMs: t + dur, durationMs: dur, file: path.relative(config.storage, s.file), stats,
-      boundaryMethod: 'per-ayah-file', boundaryStatus: 'verified' });
+      boundaryMethod: s.trim ? 'word-timing-edges' : 'per-ayah-file', boundaryStatus: s.trim ? 'imported' : 'verified' });
     list.push(wav);
     t += dur;
     if (i < segs.length - 1) {
@@ -195,6 +240,97 @@ export function importWordTimings(sourceId, data, { origin, license }) {
   return { imported: n, rejected };
 }
 
+// ------------------------------------------------------------------ quran-word-align (mp3quran.net) timings
+export const VOLTARO = {
+  dataset: 'voltarostudio/quran-word-timings-mp3quran',
+  base: 'https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran/resolve/main',
+  license: 'CC BY 4.0',
+  credit: 'Word timings: quran-word-align by Voltaro Studio (CC BY 4.0), on mp3quran.net recordings',
+};
+const PRE_MS = 60, POST_MS = 160, LOW_CONFIDENCE = 0.5;
+const VOLTARO_METHOD = 'import:quran-word-align';
+
+/**
+ * Import one surah of quran-word-align timings for an mp3quran.net source.
+ * `timings` is the dataset's timings/<reciter>/<surah>.json ({ ayah: [[word, start_ms, end_ms, confidence], ...] });
+ * `words` is its hafs-words.json (King Fahd Complex text: { "s:a": [[word, text], ...] });
+ * `basmalaWords` are its basmala_words.csv rows for this reciter and surah.
+ * An ayah is accepted only if its word list has exactly the Tanzil word count and every word has the same
+ * letters as the Tanzil word at that position; the reciter goes through the words once, in order; and the
+ * times increase. Anything else is rejected and stays verse-level. No timing is created or adjusted: times
+ * are only re-based to the start of the ayah's cut.
+ */
+export function importMp3QuranTimings(sourceId, surah, timings, words, { basmalaWords = [] } = {}) {
+  mp3quranSource(sourceId);
+  getSurah(surah);
+  if (!timings || typeof timings !== 'object') throw httpError(400, 'timings must be the dataset JSON for one surah');
+  const db = getDb();
+  const ins = db.prepare(`INSERT INTO timings (source_id, surah, ayah, level, word_index, start_ms, end_ms, method, status, confidence, notes)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_id, surah, ayah, level, word_index) DO UPDATE SET start_ms=excluded.start_ms,
+    end_ms=excluded.end_ms, method=excluded.method, status=excluded.status, confidence=excluded.confidence, notes=excluded.notes`);
+  const ayahNums = Object.keys(timings).map(Number).filter(Number.isInteger).sort((a, b) => a - b);
+  const firstStart = (a) => timings[String(a)]?.[0]?.[1];
+  const accepted = [], rejected = [];
+  let lowConfidence = 0, wordsImported = 0;
+  db.exec('BEGIN');
+  try {
+    db.prepare('DELETE FROM timings WHERE source_id=? AND surah=? AND method=?').run(sourceId, surah, VOLTARO_METHOD);
+    for (const a of ayahNums) {
+      let tanzil;
+      try { tanzil = getAyahs(surah, a, a, { transliteration: false })[0].words; } catch { rejected.push({ ayah: a, reason: 'no such ayah' }); continue; }
+      const rows = timings[String(a)];
+      const kf = words?.[`${surah}:${a}`];
+      if (!Array.isArray(kf) || kf.length !== tanzil.length) { rejected.push({ ayah: a, reason: `word count ${kf?.length ?? 0} ≠ Tanzil ${tanzil.length}` }); continue; }
+      const diff = kf.findIndex(([, t], i) => rasmForm(t) !== rasmForm(tanzil[i].text));
+      if (diff >= 0) { rejected.push({ ayah: a, reason: `word ${diff + 1} differs from Tanzil (${kf[diff][1]} / ${tanzil[diff].text})` }); continue; }
+      if (!Array.isArray(rows) || rows.length !== tanzil.length || rows.some((r, i) => r[0] !== i + 1)) { rejected.push({ ayah: a, reason: 'reciter repeats or skips words in this ayah' }); continue; }
+      if (rows.some((r, i) => !(r[2] > r[1]) || (i && r[1] < rows[i - 1][1]))) { rejected.push({ ayah: a, reason: 'times do not increase' }); continue; }
+      const next = firstStart(a + 1);
+      const clipStart = Math.max(0, rows[0][1] - PRE_MS);
+      const clipEnd = Math.min(rows[rows.length - 1][2] + POST_MS, next ?? Infinity);
+      ins.run(sourceId, surah, a, 'ayah', 0, clipStart, clipEnd, VOLTARO_METHOD, 'imported', null, JSON.stringify({ dataset: VOLTARO.dataset, license: VOLTARO.license }));
+      for (const [w, st, en, c] of rows) {
+        if (c < LOW_CONFIDENCE) lowConfidence++;
+        ins.run(sourceId, surah, a, 'word', w - 1, st - clipStart, Math.min(en, clipEnd) - clipStart, VOLTARO_METHOD, 'imported', c,
+          JSON.stringify({ span: [w - 1, w], license: VOLTARO.license, dataset: VOLTARO.dataset, tanzilVerified: true }));
+        wordsImported++;
+      }
+      accepted.push(a);
+    }
+    const b = basmalaWords.filter((r) => Number(r.own_voice) === 1).sort((x, y) => x.word - y.word);
+    if (b.length === 4 && b.every((r, i) => Number(r.word) === i + 1) && firstStart(1) !== undefined) {
+      const bs = Math.max(0, Number(b[0].start_ms) - PRE_MS), be = Math.min(Number(b[3].end_ms) + POST_MS, firstStart(1) - PRE_MS);
+      if (be > bs) ins.run(sourceId, surah, 0, 'basmala', 0, bs, be, VOLTARO_METHOD, 'imported', null, JSON.stringify({ dataset: VOLTARO.dataset, ownVoice: true }));
+    }
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+  return { surah, accepted: accepted.length, rejected, wordsImported, lowConfidence };
+}
+
+/** Fetch the dataset's files for one surah from Hugging Face (small JSON/CSV files, cached) and import them. */
+export async function importMp3QuranFromDataset(sourceId, surah, { fetchImpl = fetch } = {}) {
+  const { slug } = mp3quranSource(sourceId);
+  const dir = path.join(config.cacheDir, 'quran-word-align');
+  mkdirSync(dir, { recursive: true });
+  const cached = async (name, url) => {
+    const f = path.join(dir, name);
+    if (existsSync(f)) return readFileSync(f, 'utf8');
+    const r = await fetchImpl(url);
+    if (!r.ok) throw httpError(502, `Could not fetch ${url}: HTTP ${r.status}`);
+    const t = await r.text();
+    writeFileSync(f, t);
+    return t;
+  };
+  const timings = JSON.parse(await cached(`${slug}-${pad3(surah)}.json`, `${VOLTARO.base}/timings/${slug}/${pad3(surah)}.json`));
+  const words = JSON.parse(await cached('hafs-words.json', `${VOLTARO.base}/hafs-words.json`));
+  const csv = await cached('basmala_words.csv', `${VOLTARO.base}/basmala_words.csv`);
+  const [head, ...lines] = csv.trim().split('\n');
+  const cols = head.split(',');
+  const basmalaWords = lines.map((l) => Object.fromEntries(l.split(',').map((v, i) => [cols[i], v])))
+    .filter((r) => r.reciter === slug && Number(r.surah) === surah).map((r) => ({ ...r, word: Number(r.word) }));
+  return importMp3QuranTimings(sourceId, surah, timings, words, { basmalaWords });
+}
+
 /** Human tap-sync: a reviewer listens and marks each word start. Stored as verified. */
 export function saveHumanWordTimings(sourceId, surah, ayah, marks, actor) {
   getSource(sourceId);
@@ -230,7 +366,7 @@ export function wordTimingsFor(sourceId, surah, ayah, wordCount) {
     const n = JSON.parse(r.notes || '{}');
     const [a, b] = n.span || [r.word_index, r.word_index + 1];
     for (let i = a; i < b; i++) covered.add(i);
-    out.push({ from: a, to: b, startMs: r.start_ms, endMs: r.end_ms, method: r.method, status: r.status });
+    out.push({ from: a, to: b, startMs: r.start_ms, endMs: r.end_ms, method: r.method, status: r.status, confidence: r.confidence });
   }
   const complete = covered.size === wordCount;
   const allVerified = out.every((w) => w.status === 'verified');

@@ -130,6 +130,7 @@ export async function buildApp({ logger = !config.isTest } = {}) {
       const timing = audio.wordTimingsFor(id(req), Number(req.query.surah), Number(req.query.ayah), words.length);
       return { url: `/media/${path.relative(config.storage, file)}`, words, timing };
     });
+    api.post('/api/sources/:id/timings/quran-word-align', async (req) => audio.importMp3QuranFromDataset(id(req), Number(req.body?.surah)));
     api.post('/api/sources/:id/timings/import', async (req) => audio.importWordTimings(id(req), req.body?.data, req.body || {}));
     api.put('/api/sources/:id/timings/:surah/:ayah', async (req) => audio.saveHumanWordTimings(id(req), +req.params.surah, +req.params.ayah, req.body?.marks, actor(req)));
     api.post('/api/sources/:id/timings/:surah/:ayah/confirm', async (req) => audio.confirmImportedTimings(id(req), +req.params.surah, +req.params.ayah, actor(req)));

@@ -7,22 +7,30 @@ import { httpError } from './auth.js';
 // left for the owner to add from verified sources — we do not guess URLs.
 export const RECITERS = [
   { id: 'alafasy', name: 'Mishary Rashid Alafasy', name_ar: 'مشاري راشد العفاسي', country: 'Kuwait', styles: ['murattal', 'melodic', 'emotional'], bio: 'Kuwaiti qari and imam.' ,
+    mp3quran: { slug: 'alafasy', folder: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/' },
     everyayah: [{ folder: 'Alafasy_128kbps', style: 'murattal', bitrate: 128 }] },
   { id: 'sudais', name: 'Abdul Rahman Al-Sudais', name_ar: 'عبد الرحمن السديس', country: 'Saudi Arabia', styles: ['murattal', 'powerful'], bio: 'Imam of Masjid al-Haram, Makkah.',
+    mp3quran: { slug: 'sudais', folder: 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/' },
     everyayah: [{ folder: 'Abdurrahmaan_As-Sudais_192kbps', style: 'murattal', bitrate: 192 }] },
   { id: 'maher', name: 'Maher Al-Muaiqly', name_ar: 'ماهر المعيقلي', country: 'Saudi Arabia', styles: ['murattal', 'peaceful'], bio: 'Imam at Masjid al-Haram, Makkah.',
     everyayah: [{ folder: 'MaherAlMuaiqly128kbps', style: 'murattal', bitrate: 128 }] },
   { id: 'dosari', name: 'Yasser Al-Dosari', name_ar: 'ياسر الدوسري', country: 'Saudi Arabia', styles: ['murattal', 'emotional', 'powerful'], bio: 'Imam at Masjid al-Haram, Makkah.',
+    mp3quran: { slug: 'yasser-dosari', folder: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/' },
     everyayah: [{ folder: 'Yasser_Ad-Dussary_128kbps', style: 'murattal', bitrate: 128 }] },
   { id: 'abdulbasit', name: 'Abdul Basit Abdus Samad', name_ar: 'عبد الباسط عبد الصمد', country: 'Egypt', styles: ['murattal', 'mujawwad', 'melodic'], bio: 'Egyptian qari (1927–1988).',
+    mp3quran: { slug: 'abdulbasit', folder: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/' },
     everyayah: [{ folder: 'Abdul_Basit_Murattal_192kbps', style: 'murattal', bitrate: 192 }, { folder: 'Abdul_Basit_Mujawwad_128kbps', style: 'mujawwad', bitrate: 128 }] },
   { id: 'minshawi', name: 'Muhammad Siddiq Al-Minshawi', name_ar: 'محمد صديق المنشاوي', country: 'Egypt', styles: ['murattal', 'mujawwad', 'emotional'], bio: 'Egyptian qari (1920–1969).',
+    mp3quran: { slug: 'minshawi', folder: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/' },
     everyayah: [{ folder: 'Minshawy_Murattal_128kbps', style: 'murattal', bitrate: 128 }, { folder: 'Minshawy_Mujawwad_192kbps', style: 'mujawwad', bitrate: 192 }] },
   { id: 'ghamdi', name: 'Saad Al-Ghamdi', name_ar: 'سعد الغامدي', country: 'Saudi Arabia', styles: ['murattal', 'peaceful'], bio: 'Saudi qari.',
+    mp3quran: { slug: 'ghamdi', folder: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/' },
     everyayah: [{ folder: 'Ghamadi_40kbps', style: 'murattal', bitrate: 40, note: 'Low bitrate (40 kbps) — below studio quality threshold.' }] },
   { id: 'qatami', name: 'Nasser Al-Qatami', name_ar: 'ناصر القطامي', country: 'Saudi Arabia', styles: ['murattal', 'emotional'], bio: 'Saudi qari and imam.',
+    mp3quran: { slug: 'qatami', folder: 'https://cdn.mp3quran.net/audio/nasser-qatami/r1/' },
     everyayah: [{ folder: 'Nasser_Alqatami_128kbps', style: 'murattal', bitrate: 128 }] },
   { id: 'rifai', name: 'Hani Ar-Rifai', name_ar: 'هاني الرفاعي', country: 'Saudi Arabia', styles: ['murattal', 'emotional'], bio: 'Saudi qari and imam.',
+    mp3quran: { slug: 'hani-rifai', folder: 'https://cdn.mp3quran.net/audio/hani-rifai/r1/' },
     everyayah: [{ folder: 'Hani_Rifai_192kbps', style: 'murattal', bitrate: 192 }] },
   { id: 'islamsobhi', name: 'Islam Sobhi', name_ar: 'إسلام صبحي', country: 'Egypt', styles: ['murattal', 'emotional', 'peaceful'], bio: 'Egyptian qari.',
     everyayah: [], note: 'No per-ayah archive is available in this environment. Upload an authorized recording to use this reciter.' },
@@ -32,6 +40,11 @@ export const EVERYAYAH_NOTE =
   'EveryAyah.com redistributes these recordings for listening/study. It does not publish a license that grants '
   + 'editing, reposting or commercial use. Treat as UNVERIFIED until you hold written permission from the rights holder '
   + '(the reciter or their official representative/publisher).';
+
+export const MP3QURAN_NOTE =
+  'Full-surah recordings from mp3quran.net. The site states: «جميع الحقوق متاحة للجميع ويحق لأي زائر أو مطور استخدام اي مادة أو رابط من الموقع» '
+  + '(all rights available to all; any visitor or developer may use any material or link from the site). That is the website\'s statement, not the '
+  + 'reciter\'s: record the rights holder\'s permission before publishing. Word timings for these exact files: quran-word-align by Voltaro Studio (CC BY 4.0).';
 
 export const LICENSE_STATUSES = ['unverified', 'permission_requested', 'permission_documented', 'licensed', 'public_domain', 'owner_original', 'rejected'];
 const GRANTING = new Set(['permission_documented', 'licensed', 'public_domain', 'owner_original']);
@@ -44,12 +57,25 @@ export function seedReciters() {
     repost_allowed, commercial_allowed, notes, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
   for (const r of RECITERS) {
     ins.run(r.id, r.name, r.name_ar, r.country, JSON.stringify(r.styles), r.bio, JSON.stringify([]), r.note ?? null);
+    if (r.mp3quran) {
+      insSrc.run(`mp3quran:${r.mp3quran.slug}`, 'collection', `${r.name} — murattal (mp3quran.net, full surah, word-timed)`, r.mp3quran.folder, r.id,
+        'murattal', 'mp3quran', JSON.stringify(['full-surah', 'word-timings']), 'unverified', 'unknown', 'unknown', 'unknown', MP3QURAN_NOTE, now());
+    }
     for (const e of r.everyayah) {
       insSrc.run(`everyayah:${e.folder}`, 'collection', `${r.name} — ${e.style} (${e.bitrate} kbps, per-ayah)`,
         `https://everyayah.com/data/${e.folder}/`, r.id, e.style, 'everyayah', JSON.stringify(['per-ayah', `${e.bitrate}kbps`]),
         'unverified', 'unknown', 'unknown', 'unknown', [EVERYAYAH_NOTE, e.note].filter(Boolean).join(' '), now());
     }
   }
+}
+
+const MP3QURAN_FOLDER = /^https:\/\/cdn\.mp3quran\.net\/audio\/[a-z0-9-]+\/r\d+\/$/;
+/** { slug, folder } for an mp3quran.net source, or null. */
+export function mp3quranSource(sourceId) {
+  if (!String(sourceId).startsWith('mp3quran:')) return null;
+  const s = getSource(sourceId);
+  if (!MP3QURAN_FOLDER.test(s.url || '')) throw httpError(400, 'mp3quran source has an unexpected folder URL');
+  return { slug: sourceId.slice('mp3quran:'.length), folder: s.url };
 }
 
 export function everyayahFolder(sourceId) {

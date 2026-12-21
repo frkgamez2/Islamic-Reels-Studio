@@ -55,6 +55,17 @@ export function skeleton(text) {
     .trim();
 }
 
+/** Letters only (rasm): no marks, small letters, tatweel, spaces or section signs; hamza seats, alef forms,
+ *  ya/alef maqsura and ta marbuta unified. Used ONLY to confirm that an external word list (e.g. a timing
+ *  dataset built on another edition of the mushaf) refers to the same word as the Tanzil text — never for
+ *  display, and never to accept a different word. */
+export function rasmForm(text) {
+  return nfc(text)
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/gu, '')
+    .replace(/[\u0671\u0622\u0623\u0625\u0627]/gu, 'ا').replace(/\u0624/gu, 'و').replace(/[\u0626\u06CC\u0649\u064A]/gu, 'ي')
+    .replace(/\u0621/gu, '').replace(/[\u0629\u06C1]/gu, 'ه').replace(/\s+/gu, '');
+}
+
 export function hasArabic(s) {
   return /[؀-ۿ]/u.test(s ?? '');
 }

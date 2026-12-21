@@ -8,7 +8,7 @@ import { mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { config } from './config.js';
 import { getAyahs, getBasmala, getSurah, getEdition } from './quran.js';
-import { buildPassageAudio, wordTimingsFor } from './audio.js';
+import { buildPassageAudio, wordTimingsFor, VOLTARO } from './audio.js';
 import { getSource, getReciter } from './reciters.js';
 import { ensureStyleAssets } from './visuals.js';
 import { arabicNumber } from './arabic.js';
@@ -96,7 +96,8 @@ export async function compose(project) {
       // word-level timing (only from cited import or human verification)
       if (ms.kind === 'ayah' && fmt.wordHighlight !== 'off' && spec.wordHighlight !== 'off') {
         const wt = wordTimingsFor(source.id, ms.surah, ms.ayah, a.words.length);
-        sync.words.push({ ref: seg.id, status: wt.status, coverage: wt.coverage ?? 0 });
+        sync.words.push({ ref: seg.id, status: wt.status, coverage: wt.coverage ?? 0, method: wt.words[0]?.method ?? null,
+          lowConfidence: wt.words.filter((w) => w.confidence != null && w.confidence < 0.5).map((w) => w.from + 1) });
         if (wt.status === 'verified' || wt.status === 'imported')
           seg.wordTimings = wt.words.map((w) => ({ from: w.from, to: w.to, startMs: ms.startMs + w.startMs, endMs: ms.startMs + w.endMs }));
       }
@@ -112,8 +113,14 @@ export async function compose(project) {
     sync.audioChecks = manifest.checks;
     header = { surahAr: surah.name_ar, meta: `${surah.name_en} · ${surah.number}:${spec.quran.from}${spec.quran.to > spec.quran.from ? '–' + spec.quran.to : ''}`,
       reciter: reciter ? `Recited by ${reciter.name}` : null, showFrom: hook ? leadInMs - 600 : 300 };
-    attribution = { reciter: reciter?.name ?? null, reciterId: reciter?.id ?? null, source: source.provider === 'everyayah' ? 'EveryAyah.com' : source.title, sourceUrl: source.url, sourceId: source.id };
+    const sourceName = { everyayah: 'EveryAyah.com', mp3quran: 'mp3quran.net' }[source.provider] ?? source.title;
+    attribution = { reciter: reciter?.name ?? null, reciterId: reciter?.id ?? null, source: sourceName, sourceUrl: source.url, sourceId: source.id };
     footer = [`Translation: ${edition?.name ?? translation}`, `Recitation: ${reciter?.name ?? 'Unknown'} · Source: ${attribution.source}`];
+    // CC BY 4.0 requires credit wherever the imported word timings are used
+    if (sync.wordLevel && segments.some((sg) => sg.wordTimings) && source.provider === 'mp3quran') {
+      footer.push(VOLTARO.credit);
+      attribution.wordTimings = VOLTARO.credit;
+    }
     // the hook is on screen within ~0.15 s so the first 1–3 seconds stop the scroll
     if (hook) cards.push({ kind: 'hook', label: hook.label ?? null, body: hook.text, sub: hook.sub ?? null, showFrom: 120, fadeInMs: 280, showTo: leadInMs - 350 });
     if (reflection) {

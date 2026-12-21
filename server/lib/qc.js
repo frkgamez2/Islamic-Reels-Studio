@@ -106,8 +106,11 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   // ---------------- 3. Synchronisation
   if (composed.recitation) {
     const allVerified = composed.sync.boundaries.every((b) => b.status === 'verified');
-    checks.push(check('sync', 'Verse boundaries', allVerified ? 'pass' : 'review',
-      allVerified ? `${composed.sync.boundaries.length} boundaries exact (assembled from per-ayah recordings).` : 'Some boundaries need review.'));
+    const cutAtWords = !allVerified && composed.sync.boundaries.every((b) => b.status === 'verified' || b.method === 'word-timing-edges');
+    checks.push(check('sync', 'Verse boundaries', allVerified || cutAtWords ? 'pass' : 'review',
+      allVerified ? `${composed.sync.boundaries.length} boundaries exact (assembled from per-ayah recordings).`
+        : cutAtWords ? `${composed.sync.boundaries.length} ayahs cut from the full-surah recording at the first and last timed word of each ayah (cited CC BY timings), then assembled.`
+          : 'Some boundaries need review.'));
     const ac = composed.sync.audioChecks;
     checks.push(check('sync', 'Recording segments plausible', ac.ok ? (ac.needsReview ? 'review' : 'pass') : 'fail', ac.issues.map((i) => i.text).join(' ') || 'Each ayah file has plausible duration and level.'));
     if (fmt.wordHighlight === 'required')
@@ -116,6 +119,13 @@ export async function runQc({ project, composed, renderResult, outFile }) {
     else
       checks.push(check('sync', 'Word-level highlighting', composed.sync.wordLevel ? 'pass' : 'info',
         composed.sync.wordLevel ? 'Word timings applied.' : composed.sync.notes.join(' '), false));
+  if (composed.sync?.wordLevel) {
+    const methods = [...new Set(composed.sync.words.map((w) => w.method).filter(Boolean))];
+    const low = composed.sync.words.filter((w) => w.lowConfidence?.length).map((w) => `${w.ref}: word ${w.lowConfidence.join(', ')}`);
+    checks.push(check('sync', 'Word timing source & confidence', low.length ? 'review' : 'pass',
+      `${methods.join(', ')}; every timed word matched the Tanzil word at its position. `
+        + (low.length ? `Low-confidence words (below 0.5) to check by ear: ${low.join('; ')}.` : 'No low-confidence words.'), false));
+  }
     checks.push(check('audio', 'No background music under recitation', composed.hasMusic || composed.ambience !== 'none' ? 'fail' : 'pass', 'Recitation audio only.'));
   } else {
     checks.push(check('sync', 'Synchronisation', 'pass', 'Text-only reel (no recitation): pacing by reading time, no sync claims.', false));
