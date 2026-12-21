@@ -403,3 +403,8 @@ characters, unverifiable growth claims.
 - Same subject as Dg8FK_hIf0u (Wan 2.2 as a free Higgsfield alternative, driven from Claude through ComfyUI). No new technique beyond that entry (T1, T2).
 - Checked at source: Wan-Video/Wan2.2 is Apache 2.0 (LICENSE.txt read). The official README says the TI2V-5B 720p/24 fps model needs at least 24 GB of GPU memory (an RTX 4090); the larger models need 80 GB.
 - Not adopted: no project machine has an NVIDIA GPU (cloud container: 4 CPUs, no GPU; owner is iPhone-only), and cloud GPUs cost money ($0 rule). Higgsfield stays untouched. Revisit if a free GPU host appears that needs no account setup by the owner.
+
+### #38 DeRkTxUh0nM (@badarmunir, "Claude Code + UI UX Pro Max + 21st.dev Magic"), caption read 21 Dec
+- Duplicate topic: both tools were already evaluated. UI UX Pro Max (REF row 4 earlier) is not adopted because it duplicates the
+  adopted Hallmark and Unslop skills (33 MB). 21st.dev Magic MCP needs an account key (see #35).
+- Nothing new to install. 21st.dev Magic stays an optional owner action (IG-RESEARCH.md, action G).
