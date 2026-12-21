@@ -317,3 +317,8 @@ Each queued task gets up to 3 attempts on different provider chains (the task's 
 a retry is told why the last attempt failed. A failed attempt's diff is saved in `.agent/failed/*.patch` before the branch is
 reset, so work is never lost. A task that still fails is marked `- [!] … (FAILED in run N after 3 providers …)`; the next push
 re-opens it once as `- [ ] … (retry)`. After that it stays `[!]` until someone edits it back to `[ ]`.
+
+Run 50889814460 (21 Dec) showed why tasks on large files failed: Aider's "whole" format rewrote the full
+490-line file and the free models' replies stopped at 0.4k-1k tokens, chopping the file. The agent now uses
+search/replace edits ("diff"), and pinned retry chains get max_tokens 4000 (they had defaulted to 1,024).
+Gemini's free tier allows 20 requests a day per model; after that the chain falls through to other providers.

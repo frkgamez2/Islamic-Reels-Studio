@@ -26,5 +26,13 @@ read_args=(--read "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/CONVENTIONS.md"
 g=$(git rev-parse --git-dir); grep -qxF ".aider*" "$g/info/exclude" 2>/dev/null || echo ".aider*" >> "$g/info/exclude"
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # AI_CODE_MODEL pins a router chain ("provider/model,provider/model"); the workflow uses it to retry on other providers.
-exec aider --model "openai/${AI_CODE_MODEL:-$tier}" --edit-format whole --model-settings-file "$here/aider-models.yml" --model-metadata-file "$here/aider-metadata.json" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \
+# Search/replace edits ("diff"): only changed lines are sent back, so a reply cut short fails to apply instead of
+# truncating the file (run 50889814460: "whole" rewrites of a 490-line file were cut at 0.4k-1k tokens).
+settings="$here/aider-models.yml"; meta="$here/aider-metadata.json"
+if [ -n "${AI_CODE_MODEL:-}" ]; then  # a pinned chain needs its own entry, or replies default to 1,024 tokens
+  t=$(mktemp -d); settings="$t/models.yml"; meta="$t/meta.json"
+  printf -- '- name: openai/%s\n  edit_format: diff\n  extra_params: { max_tokens: 4000 }\n' "$AI_CODE_MODEL" > "$settings"
+  printf '{ "openai/%s": { "max_input_tokens": 32000, "max_output_tokens": 4000, "input_cost_per_token": 0, "output_cost_per_token": 0, "litellm_provider": "openai", "mode": "chat" } }\n' "$AI_CODE_MODEL" > "$meta"
+fi
+exec aider --model "openai/${AI_CODE_MODEL:-$tier}" --edit-format diff --model-settings-file "$settings" --model-metadata-file "$meta" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \
   --map-tokens 1024 "${read_args[@]}" ${test_cmd:+--test-cmd "$test_cmd" --auto-test} --message "$task" "$@"

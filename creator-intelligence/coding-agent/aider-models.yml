@@ -1,10 +1,10 @@
 # Router tiers for Aider: without max_tokens some free providers stop replies at ~1.7K tokens (cut-off files).
 - name: openai/fast
-  edit_format: whole
+  edit_format: diff
   extra_params: { max_tokens: 8000 }
 - name: openai/coding
-  edit_format: whole
+  edit_format: diff
   extra_params: { max_tokens: 12000 }
 - name: openai/strong
-  edit_format: whole
+  edit_format: diff
   extra_params: { max_tokens: 12000 }
