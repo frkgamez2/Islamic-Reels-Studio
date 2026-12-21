@@ -88,7 +88,12 @@ Supporting records in this folder:
       - GitHub Models: plain-text reply, unusable.
     - **No key:** NVIDIA, Cerebras.
   - **Live failover with real failures:** glm-5.3 429, then 2 cooling models skipped, then groq gpt-oss-120b answered. Next request: 3 cooling models skipped, groq answered first time.
-  - **Worker fix on the branch, NOT deployed:** an empty 200 reply now fails over, and reasoning models get at least 1,024 output tokens. test-failover 22/22, the other 3 suites PASS.
+  - **Empty-reply fix DEPLOYED 21 Dec (owner-approved), from tested commit 6347b77 (byte-identical worker.js):**
+    - An empty 200 reply now fails over, and reasoning models get at least 1,024 output tokens. All 5 keys were kept.
+    - Live checks: glm-4.7-flash and nemotron answer correctly when asked with max_tokens 200 (empty before the fix). The coding tier answers.
+    - All 4 project clients answered: 3D gemini, Islamic groq, Shorts gemini, YouTube groq gpt-oss-120b.
+    - test-failover 22/22, the other 3 suites PASS.
+    - The empty-reply failover itself is proven only offline; no live provider returns empty replies on demand.
 
 ## 2. Current priorities and their status
 
