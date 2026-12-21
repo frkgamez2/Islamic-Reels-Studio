@@ -38,9 +38,13 @@ became a real change in a project. Each change has a commit and the evidence beh
 | T9 | Find where viewers drop off, then fix that moment | DfsPYGvCQ3N, DfYTnaJFcMP, DfS0VWCCjNr | Shorts-Studio | `analytics/retention.py` (19 Dec, earlier round) | Its tests |
 | T10 | Deliver the title's promise in minute 1 | DgqWmB1kxBq (mistake 2) | YouTube-Production | Already implemented (`checkTitlePromise`) | Existing tests |
 | T11 | Send the model less context | Df6eD4Qo10R (Graphify), Dbn6ElTvw_W (Headroom) | coding agent | Already covered by Aider's repo map | — |
-| T12 | Free multi-provider failover | DhCtH-FIiB1, DeZzNXlTELF (FreeLLMAPI) | Router | Models with 0 successes in 6 h (≥4 tries) are tried last; a 100 s budget stops a chain of slow failures (worker.js). Identical requests in flight share one upstream call, temperature-0 repeats are cached for 2 min, and each attempt's timeout is learned from the model's own successful latencies (12–45 s instead of a flat 45 s). **Not deployed:** deploying changes production and needs your OK | `test-routing.mjs` and `test-efficiency.mjs` (offline, mocked network): PASS. 3 identical concurrent requests → 1 upstream call. 21 Dec: requests too big for a model's per-minute token cap are skipped (estimate learned from its 413 replies), /status lists failure causes for 24 h, and the 3 clients give up after 130 s (`test-sizing.mjs` PASS) |
+| T12 | Free multi-provider failover | DhCtH-FIiB1, DeZzNXlTELF (FreeLLMAPI) | Router | Models with 0 successes in 6 h (≥4 tries) are tried last; a 100 s budget stops a chain of slow failures (worker.js). Identical requests in flight share one upstream call, temperature-0 repeats are cached for 2 min, and each attempt's timeout is learned from the model's own successful latencies (12–45 s instead of a flat 45 s). **Not deployed:** deploying changes production and needs your OK | `test-routing.mjs` and `test-efficiency.mjs` (offline, mocked network): PASS. 3 identical concurrent requests → 1 upstream call. 21 Dec: requests too big for a model's per-minute token cap are skipped (estimate learned from its 413 replies), /status lists failure causes for 24 h, and the 3 clients give up after 130 s (`test-sizing.mjs` PASS). Fault-injection `test-failover.mjs`: 21/21 (rate limit, daily quota ×3, outage, timeout, retired model, bad key, all down, malformed request, Anthropic format, streaming), and all four project clients answered through a simulated failover (`sim-server.mjs`). Malformed requests now stop after 2 providers |
 | T13 | Skeptic/expert dialogue that restates each claim as a payoff | DeZzNXlTELF | YouTube-Production | Companion Shorts can render as a dialogue (`--dialogue`): fact-free skeptic questions in a second Kokoro voice between the verbatim, verified expert lines. The review workflow renders Short #1 this way (ded4511). Only the structure is used; none of that reel's characters | 2 tests (expert lines unchanged and in order; questions carry no figures or names, no repeats); unit suite 153 pass. Skeptic lines now show as a chat bubble, never split, without key-word emphasis (dcdd767) |
 | T14 | Design rule packs and premium UI prompt libraries | DZfrJJguRhM, DewmsCTtljp, DgZmaH7iKml, DgvJia0CJHx | 3D-Websites | **Not applied:** RainTech keeps its Base44 direction (no competing redesign), and the delivery gate already enforces type, palette and contrast | Gate and axe results, 19–20 Dec |
+| T15 | On-screen promise and progress: headline at the start, a progress bar, boxed key words | DfLyXqDMoDR, DeuHGI5iRW9, DewmsCTtljp, DgZmaH7iKml (headline); Dgt3Ed8tHuN (progress); DhCtH-FIiB1, DgL4IsIu-YO, Df6eD4Qo10R (pill) | Shorts-Studio | Story renders get a 2.8 s title headline and a top progress bar; clips get the bar; new `pill` caption style with a dark backing box (ec26418). YouTube Shorts already had both a progress line and the hook on screen; Islamic already shows ayah progress dots | Rendered test frame shows all three; 3 new tests; suite 317 pass |
+| T16 | Speech pace 2.5–4.4 words/s | all 23 videos (measured) | YouTube-Production | QC measures words/s on every render and warns outside the range (68476a2) | Test; unit suite 164 pass; the review render on 68476a2 reports `words_per_second` |
+| T17 | Companion carousel: big-figure cover, one point per slide, slide counter | DgNd6ydkU1I, Dgxk0t1k1R7, DgVW9IukYda, DgkT91bE1ul, Dg2hLhAmGi2, DgP9J2aE5H6 | YouTube-Production, Islamic-Reels-Studio | `npm run carousel`: YouTube slides quote the script verbatim (eb288dd); Islamic slides are one verified ayah each, with translation, reference and a sources slide (276c22a). No call to action | Rendered: Apollo 11 (5 slides, cover "384,400 KM") and Surah Ash-Sharh 94:1–8 (10 slides); 3 + 3 tests |
+| T18 | Every hit has a sound: soft click when text pops in | DgL4IsIu-YO, DfLyXqDMoDR, DeuHGI5iRW9, DfYTnaJFcMP | YouTube-Production | Tick on lower thirds and title cards (26fa9d2). Shorts already had whooshes and emphasis hits. Islamic: deliberately no SFX or music under recitation | Test; unit suite 168 pass |
 
 **Deliberately not adopted**
 - Comment-for-DM calls to action (13 references): we don't publish.
@@ -49,6 +53,46 @@ became a real change in a project. Each change has a commit and the evidence beh
 
 **Found by testing real outputs (not from Instagram)**
 - Islamic-Reels-Studio showed the Basmala fused into ayah 1 of 112 surahs. Fixed in 35c9cdd and tested on all 114.
+
+## Per-link checklist (all 32 references, 21 Dec 2026)
+Status: **Implemented** = every useful technique from it is built and tested in the commits named. **Partly accessible** =
+built from what could be seen; the limitation is stated. Not adopted: comment-for-DM calls to action, third-party
+characters, unverifiable growth claims.
+
+| # | Link | Access | Useful techniques → where built | Status |
+|---|---|---|---|---|
+| 1 | DZfrJJguRhM | video, full | key-word captions T3; ~3.3 s cuts T2 (fdde366); −14 LUFS T5. Design rule packs T14 deliberately not applied | Implemented |
+| 2 | Dbn6ElTvw_W | video, full | 1.7 s cuts T2 (fdde366); serif-italic key word (Shorts `editorial` style); send less context T11 | Implemented |
+| 3 | De5dsuzDx6X | video, full | concrete-figure hook T1 (1b7832a, 780c917); slow push-ins (YouTube shots) | Implemented |
+| 4 | DeZzNXlTELF | video, full | skeptic/expert dialogue T13 (ded4511, dcdd767); proof on screen T4 (745549a, 1b7832a); free failover T12 | Implemented |
+| 5 | DeuHGI5iRW9 | video, full | companion Short T8 (1b7832a); top headline T15 (ec26418); UI click sound T18 (26fa9d2) | Implemented |
+| 6 | DewmsCTtljp | video, full | title on screen at the start T15 (ec26418). Prompt library T14 not applied | Implemented |
+| 7 | Df6eD4Qo10R | video, full | figure hook T1; boxed key words T15 (ec26418); less context T11 | Implemented |
+| 8 | DfLyXqDMoDR | video, full | word-by-word captions T3; headline T15; sound on every hit T18 (26fa9d2) | Implemented |
+| 9 | DfS0VWCCjNr | video, full | figure hook T1; retention diagnosis T9; −14 LUFS T5 | Implemented |
+| 10 | DfYTnaJFcMP | video, full | 2.7 s cuts T2; retention T9; notification-style click T18 | Implemented |
+| 11 | DfkSMrXS0l7 | video, full | figure hook T1; continuous shot kept moving (push-ins); recurring character (Shorts 3D cast). Star-count claims not adopted | Implemented |
+| 12 | DfsPYGvCQ3N | video, full | drop-off diagnosis T9; real data as proof T4 | Implemented |
+| 13 | Dfzd8TCsJaV | video, full | single take with push-ins (YouTube shots, Islamic camera zoom); 2–4 word kinetic captions T3 | Implemented |
+| 14 | Dg5csckvaOk | video, full | word-by-word highlight for Islamic T3 (04c0aad; real render waits on the cdn.mp3quran.net host); illustrated looks T7. View-count hooks not used for Quran content | Implemented (render pending host) |
+| 15 | Dg8FK_hIf0u | video, full | figure hook T1; character-driven 3D explainer (Shorts 3D film, 4cec3a3) | Implemented |
+| 16 | DgKlzubI_6J | video, full | figure hook T1. Its split-screen list and music-only format fit none of the projects | Implemented (rest not applicable) |
+| 17 | DgL4IsIu-YO | video, full | pill key words T15; pop sounds on text T18; problem→proof structure T10 | Implemented |
+| 18 | DgZmaH7iKml | video, full | static top header T15. UI prompt library T14 not applied | Implemented |
+| 19 | Dgm0Y4iC3OM | video, full | curiosity hook without vague questions (T1 `vague_hook` QC); 3D globe (YouTube Globe.tsx) | Implemented |
+| 20 | Dgt3Ed8tHuN | video, full | progress indicators T15 (Shorts ec26418; YouTube Short progress line; Islamic ayah dots) | Implemented |
+| 21 | DgvJia0CJHx | image, full | design catalogue: T14 not applied (RainTech keeps its Base44 direction) | Not applicable |
+| 22 | DhCgPjEy7u_ | video, full | word-by-word captions with a highlight colour T3 | Implemented |
+| 23 | DhCtH-FIiB1 | video, full | free multi-provider failover T12 (test-failover 21/21); backing-pill captions T15; ~3 s cuts T2 | Implemented (router deploy awaits your OK) |
+| 24 | DgNd6ydkU1I | carousel 13/13 | companion carousel T17 (eb288dd, 276c22a); repo list → TOOLS.md | Implemented |
+| 25 | Dgxk0t1k1R7 | carousel 9/9 | weekly analytics review → `channel:plan` (f318c1b); carousel layout T17 | Implemented |
+| 26 | DgVW9IukYda | carousel 9/9 | outlier "model a channel" from real data only (f318c1b); carousel T17 | Implemented |
+| 27 | DgkT91bE1ul | carousel 7/7 | cover + counter layout T17 | Implemented |
+| 28 | Dg2hLhAmGi2 | carousel 12/12 | cover + one item per slide T17 (its CTA not adopted) | Implemented |
+| 29 | DgP9J2aE5H6 | carousel 5/5 | 4 illustrated looks T7 (1bb90fb, 35c9cdd); Islamic carousel T17 (276c22a) | Implemented |
+| 30 | DgqWmB1kxBq | post 9/9 | lessons → T1, T8, T10; proven topics and thumbnail refresh / Part 2 (f318c1b) | Implemented (real data needs your API key or Studio CSV) |
+| 31 | DhBEbsItoAn | carousel, **3 slides only** (rest behind login) | repos seen (hyperframes, OpenMontage, video-use) recorded in TOOLS.md; nothing else visible to build from | Partly accessible |
+| 32 | DhDJ3HEDXGz | image post, **cover and caption only** (login wall, then 429) | "Eight AI teams" caption only; no technique visible | Partly accessible |
 
 ## Carousels and image posts (9)
 - **Fully read (7):** DgNd6ydkU1I, Dgxk0t1k1R7, DgVW9IukYda (REFERENCES.md); DgkT91bE1ul 7/7, Dg2hLhAmGi2 12/12, DgP9J2aE5H6 5/5,

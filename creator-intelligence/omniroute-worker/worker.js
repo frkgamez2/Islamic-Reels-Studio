@@ -267,6 +267,12 @@ export function attemptTimeoutMs(h, body) {
   return Math.round(Math.min(ATTEMPT_TIMEOUT_MS, Math.max(MIN_ATTEMPT_TIMEOUT_MS, 3 * h.avgOk, 1.5 * h.maxOk)));
 }
 
+/** A 400/422 that blames the request itself (not the model, the key or the size), so another provider won't help. */
+export function isClientError(status, text) {
+  return (status === 400 || status === 422)
+    && !/model|api[ _-]?key|not found|decommission|unsupported|does not exist|context|too large|token|quota|rate|limit|safety|blocked/i.test(text);
+}
+
 const shouldFallBack = (status) => status === 0 || status === 400 || status === 401 || status === 403 || status === 404
   || status === 408 || status === 409 || status === 413 || status === 422 || status === 429 || status >= 500;
 
@@ -324,6 +330,7 @@ async function route(env, ctx, fmt, body) {
 
   let last = null;
   const trail = [];
+  const clientErrors = new Set();
   const chainStart = Date.now();
   for (let i = 0; i < order.length; i++) {
     const t = order[i], id = `${t.provider}/${t.model}`, p = PROVIDERS[t.provider];
@@ -337,7 +344,7 @@ async function route(env, ctx, fmt, body) {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${env[p.key]}`, ...(p.headers || {}) },
         body: JSON.stringify(upstream),
-        signal: AbortSignal.timeout(Math.min(attemptTimeoutMs(health.get(id), body), Math.max(5_000, left))),
+        signal: AbortSignal.timeout(Math.min(Number(env.ATTEMPT_TIMEOUT_MS) || attemptTimeoutMs(health.get(id), body), Math.max(5_000, left))),
       });
       status = res.status;
     } catch (e) { text = `network: ${e.message}`; }
@@ -366,6 +373,12 @@ async function route(env, ctx, fmt, body) {
     if (cd && env.DB) ctx.waitUntil(env.DB.prepare("INSERT OR REPLACE INTO cooldowns (target, until, reason) VALUES (?, ?, ?)").bind(id, Date.now() + cd * 1000, `${status} ${err.slice(0, 200)}`).run());
     last = { status: status || 502, text: err };
     if (!shouldFallBack(status)) break;
+    // A malformed request fails the same way everywhere: after two providers reject it as the client's fault,
+    // stop instead of spending every other provider's quota on it.
+    if (isClientError(status, text)) {
+      clientErrors.add(t.provider);
+      if (clientErrors.size >= 2) { trail.push("client-error:stop"); break; }
+    }
   }
   return {
     error: json({ error: { message: `all ${order.length} model(s) failed; last: ${last?.text || "unknown"}`, type: "upstream_error", attempts: trail } },

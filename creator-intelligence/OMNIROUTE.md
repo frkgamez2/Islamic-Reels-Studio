@@ -12,6 +12,101 @@ Cost safety: Cloudflare's Workers Free plan has no card on file; past its limits
 Object free quotas) requests fail until the daily reset, they are never billed. Gemini and Groq keys are free-tier
 keys with no billing enabled. Your Claude configuration was not touched.
 
+## Final state, 21 Dec 2026: what is actually running
+**Running: the Cloudflare Worker router (`omniroute-worker/worker.js`), a lightweight OmniRoute-compatible alternative.**
+It is not full OmniRoute. None of OmniRoute's code runs in it. It keeps OmniRoute's interface, so the four projects
+need no changes:
+- the OpenAI `/v1/chat/completions` and Anthropic `/v1/messages` endpoints;
+- the tier names `fast`, `coding` and `strong`;
+- the `x-omniroute-*` response headers.
+
+**Full OmniRoute is not used.** It needs 573–690 MB of RAM and a 2.7 GB install. No card-free, always-on host fits
+that (measured above). It also wants a computer or VPS left running.
+
+**Providers connected (live `/status`)**
+
+| Provider | State |
+|---|---|
+| Gemini (free Flash family) | Connected |
+| Groq (gpt-oss 20b/120b, qwen) | Connected |
+| Cloudflare Workers AI | Connected, through the Worker's own binding, no key |
+| OpenRouter free models | Connected, account `isFreeTier: true`, usage $0 |
+| GitHub Models | Key present but left out of the tiers: from Workers it answers "OK" in plain text |
+| NVIDIA NIM, Cerebras | **No keys.** In the chains, skipped until free keys are added; nothing about their limits is claimed |
+
+**What happens when a provider runs out (automatic; the caller never changes a model or key)**
+
+| What the provider says | What the router does |
+|---|---|
+| Per-minute limit (429 with retry-after, "try again in 7.5s") | Next provider at once. The model is skipped for exactly the stated wait |
+| Daily free quota used up (Gemini RESOURCE_EXHAUSTED …PerDay…, Groq "tokens per day", Workers AI "daily free allocation of 10,000 neurons") | Next provider. The model is skipped until its daily reset (Gemini 08:05 UTC, others 00:05 UTC), not retried every minute |
+| Request too big for that model's free per-minute cap (413 "Request too large", "Requested 11895") | Next provider, no cooldown. The size estimate for that model is corrected from the number in the error |
+| Outage or overload (503 "high demand") | Next provider. 5 min skip (30 s for other 5xx) |
+| Timeout | Next provider. The attempt limit is learned per model (12–45 s); the model is skipped for 10 min |
+| Retired or renamed model (404, "decommissioned") | Next provider. 1 h skip; models a provider no longer lists are dropped from tiers |
+| Provider key rejected (401/403) | Next provider. 30 min skip |
+| The request itself is malformed (400 that blames the input) | **Stops after 2 providers agree** and returns 400, so other quotas are not spent (new) |
+| Everything fails | One pass only: each model at most once, 100 s budget, clear error naming every attempt. No retry loop |
+
+Other protections:
+- Models with 0 successes in 6 h (4 or more tries) go last.
+- Identical requests in flight share one upstream call, and temperature-0 repeats are cached for 2 min.
+- Every attempt is logged, and `/status` reports it.
+
+**Proof (offline, simulated providers, $0): `test-failover.mjs`, 21 of 21 pass.** Each scenario was run, and each
+time the request moved on and the cooldown was checked:
+- rate limit;
+- daily quota on 1, 2 and 3 providers in a row (Groq → Gemini → Workers AI → OpenRouter);
+- outage;
+- timeout (moved on after 301 ms with a 300 ms limit);
+- retired model;
+- bad key;
+- all providers down (exactly 4 attempts, none repeated, twice in a row);
+- malformed request (stopped after 2);
+- Anthropic-format request with failover;
+- Anthropic-format error;
+- streaming request with failover;
+- the `fast` tier skipping an exhausted model by itself.
+
+Also PASS: `test-routing.mjs`, `test-efficiency.mjs`, `test-sizing.mjs`.
+
+**The projects' own clients, end to end:** `sim-server.mjs` runs a local copy of the router in which Groq is
+rate-limited and Gemini's daily quota is used up. Each project's real client code was pointed at it:
+- 3D-Websites `chat()`;
+- Islamic `chatJson()`, which returned parsed JSON;
+- Shorts `omniroute.chat()`;
+- YouTube `OmniRouteProvider.chat()`.
+
+Every one got an answer from Workers AI after the router skipped the failed providers. The live router was not used.
+
+**Live evidence that failover already works:** 147 attempts in 24 h, $0. `recentFailures` shows real daily-quota
+429s (Workers AI neurons, Gemini), 413 too-large replies and 503 overloads. Requests still succeeded through the next
+providers (gemini-3.5-flash-lite 61 of 62).
+
+**Upstream provider quotas vs Claude's own limits**
+- The router detects **upstream free-tier quotas** (Gemini, Groq, Workers AI, OpenRouter) from their error replies
+  and moves on, as above. This is fully automatic.
+- It cannot see or change **Claude's own subscription or app limits** (Claude Pro/Max usage, this app's limits).
+  Those belong to Anthropic's service. Nothing here bypasses them.
+- When Claude is limited, you can point a separate coding tool (Aider, or a Claude Code profile with
+  `ANTHROPIC_BASE_URL` set to the router, as described above) at these free models. That is a different model, not
+  more Claude.
+
+**Remaining limits**
+- **Not deployed.** The live router still runs the earlier version. The new fixes are tested offline and wait for
+  your OK:
+  - client-error stop;
+  - request sizing;
+  - failure causes;
+  - dead-model demotion;
+  - dedupe;
+  - learned timeouts.
+- Free capacity is bounded by each provider's free tier. When all of them are used up for the day, requests fail
+  until the resets. Nothing is ever billed: no card is on any account.
+- NVIDIA and Cerebras would add capacity once you create free keys. They were not tested, because no key exists.
+- Live, still failing: gemini-3.5-flash (timeouts, now tried last), openrouter glm-5.3:free (0 of 6) and groq
+  qwen3.8-27b (prompts over its 7k TPM; now skipped for big requests).
+
 ## Re-check, 21 Dec 2026: can full OmniRoute run on what we have?
 **No; the Cloudflare router stays the practical solution.** Measured in this container (installed, run, removed):
 

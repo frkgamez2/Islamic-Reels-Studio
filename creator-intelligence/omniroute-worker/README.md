@@ -39,3 +39,10 @@ Note: Google retired gemini-2.5-flash/-lite for this key; tiers use the 3.x Flas
 | Cerebras | ready, needs key | check current free tier | secret `CEREBRAS_API_KEY` |
 A provider without its secret is skipped automatically. Live fallback into Workers AI verified
 (groq bad model → gemini bad model → cfai answered).
+
+## Failover tests (offline, no keys, $0)
+- `node --no-warnings test-failover.mjs`: injects rate limits, daily-quota exhaustion, outages, timeouts, retired
+  models, bad keys and malformed requests, then checks that each request moves to another provider, gets an answer,
+  sets the right cooldown and never repeats an attempt. Covers both the OpenAI and Anthropic formats, and streaming.
+- `node --no-warnings sim-server.mjs 8788`: a local copy of the router with Groq rate-limited and Gemini out of daily
+  quota. Point a project at `http://127.0.0.1:8788/v1` with key `sim-key` to test its client end to end.
