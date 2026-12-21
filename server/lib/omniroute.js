@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { getDb, now } from './db.js';
 
 export const TIERS = ['fast', 'coding', 'strong'];
+export const ROUTER_TIMEOUT_MS = 130_000;
 
 export function omnirouteConfigured() {
   return !!(config.omniroute.baseUrl && config.omniroute.apiKey);
@@ -38,6 +39,8 @@ export async function chat({ tier = 'coding', system, user, json = false, maxTok
       method: 'POST',
       headers: { authorization: `Bearer ${config.omniroute.apiKey}`, 'content-type': 'application/json' },
       body: JSON.stringify({ model: tier, messages, max_tokens: maxTokens, ...(json ? { response_format: { type: 'json_object' } } : {}) }),
+      // the router gives up on a chain after 100 s; never wait on a hung connection longer than that
+      signal: AbortSignal.timeout(ROUTER_TIMEOUT_MS),
     });
   } catch (e) {
     record({ purpose, tier, ok: false, error: `unreachable: ${e.message}` });

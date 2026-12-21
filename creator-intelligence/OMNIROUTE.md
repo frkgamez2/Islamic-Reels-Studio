@@ -12,6 +12,37 @@ Cost safety: Cloudflare's Workers Free plan has no card on file; past its limits
 Object free quotas) requests fail until the daily reset, they are never billed. Gemini and Groq keys are free-tier
 keys with no billing enabled. Your Claude configuration was not touched.
 
+## Re-check, 21 Dec 2026: can full OmniRoute run on what we have?
+**No; the Cloudflare router stays the practical solution.** Measured in this container (installed, run, removed):
+
+| Measure | OmniRoute 3.8.55, no providers connected |
+|---|---|
+| Install (`npm install --omit=dev`) | 2.7 GB, 1 min 43 s |
+| Memory at idle (2 processes) | 573 MB |
+| Memory after 45 light requests | 690 MB, and still growing; its own Docker notes report much more under coding-agent load |
+| Free hosts with no card | Render / Koyeb free: 512 MB (too small). Hugging Face Docker Spaces: now PRO only. Oracle / Google free VMs: card needed |
+
+What runs instead, with no computer left on: the Cloudflare Worker router (`omniroute-worker/`), free plan, no card.
+
+**Live router check (21 Dec, one status read):** 147 requests in 24 h, 106 succeeded, $0.
+- gemini-3.5-flash-lite: 61 of 62 succeeded, the workhorse.
+- groq gpt-oss-120b: 10 of 22, and gpt-oss-20b 9 of 11. Their failures are per-minute token limits on large prompts.
+- cfai qwen2.5-coder: 19 of 22. Failures came from the 10,000-neuron daily cap and one prompt over its 32k context.
+- gemini-3.5-flash 0 of 7 (timeouts, ~36 s each), openrouter glm-5.3:free 0 of 6, groq qwen3.8-27b 0 of 5 (over its 7k/1k TPM limits).
+- NVIDIA and Cerebras appear in the tiers but have **no keys**, so they are skipped. They would need your free sign-ups.
+  Nothing about their free limits is claimed until a key is tested.
+
+**Fixed in the worker (tested offline; NOT deployed):**
+- Requests are sized at chars/3 instead of chars/3.6. When a provider rejects a request and states its real size
+  ("Requested 11895"), that model's estimate is corrected, so the same oversized request is not sent again.
+- A context cap for the Workers AI coder model.
+- `/status` now has `failureCauses24h`: each model's failures grouped by cause in plain words (daily quota, too large,
+  per-minute limit, timed out, overloaded, retired model, key rejected).
+- Earlier this round: duplicate suppression, a 2-minute cache for temperature-0 requests, and learned per-model timeouts.
+- Clients in YouTube, Islamic and 3D-Websites now give up after 130 s instead of waiting forever on a hung connection.
+  Shorts already had 180 s.
+- Tests: `test-routing.mjs`, `test-efficiency.mjs`, `test-sizing.mjs`, all PASS.
+
 ## What it is (verified)
 - `github.com/cheaper-inference/OmniRoute`, npm package `omniroute`. Version 3.8.55, MIT licence, TypeScript and
   Node.js (needs Node 22.22.2+ or 24+).

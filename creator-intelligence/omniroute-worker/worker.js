@@ -186,17 +186,32 @@ async function resolveTargets(env, requested) {
 
 // Free-tier per-minute caps (tokens in + requested out) that a single request can exceed outright: sending a
 // bigger request only earns a 413/429 "Request too large", so such models are skipped for that request.
-const REQUEST_TOKEN_CAP = { "groq/openai/gpt-oss-20b": 8000, "groq/openai/gpt-oss-120b": 8000, "groq/qwen/qwen3.8-27b": 6000 };
+const REQUEST_TOKEN_CAP = { "groq/openai/gpt-oss-20b": 8000, "groq/openai/gpt-oss-120b": 8000, "groq/qwen/qwen3.8-27b": 7000,
+  // Workers AI context windows (seen Dec 2026: a 32,769-token prompt sent to the 32k coder model)
+  "cfai/@cf/qwen/qwen2.5-coder-32b-instruct": 32000 };
 const OUTPUT_TOKEN_CAP = { "groq/qwen/qwen3.8-27b": 1000 };
-function estimateTokens(body) {
+// chars/3 is a first guess; code and JSON run nearer 2.3 chars a token (seen Dec 2026: requests the old chars/3.6
+// estimate put under Groq's 8,000 TPM were 11,895 tokens). When a provider rejects a request and says how many
+// tokens it really was, the model's correction factor is raised so the same mistake is not repeated (per isolate).
+const sizeCorrection = {};
+export function estimateTokens(body, id) {
   let chars = 0;
-  for (const m of body.messages || []) chars += typeof m.content === "string" ? m.content.length : JSON.stringify(m.content || "").length;
-  return Math.ceil(chars / 3.6);
+  for (const m of body.messages || []) chars += 4 + (typeof m.content === "string" ? m.content.length : JSON.stringify(m.content || "").length);
+  return Math.ceil((chars / 3) * (sizeCorrection[id] || 1));
 }
-function fitsRequest(id, body) {
+export function fitsRequest(id, body) {
   const out = Math.min(body.max_tokens || 1024, OUTPUT_TOKEN_CAP[id] ?? Infinity);
-  return !(id in REQUEST_TOKEN_CAP) || estimateTokens(body) + out <= REQUEST_TOKEN_CAP[id];
+  return !(id in REQUEST_TOKEN_CAP) || estimateTokens(body, id) + out <= REQUEST_TOKEN_CAP[id];
 }
+/** Learn from "Limit L, Requested N" (Groq) / "contains at least N input tokens" (vLLM) errors. */
+export function learnSize(id, body, text) {
+  const m = /Requested (\d+)/.exec(text) || /at least (\d+) input tokens/.exec(text);
+  if (!m) return;
+  const out = /Requested/.test(m[0]) ? Math.min(body.max_tokens || 1024, OUTPUT_TOKEN_CAP[id] ?? Infinity) : 0;
+  const real = Number(m[1]) - out, est = estimateTokens(body, id) / (sizeCorrection[id] || 1);
+  if (real > 0 && est > 0) sizeCorrection[id] = Math.min(3, Math.max(sizeCorrection[id] || 1, (real / est) * 1.05));
+}
+export const _sizeCorrection = sizeCorrection;
 // Seconds until the next daily quota reset: Gemini free tier resets at midnight Pacific (08:00 UTC, PST),
 // Workers AI neurons at 00:00 UTC; others are assumed to reset at 00:00 UTC.
 function untilDailyReset(provider, now = new Date()) {
@@ -343,6 +358,7 @@ async function route(env, ctx, fmt, body) {
       return { res, target: t, attempts: i + 1, skipped, trail, log };
     }
     if (res) text = await res.text().catch(() => "");
+    if (status === 413 || /Requested \d+|at least \d+ input tokens/.test(text)) learnSize(id, body, text);
     const cd = cooldownFor(status, text, res ? res.headers : new Headers(), t.provider);
     trail.push(`${id}:${status || "ERR"}`);
     const err = redact(text);
@@ -482,18 +498,36 @@ async function handleModels(env) {
   return json({ object: "list", data });
 }
 
+/** A plain-words cause for a failed attempt, so /status says what to do about it. */
+export function classifyFailure(status, text) {
+  if (/neuron|daily|per day|RPD|exceeded your current quota/i.test(text)) return "daily free quota used up (resets daily)";
+  if (/Requested \d+|context length|input tokens|too large/i.test(text) || status === 413) return "request too large for this model's free limits";
+  if (status === 429) return "rate limited (per-minute)";
+  if (/timeout|aborted/i.test(text) || status === 0) return "timed out";
+  if (status === 503 || /high demand|overloaded|unavailable/i.test(text)) return "provider overloaded";
+  if (status === 404 || /not found|no endpoints/i.test(text)) return "model not available (retired or renamed)";
+  if (status === 401 || status === 403) return "key rejected or model not allowed for this key";
+  if (status >= 500) return "provider error";
+  return "other";
+}
+
 async function handleStatus(env) {
   await ensureSchema(env);
   const now = Date.now(), day = now - 86_400_000, week = now - 7 * 86_400_000;
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then((r) => r.results || []);
   const sum = `COUNT(*) AS requests, SUM(ok) AS ok, SUM(COALESCE(tokens_in,0)) AS tokens_in, SUM(COALESCE(tokens_out,0)) AS tokens_out, ROUND(AVG(latency_ms)) AS avg_latency_ms`;
-  const [d, w, byModel, fails, cool] = await Promise.all([
+  const [d, w, byModel, fails, cool, causes] = await Promise.all([
     q(`SELECT ${sum} FROM calls WHERE ts > ?`, day),
     q(`SELECT ${sum} FROM calls WHERE ts > ?`, week),
     q(`SELECT provider, model, ${sum} FROM calls WHERE ts > ? GROUP BY provider, model ORDER BY requests DESC`, day),
     q("SELECT ts, tier, provider, model, status, error FROM calls WHERE ok = 0 ORDER BY ts DESC LIMIT 20"),
     q("SELECT target, until, reason FROM cooldowns WHERE until > ? ORDER BY until", now),
+    // why each model failed in the last 24 h: one row per model and status, with the latest error
+    q(`SELECT provider, model, status, COUNT(*) AS n, MAX(ts) AS last_ts FROM calls WHERE ok = 0 AND ts > ? GROUP BY provider, model, status ORDER BY n DESC LIMIT 25`, day),
   ]);
+  const lastErr = await Promise.all(causes.map((c) => q("SELECT error FROM calls WHERE ok = 0 AND provider = ? AND model = ? AND status = ? ORDER BY ts DESC LIMIT 1", c.provider, c.model, c.status)));
+  const failureCauses24h = causes.map((c, i) => ({ target: `${c.provider}/${c.model}`, status: c.status, count: c.n,
+    cause: classifyFailure(c.status, lastErr[i][0]?.error || ""), lastError: (lastErr[i][0]?.error || "").slice(0, 160) }));
   let openrouterAccount = null;
   if (env.OPENROUTER_API_KEY) {
     try {
@@ -508,6 +542,7 @@ async function handleStatus(env) {
     tiers: Object.fromEntries(Object.keys(DEFAULT_TIERS).map((t) => [t, tierList(env, t)])),
     last24h: d[0], last7d: w[0], byModel24h: byModel,
     duplicateSuppressionThisIsolate: { ...dedupeStats },
+    failureCauses24h,
     coolingDownNow: cool.map((c) => ({ target: c.target, secondsLeft: Math.round((c.until - now) / 1000), reason: c.reason })),
     recentFailures: fails.map((f) => ({ ...f, at: new Date(f.ts).toISOString(), ts: undefined })),
     estimatedCostUsd: 0,
