@@ -1,0 +1,252 @@
+# MASTER RECORD: Creator Intelligence HQ (single source of truth)
+
+Last verified: **21 Dec 2026**, against the git history of all four repositories. Every entry marked *done* names a
+commit or a measured output. Anything that could not be recovered or verified says so.
+
+> **For a separate Claude project chat:** nothing done in the Creator Chat reaches you automatically. All of this work
+> lives on branch **`claude/fervent-keller-8nyg4n`** in each repo, **not on `main`**: main only holds the early
+> commits. Check out that branch first (`git fetch origin claude/fervent-keller-8nyg4n && git checkout claude/fervent-keller-8nyg4n`),
+> then read this file, your project's section below and your repo's `CLAUDE.md`.
+
+## 0. Where things are
+
+| Repo | Working branch | Commits ahead of main (21 Dec) | Head before this record |
+|---|---|---|---|
+| frkgamez2/YouTube-Production | claude/fervent-keller-8nyg4n | 128 | 662f5b4 |
+| frkgamez2/Shorts-Studio | claude/fervent-keller-8nyg4n | 99 | 7f515d2 |
+| frkgamez2/Islamic-Reels-Studio | claude/fervent-keller-8nyg4n | 52 | 6472dfe |
+| frkgamez2/3D-Websites | claude/fervent-keller-8nyg4n | 68 | 5dfe9f4 |
+
+`creator-intelligence/` is the same folder in every repo. Edit it in one place, then copy it to all four, so the copies stay identical.
+Project code stays in its own repo: port ideas between projects, don't share code across languages.
+
+Supporting records in this folder:
+- TRACEABILITY.md: Instagram → technique → change → evidence.
+- OMNIROUTE.md: router and OmniRoute.
+- REFERENCES*.md: research.
+- TECHNIQUES.md, QUALITY.md, TOOLS.md, TOOL-SELECTION.md, INTEGRATIONS.md, SHARED.md.
+- CHECKPOINT.md (history 18–20 Dec) and PROJECTS.md (15 Dec audit, partly superseded by this file).
+
+## 1. Standing rules (owner's words, all still in force)
+
+**Money and accounts**
+- Absolutely $0 paid usage. No payment cards, no credit purchases, no paid API activation, no subscription upgrades.
+- Never spend Higgsfield credits without explicit approval. Keep all 10 credits untouched.
+- Ask before spending paid vidIQ credits.
+
+**Git, deployment and publishing**
+- Do not overwrite or modify main. Do not merge branches or create pull requests without permission. Work on the existing branches.
+- Do not publish videos or websites. Do not deploy production changes without approval.
+- **Do not deploy the router. Keep the live router unchanged until the owner explicitly approves deployment.**
+- Never touch the RainTech production deployment. Preserve RainTech commit fb11304. Do not change anything on the original Base44 website.
+- Do not publish, delete or change live videos without approval.
+- No destructive changes. Preserve all existing work.
+
+**Secrets**
+- No exposed secrets. Never put API keys or secrets in logs, commits or responses. Never log the router key.
+- Never ask for passwords or private tokens in chat. Do not bypass AI subscription limits.
+
+**Islamic content**
+- Never invent Quranic text, Hadith, religious quotations, references or timings. Never distort Quranic meaning.
+- Use genuine, authorized recitation recordings. Do not clone or imitate famous reciters without permission.
+
+**Analytics and claims**
+- Never invent analytics.
+- Do not claim tests passed unless they actually passed.
+- Do not mark anything complete unless it is completed and verified.
+- Do not invent missing history.
+
+**Way of working**
+- The owner uses only an iPhone. Never require a Mac, a PC or a permanently running computer.
+- Conserve Claude usage aggressively. Use the free router and the free agent where possible.
+- Make ordinary engineering decisions without asking. Stop only for a genuine permission or technical blocker.
+- Freebuff Code is a separate app and workspace. Do not assume its files or commits are shared.
+- Creator Clipping uses only authorized footage. Don't copy creators' content, branding or assets: learn the technique.
+
+**Denied once, do not retry:** a GitHub Actions workflow that fetches blocked Instagram assets through a runner (refused as undermining oversight).
+
+## 2. Current priorities and their status
+
+| Priority (latest instruction) | Status |
+|---|---|
+| Implement every useful Instagram technique across all projects | **Done and verified** for 33 references. See TRACEABILITY.md, rows T1–T19 and the per-link checklist. Partial or limited: DhBEbsItoAn and DhDJ3HEDXGz (some slides not reachable). Four reels (DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1) were blocked earlier and later watched through the public embed route (register commit 8f5be65) |
+| OmniRoute and automatic provider switching | **Done locally and verified.** The worker passes 21/21 fault-injection scenarios, and all four project clients failed over through `sim-server.mjs`. **Not deployed** (needs approval). Full OmniRoute was ruled out on measured RAM and disk; see OMNIROUTE.md, "Final state" |
+| Central master record (this file), plus per-repo instructions | Done 21 Dec (this commit). Each repo's `CLAUDE.md` points here |
+| Then: audit the remaining historical requirements and do the outstanding work in order | In progress. See section 9 |
+
+## 3. Shared infrastructure
+
+### 3.1 Free AI router (Cloudflare Worker, $0)
+- **Live:** `https://creator-ai-router.creator-ai-router-a7ac05.workers.dev/v1`. It serves OpenAI `/v1/chat/completions` and Anthropic `/v1/messages`.
+- **Tiers:** `fast`, `coding`, `strong` and `auto`. `/status` needs the bearer key and a User-Agent header.
+- **Providers live:** Gemini, Groq, Cloudflare Workers AI (binding) and OpenRouter `:free`. GitHub Models has a key but is unusable from Workers, so it is excluded. NVIDIA and Cerebras have no keys (optional).
+- **Live deploys:** last deployed 20 Dec, owner-approved. That version has OIDC sign-in, Gemini model fixes, cooldowns and demotion.
+- **On the branch, not deployed:** dedupe and cache, learned per-model timeouts, token-fit skipping (learned from 413 replies), 24-hour failure causes, a stop on client errors, a 100 s budget and `ATTEMPT_TIMEOUT_MS`.
+  - Offline tests: `test-routing`, `test-efficiency`, `test-sizing` and `test-failover` (21/21), all PASS.
+  - Deploying needs the owner's explicit OK.
+- **Live health on 21 Dec (one GET, no AI calls):**
+  - 147 attempts in 24 h, 106 ok, $0.
+  - gemini-3.5-flash-lite: 61/62.
+  - Failing: gemini-3.5-flash (timeouts), openrouter glm-5.3:free and groq qwen3.8-27b (request too large). Real daily-quota 429s were seen.
+- **Clients:**
+  - 3D chat: `src/lib/ai`.
+  - Islamic: `chatJson`.
+  - Shorts: `shorts_studio/omniroute.py`.
+  - YouTube: `OmniRouteProvider`.
+  - All use a 130 s timeout.
+- The key lives only in the owner's environment and the scratchpad file. It is never committed or printed.
+
+### 3.2 Full OmniRoute (decision)
+- Measured needs: 573–690 MB RAM and a 2.7 GB install. No card-free host fits, and Hugging Face Docker Spaces need PRO.
+- It is kept as a reference. `omniroute-host/` can run it if a computer ever exists.
+- Its advertised "1.6B tokens" works out to about 111M tokens a month across about 26 accounts (checked).
+
+### 3.3 Coding agents
+- **`ai-code`** (Aider on the router), in `coding-agent/`. Verified, and it refuses to run on main or master.
+- **Phone agent** (`.github/workflows/ai-agent.yml` in all 4 repos):
+  - From the GitHub app, edit `.agent/task.md` or `.agent/queue.md` (up to 5 tasks) on the working branch.
+  - Aider runs on free models, then tests run. Red commits are dropped. Everything is logged to `.agent/history.md`.
+  - Sign-in uses GitHub OIDC through router `/auth/github`, so no secret is needed.
+  - Verified live: runs 50580582140, 50587344971 and 50587664945.
+- **Output-review workflows:** `review-render.yml` (YouTube) and `review-e2e.yml` (Shorts) render real output on GitHub's runner and commit sheets to `.agent/review/`.
+
+## 4. YouTube-Production
+**Requirements from the owner (15–21 Dec):**
+- Documentary-quality long-form with companion Shorts.
+- Research, scripting, natural narration, realistic visuals and 3D B-roll, editing, sound, thumbnails, retention and final rendering.
+- Accurate facts. Keep the verified 384,400 pronunciation.
+- Outlier-topic selection and thumbnail refresh, using legitimate free data.
+- Skeptic-vs-expert dialogue.
+- vidIQ workflow once it is connected.
+
+**Done and verified (commits):**
+- **Narration and TTS:**
+  - Kokoro narration. Numbers are read as words (0eca4de, 1c84ffa); the review render confirmed "384,400".
+  - Shorts are narrated at speed 1.12 (256583a).
+- **Script QC:**
+  - Long-sentence, monotone-rhythm (a049179), cliché- and vague-hook checks (1b7832a).
+  - Title promise (`checkTitlePromise`).
+  - Speech-pace warnings (68476a2).
+- **Render quality:**
+  - Story-phase picture matching (745549a, 1b7832a).
+  - Sound tick on lower thirds and title cards (26fa9d2).
+- **Formats:**
+  - Companion Short rendered in the review workflow (1b7832a).
+  - Dialogue Shorts with a second voice and chat bubbles (ded4511, dcdd767).
+  - Companion carousel (eb288dd).
+- **Analytics and planning:**
+  - Retention drop-off finder `analytics/retention.ts` and `averageRetention` (3dec37a).
+  - Outlier-topic scoring and the thumbnail-refresh / Part 2 planner (f318c1b). These only work on data the owner supplies.
+- **Higgsfield:** a B-roll library and planner with credit estimates (c694496). Approval only; no credits spent.
+- **Latest review render (256583a):** 47.43 s Short, −14.2 LUFS, 2.56 words/s, QC PASSED.
+- **Tests:** `npx tsc --noEmit -p .` is clean; `npx vitest run -c vitest.unit.config.ts` gives 169 pass and 1 skipped.
+
+**Not done or blocked:**
+- Outlier and refresh scoring have **no real data**: no YOUTUBE_API_KEY and no Studio CSV.
+- vidIQ is **not connected**. The connector exists in Claude's directory, and the owner must connect it.
+- No full long-form final production has been signed off by the owner.
+- Publishing is not done, by rule.
+
+## 5. Shorts-Studio
+**Requirements:**
+- **Creator Clipping** (authorized footage only):
+  - Moment detection, hooks, captions, speaker tracking, reframing, sound, retention and export quality.
+- **Roblox-style Story Studio as true 3D:**
+  - Remove chat bubbles and pop-ups, and give the characters real acting.
+- **Original Viral Story Factory:** 30, 45, 60 and 90 s.
+- **Approval queue** before anything is published.
+
+**Done and verified:**
+- **Clipping:**
+  - Rights checks (`rights.py`, `guards.py`).
+  - Second opinion on the shortlist through the router (dd897dd).
+- **Captions:**
+  - Caption-readability QC (3d41d48) and merging of one-word flashes (561b4b2).
+  - Exact word timing from Kokoro phoneme durations (7473a84).
+  - Pill style, progress bar and opening headline (ec26418).
+- **Hooks:** hook scoring with concrete figures from the story only (780c917).
+- **Retention:** drop-off finder (6ba10b9), CSV import (757b4bf) and summary.
+- **3D director:** shot splitting and real framings, plus body actions (fdde366, 4cec3a3).
+- **Latest 3D film render (21 Dec):**
+  - 52.6 s, 1080×1920, −14.0 LUFS.
+  - Preview: `/home/user/previews/shorts-3d-film-720p.mp4`. This is a local container file; it is not in the repo.
+- **Tests:** `python -m pytest -q -m "not slow"` gives 317 pass and 4 skipped.
+
+**Not done or blocked:**
+- Speaker tracking and reframing were not re-audited this round.
+- Retention scoring has no real data, because no analytics export has been supplied.
+- The approval-queue UI was not reviewed visually.
+- Publishing is not done, by rule.
+
+## 6. Islamic-Reels-Studio
+**Requirements:**
+- Verified Quran text and genuine recitation, with exact sync.
+- Word-level timing only from legitimate sources.
+- Original respectful visuals and readable captions.
+- A reciter-permission workflow.
+- Full-length reels.
+
+**Done and verified:**
+- **Accuracy engine:**
+  - Verified Tanzil text.
+  - The Basmala is never fused into ayah 1, fixed on all 114 surahs (35c9cdd).
+  - Hook screening on worship content (d8b27d7).
+- **Visuals and readability:**
+  - Four original looks (1bb90fb).
+  - Translation reading-speed QC (4a4588b).
+- **Reciter permission:** request letter, scoped grants and follow-ups (e781c26).
+- **Word-level highlighting** from the CC BY 4.0 quran-word-align dataset on mp3quran recordings, verified letter for letter (04c0aad).
+  - Alafasy: 5,799 of 6,236 ayahs accepted.
+  - **Rendered 21 Dec:** Surah 94:1–8, 42.5 s, −13.9 LUFS, QC passes 27/27 words, 0 low-confidence words.
+  - Preview: `/home/user/previews/islamic-ash-sharh-word-highlight-720p.mp4` (local file).
+- **Companion carousel:** one verified ayah per slide (276c22a).
+- **Tests:** `npm test` gives 62 pass.
+
+**Blocked:**
+- Publishing needs a recorded reciter permission. This is correct by rule.
+- The 431 ayahs with repeated words are deliberately not given word timings.
+
+## 7. 3D-Websites (studio, RainTech, Pizza Hut concept, Greenline)
+**Requirements:**
+- Premium, realistic websites: materials, lighting, interactions, and mobile presentation.
+- RainTech: a Base44-inspired concept with cinematic close-ups of sprinkler heads, the controller and water. Keep the iPhone low-tier stills.
+- Pizza Hut demo: exceptionally polished.
+- A reusable system for future business sites.
+- Do not touch the Base44 original or production. Do not start a competing redesign.
+
+**Done and verified:**
+- **RainTech:**
+  - Base44-style rebuild with photo-led close-ups (fb11304, to be preserved).
+  - Earlier realism passes (aab1e96, b4ec80a, 7710101).
+  - Low-tier per-section stills (1e90fd7).
+- **Pizzeria concept:** `/demos/pizzeria` (ba185d6).
+- **Greenline:** lighting pass (06cd311).
+- **Platform:** JSON-LD for client templates (0e8e31a). Brand-material selection and presets (d6e2d8f, 7460b98).
+- **Delivery gate:** PASS 6/6 on the 20 Dec state.
+- **Tests:** `npm run -s test:ai` gives 6 pass.
+
+**Not done or unverified:**
+- Freebuff commit 4f1c3c9 is not reachable from this session's repos (not found), so it was not integrated.
+- The CHECKPOINT items "Lighthouse budget" and "contact-form validation audit" have no recorded result after 18 Dec. See section 9.
+- "Exceptionally polished / photoreal" is the owner's judgement; it is not claimed here.
+
+## 8. Instagram research (summary)
+- There are 33 unique references. #33 is De7qogiuoD5, brand materials, applied in 3D-Websites.
+- Full table: TRACEABILITY.md. Registers: REFERENCES.md (the first 10) and REFERENCES-REGISTER-2.md.
+- **Deliberately not adopted:** comment-for-DM calls to action, others' characters or footage, and unverifiable growth claims.
+
+## 9. Historical requirements audit (21 Dec): outstanding work in order
+1. **3D-Websites:** contact-form validation and the Lighthouse/perf budget check (CHECKPOINT 18 Dec). This can be done offline.
+2. **Shorts-Studio:** speaker-tracking and reframing audit on a real clip. Approval-queue UI screenshot review.
+3. **YouTube-Production:** a fact-check pass through the `strong` tier (CHECKPOINT 18 Dec). Thumbnail and title packaging review.
+4. **Blocked on the owner:**
+   - vidIQ connection.
+   - YouTube API key or Studio CSV, for real outlier and retention data.
+   - Reciter permission.
+   - Router deploy approval.
+   - Merging to main, or pointing project chats at the working branch.
+
+## 10. Unrecoverable or unverifiable
+- Freebuff Code's local work (separate app). Only commit 4f1c3c9 was named, and it is not in the accessible repos.
+- The content of the Reference 2 screen recording: it was offered "if needed" and never received.
+- Anything said in other Claude project chats. This record covers only the Creator Chat and the repositories.

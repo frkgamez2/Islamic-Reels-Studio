@@ -14,6 +14,7 @@ and no project code. Each project applies what fits it in its own repository.
 
 | File | What it holds |
 |---|---|
+| [MASTER.md](MASTER.md) | **Start here.** Central record: rules, per-project done/blocked with commits, branches, outstanding work |
 | [REFERENCES.md](REFERENCES.md) | Every reference studied: what it is, how it was checked, what to take from it |
 | [TECHNIQUES.md](TECHNIQUES.md) | The 19 technique areas. Each technique gives what it is, why it works, where it fits, how to build it, which projects benefit and how to test it |
 | [TOOLS.md](TOOLS.md) | Tools and repositories evaluated, with licence, cost, fit and a decision |
