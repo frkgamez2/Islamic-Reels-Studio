@@ -52,3 +52,4 @@ re-checked.
 
 | smooothy (vallafederico, IG #36) | MIT, npm | Smooth draggable sliders with parallax for websites | READY: use when a design needs a slider |
 | details.so, osmo.supply (IG #36) | Paid memberships | Website section references and GSAP component vault | NO ($0 rule) |
+| Wan 2.2 (REF #37, Wan-Video/Wan2.2) | Apache 2.0 (verified) | Open text/image-to-video, 720p 24 fps, ~5 s clips; ComfyUI can be driven by Claude | NO for now: needs a ≥24 GB NVIDIA GPU (official README); none available at $0 |
