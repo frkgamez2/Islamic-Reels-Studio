@@ -1,5 +1,6 @@
 // Audio pipeline: fetch per-ayah recordings, build passage audio with EXACT verse
 // boundaries, analyse quality, and manage word-level timing (imported or human-verified).
+import { verseJoinIssues } from './joins.js';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdirSync, existsSync, writeFileSync, readFileSync, statSync, renameSync } from 'node:fs';
@@ -79,9 +80,10 @@ export async function fetchMp3QuranSurah(sourceId, surah) {
 /** Decode to 48 kHz stereo PCM WAV and return exact duration (from sample count). An optional
  *  [startMs, endMs] cuts one ayah out of a full-surah recording (decode-accurate seek, 30/60 ms fades). */
 async function toWav(input, out, trim) {
-  const cut = trim ? ['-ss', (trim.startMs / 1000).toFixed(3), '-to', (trim.endMs / 1000).toFixed(3)] : [];
-  const fade = trim ? ['-af', 'afade=t=in:d=0.03,areverse,afade=t=in:d=0.06,areverse'] : [];
-  await run('ffmpeg', ['-y', '-v', 'error', '-i', input, ...cut, ...fade, '-ac', '2', '-ar', String(SR), '-c:a', 'pcm_s16le', out]);
+  // Trim inside the filter chain, then fade: with output-side -ss/-to the fades ran on the whole surah (areverse
+  // reversed all of it), so the ayah's own edges had none and clicked (found by joins.js on mp3quran 94:1-8).
+  const fade = trim ? ['-af', `atrim=start=${(trim.startMs / 1000).toFixed(3)}:end=${(trim.endMs / 1000).toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,areverse,afade=t=in:d=0.06,areverse`] : [];
+  await run('ffmpeg', ['-y', '-v', 'error', '-i', input, ...fade, '-ac', '2', '-ar', String(SR), '-c:a', 'pcm_s16le', out]);
   const buf = readFileSync(out);
   const dataIdx = buf.indexOf('data', 12, 'ascii');
   const bytes = buf.readUInt32LE(dataIdx + 4);
@@ -132,7 +134,7 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
     for (let a = from; a <= to; a++) segs.push({ kind: 'ayah', surah, ayah: a, file: await fetchEveryAyah(folder, surah, a) });
   }
   const key = createHash('sha1').update(JSON.stringify({ sourceId, folder, surah, from, to, withBasmala, gapMs, leadInMs, tailMs,
-    trims: segs.map((x) => x.trim || null), v: 3 })).digest('hex').slice(0, 16);
+    trims: segs.map((x) => x.trim || null), v: 4 })).digest('hex').slice(0, 16); // v4: trimmed ayahs get their edge fades (older cached passages clicked)
   const dir = path.join(config.cacheDir, 'passages', key);
   mkdirSync(dir, { recursive: true });
   const manifestFile = path.join(dir, 'manifest.json');
@@ -171,6 +173,10 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
   const total = await toWav(out, path.join(dir, 'check.wav'));
   const manifest = { key, sourceId, folder, surah, from, to, withBasmala, audioFile: out, durationMs: total, segments, builtAt: now(),
     checks: verifySegments(segments, total, t) };
+  // every ayah edge in the finished file: clicks or pops are reported for a person to hear (never auto-edited)
+  const joins = verseJoinIssues(out, segments);
+  manifest.checks.issues.push(...joins);
+  manifest.checks.joinsChecked = segments.length * 2;
   writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
   return manifest;
 }
