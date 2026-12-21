@@ -387,3 +387,8 @@ characters, unverifiable growth claims.
 - **Story / presentation:** Insider tip narrative revealing a loophole for massive free AI token allocation through repository linking. Split-attention format combining personal creator presence with technical screen tutorials.
 - **Why it works:** Combining a high-value free resource claim ('9B+ tokens') with visual proof via screen recordings builds immediate credibility. The rapid alternating cuts between speaker and tutorial maintain high viewer engagement.
 - **Techniques applied from it:** T2, T12
+
+### #35 Dgdlkdcz1UP (@agi_point, "5 free design plugins for Claude"), watched 50.7 s
+- Tools named: Hallmark (Nutlope/hallmark, MIT), Astryx (meta/astryx, MIT), Hairline (repo not identified), 21st.dev Magic MCP (needs API key), Unslop (heydamir/unslop, CC BY 4.0).
+- 3D-Websites: Hallmark + Unslop installed at `.claude/skills/` with licences. Applied to the pizzeria page: sentence-case labels instead of tracked caps with status dots, no italic accent word in headings, no tilt-on-hover cards. Hallmark's credited Wikimedia photo library is the image source (Commons API rate-limited from this network at the time).
+- Not done: Astryx (would replace the RainTech/Base44 design), 21st Magic (key), Hallmark generated stills (paid Together key).
