@@ -173,9 +173,16 @@ Supporting records in this folder:
 - **Tests:** `python -m pytest -q -m "not slow"` gives 317 pass and 4 skipped.
 
 **Not done or blocked:**
-- Speaker tracking and reframing were not re-audited this round.
 - Retention scoring has no real data, because no analytics export has been supplied.
-- The approval-queue UI was not reviewed visually.
+- Real multi-speaker footage has not been tested. No authorized talking-head video is reachable from this environment's allowed hosts.
+
+**Audit, 21 Dec:**
+- **Reframing on real pixels (6c7bad0):** a public-domain NASA portrait panned 1,110 px across a 1080p frame and ran through the real face detector and camera planner.
+  - Median face-centre error 30 px inside a 608 px crop; the face stays inside the crop on 360/360 frames. This is now a regression test.
+- **Approval queue reviewed at iPhone size with seeded clips:**
+  - Home said "3 ready" while Review said "Nothing to review". Fixed: Review now says how many clips the quality bar holds back (e40e666).
+  - QC-failed clips can't be approved; approving never publishes by itself; there is an emergency stop.
+- **Suite:** 318 pass.
 - Publishing is not done, by rule.
 
 ## 6. Islamic-Reels-Studio
@@ -227,7 +234,14 @@ Supporting records in this folder:
 
 **Not done or unverified:**
 - Freebuff commit 4f1c3c9 is not reachable from this session's repos (not found), so it was not integrated.
-- The CHECKPOINT items "Lighthouse budget" and "contact-form validation audit" have no recorded result after 18 Dec. See section 9.
+- **Lighthouse and form audit done 21 Dec** (local production build, Lighthouse 12 mobile):
+  - Software-GL devices now get the static fallback: home performance 53→67, blocking time 110 s→0.76 s.
+  - Low-tier idle rendering is capped at 10 fps (was 30).
+  - Accessible names now include the visible text (WCAG 2.5.3) on the work cards and the RainTech logo.
+  - Greenline footer contrast is fixed (4.1→6.6:1); Greenline accessibility score 100.
+  - Contact forms already had shared client and server validation, a honeypot and an honest no-backend message.
+  - After the change: test:ui 12/12 PASS, gate 8/8 PASS, RainTech, pizzeria and greenline accessibility 100.
+  - Remaining Lighthouse notes: the home page's contrast flags are scroll-reveal text caught mid-fade (false positives), and demos are `noindex` on purpose (unofficial concepts).
 - "Exceptionally polished / photoreal" is the owner's judgement; it is not claimed here.
 
 ## 8. Instagram research (summary)
@@ -236,9 +250,11 @@ Supporting records in this folder:
 - **Deliberately not adopted:** comment-for-DM calls to action, others' characters or footage, and unverifiable growth claims.
 
 ## 9. Historical requirements audit (21 Dec): outstanding work in order
-1. **3D-Websites:** contact-form validation and the Lighthouse/perf budget check (CHECKPOINT 18 Dec). This can be done offline.
-2. **Shorts-Studio:** speaker-tracking and reframing audit on a real clip. Approval-queue UI screenshot review.
-3. **YouTube-Production:** a fact-check pass through the `strong` tier (CHECKPOINT 18 Dec). Thumbnail and title packaging review.
+1. ~~3D-Websites: contact-form validation and the Lighthouse/perf budget check~~ **done 21 Dec** (see section 7).
+2. ~~Shorts-Studio: reframing audit and approval-queue UI review~~ **done 21 Dec** (6c7bad0, e40e666). Real multi-speaker footage is still untested (no authorized source reachable).
+3. ~~YouTube-Production: fact-check pass~~ **already implemented** (`pipeline/stages/fact-check.ts`).
+   - It extracts claims with evidence, then `research/verify.ts` checks every quote word for word against the stored source text and counts independent domains. Unverifiable claims can't pass on the model's word.
+   - Packaging is its own stage (`packaging.ts`). No rebuild needed.
 4. **Blocked on the owner:**
    - vidIQ connection.
    - YouTube API key or Studio CSV, for real outlier and retention data.
