@@ -74,7 +74,7 @@ Supporting records in this folder:
 - **22 Dec (21 Dec UTC) live checks:**
   - All four project clients got real answers from the live router: 3D (gemini-3-flash-preview), Islamic (groq gpt-oss-20b), Shorts (gemini) and YouTube strong tier (gemini).
   - Failed agent tasks now stay visible as `[!]` in the queue. Proven in Shorts run 50733749179: one task passed (e888e07); the deliberate failure was marked `[!]`, its commit dropped, and the run marked failed.
-  - The router deploy of the newest worker was blocked by this session's permission check. The live router is the 20 Dec version.
+  - **Router deployed 21 Dec with the owner's explicit permission.** Live checks: no key and a wrong key both get 401. `/status` shows the new `failureCauses24h` and duplicate-suppression fields. A coding request was answered by gemini-3-flash-preview, with 1 cooling model skipped and $0 cost. The Anthropic `/v1/messages` format works. All 5 secrets were kept.
 
 ## 2. Current priorities and their status
 
