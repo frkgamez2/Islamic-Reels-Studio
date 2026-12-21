@@ -127,5 +127,6 @@ jobs:
               else sed -i "${num}s/^- \[ \] \(.*\)$/- [!] \1 (FAILED in run ${GITHUB_RUN_ID} after 3 providers: see .agent\/history.md)/" .agent/queue.md; fi
             done
           fi
+          python3 creator-intelligence/coding-agent/progress.py . || true  # .agent/PROGRESS.md: status page for the GitHub app
           git add .agent && git commit -qm "agent: log run ${GITHUB_RUN_ID}" && git push -q origin HEAD:${GITHUB_REF_NAME}
           [ "$failed" = 0 ] || { echo "::error::a task's tests failed; its commits were dropped (see .agent/history.md)"; exit 1; }

@@ -304,6 +304,9 @@ Exact steps: [`omniroute-host/SETUP-IPHONE.md`](omniroute-host/SETUP-IPHONE.md).
   carries over with no re-prompting.
   - **Handoff rule:** Claude writes each unfinished step to `.agent/queue.md` as it works and pushes it. The push starts
     the free agent at once (up to 5 tasks per run, tests each, keeps only green commits, logs to `.agent/history.md`).
+  - **Progress page:** `.agent/PROGRESS.md` in each repo (open it in the GitHub app on the working branch): waiting,
+    retrying, failed and done tasks, and every recent run with its result, attempts and providers. The workflow
+    rewrites it after each run.
   - When Claude stops, the queued work continues with no action from you. To add work later, edit `.agent/queue.md` in
     the GitHub app.
 - **Limits:**
