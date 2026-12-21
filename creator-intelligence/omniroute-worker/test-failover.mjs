@@ -24,6 +24,7 @@ const failures = {
   missing: () => new Response(JSON.stringify({ error: { message: "The model `old-model` has been decommissioned and is no longer supported.", code: "model_decommissioned" } }), { status: 404 }),
   badkey: () => new Response(JSON.stringify({ error: { message: "Invalid API Key", code: "invalid_api_key" } }), { status: 401 }),
   client: () => new Response(JSON.stringify({ error: { message: "messages[1].role: unexpected value 'robot'", type: "invalid_request_error" } }), { status: 400 }),
+  empty: () => new Response(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: "" }, finish_reason: "length" }] }), { status: 200, headers: { "content-type": "application/json" } }),
   hang: (signal) => new Promise((_, reject) => signal?.addEventListener("abort", () => reject(new DOMException("The operation was aborted due to timeout", "TimeoutError")))),
 };
 globalThis.fetch = async (url, init) => {
@@ -108,6 +109,11 @@ check("timed-out model is skipped for 10 min", cd > 590 && cd <= 600, `${cd.toFi
 reset(); behave = { "openai/gpt-oss-20b": "missing" };
 r = await chat();
 check("retired model → next provider, 1 h cooldown", r.status === 200 && (cooldown("groq/openai/gpt-oss-20b") - Date.now()) / 1000 > 3500);
+
+// 6b. Empty answer with HTTP 200 (reasoning model out of output budget) is a failure, not a success
+reset(); behave = { "openai/gpt-oss-20b": "empty" };
+r = await chat();
+check("empty 200 reply → next provider answers", r.status === 200 && servedBy(r) === "gemini", `attempts: ${r.headers.get("x-omniroute-attempts")}`);
 
 // 7. Bad or revoked provider key
 reset(); behave = { "openai/gpt-oss-20b": "badkey" };

@@ -75,6 +75,20 @@ Supporting records in this folder:
   - All four project clients got real answers from the live router: 3D (gemini-3-flash-preview), Islamic (groq gpt-oss-20b), Shorts (gemini) and YouTube strong tier (gemini).
   - Failed agent tasks now stay visible as `[!]` in the queue. Proven in Shorts run 50733749179: one task passed (e888e07); the deliberate failure was marked `[!]`, its commit dropped, and the run marked failed.
   - **Router deployed 21 Dec with the owner's explicit permission.** Live checks: no key and a wrong key both get 401. `/status` shows the new `failureCauses24h` and duplicate-suppression fields. A coding request was answered by gemini-3-flash-preview, with 1 cooling model skipped and $0 cost. The Anthropic `/v1/messages` format works. All 5 secrets were kept.
+  - **Per-model live test (21 Dec, one coding request each):**
+    - **Answered correctly (11):**
+      - Groq: gpt-oss-20b, gpt-oss-120b, qwen3.8-27b.
+      - Gemini: 3-flash-preview, 3.5-flash-lite, 3.1-flash-lite, flash-lite-latest.
+      - Workers AI: qwen2.5-coder-32b, llama-3.3-70b, llama-3.1-8b.
+    - **Answer only with a bigger token budget (2):** reasoning models glm-4.7-flash and nemotron-3.5-lightning (empty reply at 200 tokens, correct at 1,500).
+    - **Failing:**
+      - Gemini 3.5-flash and flash-latest: 503, Google overload.
+      - OpenRouter glm-5.3 and gemma-4-31b: 429.
+      - OpenRouter qwen3-coder and deepseek-v3.1 free: 404, retired.
+      - GitHub Models: plain-text reply, unusable.
+    - **No key:** NVIDIA, Cerebras.
+  - **Live failover with real failures:** glm-5.3 429, then 2 cooling models skipped, then groq gpt-oss-120b answered. Next request: 3 cooling models skipped, groq answered first time.
+  - **Worker fix on the branch, NOT deployed:** an empty 200 reply now fails over, and reasoning models get at least 1,024 output tokens. test-failover 22/22, the other 3 suites PASS.
 
 ## 2. Current priorities and their status
 

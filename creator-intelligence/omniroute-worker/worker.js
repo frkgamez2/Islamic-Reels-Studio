@@ -184,6 +184,10 @@ async function resolveTargets(env, requested) {
   return { tier: tier || "explicit", targets: out };
 }
 
+// Models that reason before answering (measured 21 Dec 2026: empty replies at max_tokens 200, correct at 1,500).
+const REASONING_MODELS = new Set(["cfai/@cf/zai-org/glm-4.7-flash", "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "groq/openai/gpt-oss-20b", "groq/openai/gpt-oss-120b", "cerebras/gpt-oss-120b"]);
+
 // Free-tier per-minute caps (tokens in + requested out) that a single request can exceed outright: sending a
 // bigger request only earns a 413/429 "Request too large", so such models are skipped for that request.
 const REQUEST_TOKEN_CAP = { "groq/openai/gpt-oss-20b": 8000, "groq/openai/gpt-oss-120b": 8000, "groq/qwen/qwen3.8-27b": 7000,
@@ -338,6 +342,8 @@ async function route(env, ctx, fmt, body) {
     if (i > 0 && left < 5_000) { trail.push("budget:stop"); break; }
     const started = Date.now();
     const upstream = { ...body, model: t.model };
+    // Reasoning models need room to think before they answer: give them at least 1,024 output tokens.
+    if (REASONING_MODELS.has(id) && (upstream.max_tokens || 0) < 1024) upstream.max_tokens = 1024;
     let status = 0, text = "", res = null;
     try {
       res = p.binding ? await workersAI(env, upstream) : await fetch(`${p.url}/chat/completions`, {
@@ -352,8 +358,16 @@ async function route(env, ctx, fmt, body) {
     // A success status with a non-JSON body (seen from GitHub Models) counts as a failed attempt.
     if (res && res.ok && !body.stream) {
       const raw = await res.text();
-      try { JSON.parse(raw); res = new Response(raw, { status: res.status, headers: res.headers }); }
-      catch {
+      try {
+        const j = JSON.parse(raw);
+        // An empty answer is a failed attempt, not a success (seen Dec 2026: reasoning models such as
+        // glm-4.7-flash and nemotron-3.5-lightning spend a small max_tokens on hidden reasoning and return "").
+        const msg = j?.choices?.[0]?.message;
+        if (msg && !msg.content && !(msg.tool_calls && msg.tool_calls.length)) {
+          res = new Response(`empty completion (finish_reason ${j.choices[0].finish_reason || "?"})`, { status: 502 });
+          status = 502;
+        } else res = new Response(raw, { status: res.status, headers: res.headers });
+      } catch {
         const ct = res.headers.get("content-type") || "?";
         res = new Response(`non-JSON success (${ct}): ${raw.slice(0, 200)}`, { status: 502 });
         status = 502;
