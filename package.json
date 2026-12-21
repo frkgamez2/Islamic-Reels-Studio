@@ -17,7 +17,8 @@
     "worker": "NODE_USE_ENV_PROXY=1 node --no-warnings worker/index.js",
     "test": "NODE_USE_ENV_PROXY=1 node --no-warnings --test --test-concurrency=1 test/*.test.js",
     "test:e2e": "NODE_USE_ENV_PROXY=1 node --no-warnings --test --test-concurrency=1 test/e2e/*.test.js",
-    "demo": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/produce-demo.js"
+    "demo": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/produce-demo.js",
+    "carousel": "node --no-warnings scripts/carousel.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
