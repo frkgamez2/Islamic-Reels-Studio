@@ -71,6 +71,10 @@ Supporting records in this folder:
 - Claude now writes its unfinished steps there before each push (rule in every CLAUDE.md).
 - **Proven:** a queued task was built, tested and committed by the free agent alone (3D-Websites run 50731230564, commits 5be58e6 and 935b1dc).
 - See OMNIROUTE.md, "When Claude usage runs out".
+- **22 Dec (21 Dec UTC) live checks:**
+  - All four project clients got real answers from the live router: 3D (gemini-3-flash-preview), Islamic (groq gpt-oss-20b), Shorts (gemini) and YouTube strong tier (gemini).
+  - Failed agent tasks now stay visible as `[!]` in the queue. Proven in Shorts run 50733749179: one task passed (e888e07); the deliberate failure was marked `[!]`, its commit dropped, and the run marked failed.
+  - The router deploy of the newest worker was blocked by this session's permission check. The live router is the 20 Dec version.
 
 ## 2. Current priorities and their status
 
