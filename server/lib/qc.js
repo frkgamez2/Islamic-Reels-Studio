@@ -108,8 +108,10 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   if (composed.recitation) {
     const allVerified = composed.sync.boundaries.every((b) => b.status === 'verified');
     const cutAtWords = !allVerified && composed.sync.boundaries.every((b) => b.status === 'verified' || b.method === 'word-timing-edges');
+    const byEar = composed.sync.boundaries.some((b) => b.method === 'human-ayah-marks');
     checks.push(check('sync', 'Verse boundaries', allVerified || cutAtWords ? 'pass' : 'review',
-      allVerified ? `${composed.sync.boundaries.length} boundaries exact (assembled from per-ayah recordings).`
+      allVerified && byEar ? `${composed.sync.boundaries.length} ayahs cut from the uploaded recording at the start and end a person marked by ear.`
+        : allVerified ? `${composed.sync.boundaries.length} boundaries exact (assembled from per-ayah recordings).`
         : cutAtWords ? `${composed.sync.boundaries.length} ayahs cut from the full-surah recording at the first and last timed word of each ayah (cited CC BY timings), then assembled.`
           : 'Some boundaries need review.'));
     const ac = composed.sync.audioChecks;

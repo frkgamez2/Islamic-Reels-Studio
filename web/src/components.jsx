@@ -111,7 +111,7 @@ export function HookPicker({ topic, passage, value, onChange, onSet }) {
 /** Recitation source selector (renderable per-ayah sources), showing rights status. */
 export function SourceSelect({ value, onChange }) {
   const q = useApi('/api/sources?kind=collection');
-  const opts = (q.data || []).filter((s) => s.provider === 'everyayah');
+  const opts = (q.data || []).filter((s) => ['everyayah', 'mp3quran', 'upload'].includes(s.provider));
   useEffect(() => {
     if (!value && opts.length) onChange(opts.find((s) => s.id === 'everyayah:Alafasy_128kbps')?.id || opts[0].id);
   }, [opts.length]); // eslint-disable-line react-hooks/exhaustive-deps

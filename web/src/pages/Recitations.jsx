@@ -4,6 +4,7 @@ import { post, put } from '../api.js';
 import { Async, Badge, Button, Card, Empty, Field, KV, Notice, PageHeader, useAction, useApi, dt } from '../ui.jsx';
 import { RightsForm } from '../components.jsx';
 import TapSync from './TapSync.jsx';
+import { AyahMarks, UploadRecording } from './AyahMarks.jsx';
 
 const STYLES = ['', 'murattal', 'mujawwad', 'melodic', 'emotional'];
 
@@ -51,6 +52,7 @@ export default function Recitations() {
 function ReciterDetail({ id, onBack }) {
   const q = useApi(`/api/reciters/${id}`);
   const [sync, setSync] = useState(null);
+  const [marking, setMarking] = useState(null);
   const [links, setLinks] = useState('');
   const [run, busy] = useAction();
   return (
@@ -61,7 +63,7 @@ function ReciterDetail({ id, onBack }) {
           <div className="split">
             <div className="stack">
               {r.sources.length === 0 && (
-                <Notice tone="gold" title="No recording available.">There is no per-ayah recording of {r.name} in a source this studio can use. To feature this reciter, obtain an authorized recording (written permission from the rights holder), log it in Content Discovery with evidence. The studio never clones or imitates a reciter's voice.</Notice>
+                <Notice tone="gold" title="No recording available.">There is no per-ayah recording of {r.name} in a source this studio can use. To feature this reciter, obtain an authorized recording (written permission from the rights holder), upload it here and record the permission as evidence. The studio never clones or imitates a reciter's voice.</Notice>
               )}
               {r.sources.map((s) => (
                 <Card key={s.id} title={s.title} subtitle={s.url} actions={<Badge status={s.license_status}>{s.license_status}</Badge>}>
@@ -69,11 +71,13 @@ function ReciterDetail({ id, onBack }) {
                   {s.rights.problems.length > 0 && <Notice tone="gold" title="Publishing blocked:">{s.rights.problems.join(' ')}</Notice>}
                   <details style={{ marginTop: 10 }}><summary className="small">Record permission / rights evidence</summary><div style={{ marginTop: 12 }}><RightsForm source={s} onSaved={q.reload} /></div></details>
                   {s.provider === 'everyayah' && <div className="row gap" style={{ marginTop: 12 }}><Button onClick={() => setSync(s)}>Word timing (tap-sync)</Button></div>}
+                  {s.provider === 'upload' && <div className="row gap" style={{ marginTop: 12 }}><Button onClick={() => setMarking(s)}>Mark ayahs</Button></div>}
                   {s.provider === 'mp3quran' && <WordAlignImport source={s} />}
                 </Card>
               ))}
             </div>
             <div className="stack">
+              <UploadRecording reciter={r} onSaved={(s) => { q.reload(); setMarking(s); }} />
               <Card title="About">
                 <p className="small">{r.bio}</p>
                 <p className="small muted">Official links are only listed when you add them — the studio does not guess them.</p>
@@ -85,6 +89,7 @@ function ReciterDetail({ id, onBack }) {
               </Card>
             </div>
           </div>
+          {marking && <AyahMarks source={marking} onClose={() => setMarking(null)} />}
           {sync && <TapSync source={sync} onClose={() => setSync(null)} />}
         </>
       )}
