@@ -12,6 +12,7 @@ import { translationReadingIssues } from './reading.js';
 
 const run = promisify(execFile);
 const SAFE = { left: 60, right: 1020, top: 190, bottom: 1520 };
+const OVERLAY_X = 965, OVERLAY_Y = 1050; // Reels like/comment/share column (right edge, lower half)
 
 const check = (category, name, status, detail, blocking = true) => ({ category, name, status, detail, blocking });
 
@@ -138,6 +139,13 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   const outside = L.verses.filter((v) => v.arRect.y < SAFE.top || v.arRect.y + v.arRect.h > SAFE.bottom);
   checks.push(check('subtitles', 'Subtitle positioning & safe margins', off.length || overflow.length || outside.length ? 'fail' : 'pass',
     off.length || overflow.length || outside.length ? `Out of safe area: ${[...off, ...outside].map((v) => v.id).join(', ')}; overflow: ${overflow.map((v) => v.id).join(', ')}` : `All ${L.verses.length} subtitle blocks inside safe area (x ${SAFE.left}–${SAFE.right}, y ${SAFE.top}–${SAFE.bottom}).`));
+  // Credits (translation, reciter, source: required attribution) and dots must not sit under the Reels overlay:
+  // caption and buttons cover y > SAFE.bottom, and the button column covers x > OVERLAY_X below y = OVERLAY_Y.
+  const overlayBlocks = [['credits', L.footerRect], ['progress dots', L.dotsRect], ...(L.trRects ?? []).map((r) => ['translation', r])].filter(([, r]) => r && r.h > 0);
+  const hidden = overlayBlocks.filter(([, r]) => r.y + r.h > SAFE.bottom || r.y < SAFE.top || (r.y + r.h > OVERLAY_Y && r.x + r.w > OVERLAY_X) || r.x < SAFE.left);
+  checks.push(check('subtitles', 'Credits and overlays clear of the Reels interface', hidden.length ? 'fail' : 'pass',
+    hidden.length ? `Under the platform overlay: ${[...new Set(hidden.map(([n, r]) => `${n} (y ${r.y}–${r.y + r.h}, x ${r.x}–${r.x + r.w})`))].join('; ')}`
+      : `Credits, dots and translation stay above y ${SAFE.bottom} and clear of the button column.`));
   const rtl = L.verses.every((v) => v.direction === 'rtl');
   checks.push(check('subtitles', 'Arabic RTL rendering', rtl && L.fontsLoaded.amiriQuran ? 'pass' : 'fail',
     rtl && L.fontsLoaded.amiriQuran ? 'Direction rtl, Amiri Quran loaded (HarfBuzz shaping in Chromium), no invalid codepoints.' : `rtl=${rtl}, font loaded=${L.fontsLoaded.amiriQuran}`));

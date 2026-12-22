@@ -31,7 +31,7 @@ test('recitation reel renders to a valid 1080×1920 H.264 MP4 and passes religio
   const byCat = (c) => qc.checks.filter((x) => x.category === c);
   for (const cat of ['religious', 'sync', 'subtitles', 'technical', 'audio']) {
     const bad = byCat(cat).filter((x) => x.status === 'fail');
-    assert.deepEqual(bad.map((x) => x.name), [], `${cat} checks failed`);
+    assert.deepEqual(bad.map((x) => x.name), [], `${cat} checks failed: ${bad.map((x) => JSON.stringify(x)).join(" | ")}`);
   }
   // the EveryAyah recording has no documented permission → rights block publishing (correct)
   assert.equal(qc.publishBlocked, true);

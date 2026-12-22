@@ -361,11 +361,11 @@ function buildVerse(seg) {
   if (seg.refLabel) box.appendChild(el('div', 'ref', seg.refLabel));
   document.getElementById('main').appendChild(box);
   // auto-fit: Arabic first (priority), then translation
-  const arSize = fitText(ar, spec.show.translation ? 470 : 760, [96, 90, 84, 78, 72, 66, 60, 56, 52, 48]);
-  if (tr) fitText(tr, 300, [50, 46, 42, 39, 36, 33, 30]);
+  const arSize = fitText(ar, spec.show.translation ? 440 : 720, [96, 90, 84, 78, 72, 66, 60, 56, 52, 48]);
+  if (tr) fitText(tr, 280, [50, 46, 42, 39, 36, 33, 30]);
   box.style.visibility = 'hidden';
   box.style.opacity = 0;
-  const overflow = box.scrollHeight > 900 || ar.scrollHeight > (spec.show.translation ? 470 : 760);
+  const overflow = box.scrollHeight > 840 || ar.scrollHeight > (spec.show.translation ? 440 : 720);
   return { seg, box, ar, spans, arSize, overflow };
 }
 
@@ -437,6 +437,14 @@ async function init(s) {
       arRect: rect(v.ar), boxRect: rect(v.box),
       wordCount: v.spans.length, fontFamily: getComputedStyle(v.ar).fontFamily,
     })),
+    // credits and progress dots: must stay visible above the platform's caption/button overlay
+    footerRect: footerEl && footerEl.childElementCount ? rect(footerEl) : null,
+    dotsRect: dotEls.length ? (() => { // the visible dots, not their full-width row
+      const rs = dotEls.map(({ d }) => d.getBoundingClientRect());
+      const x = Math.min(...rs.map((r) => r.left)), y = Math.min(...rs.map((r) => r.top));
+      return { x: Math.round(x), y: Math.round(y), w: Math.round(Math.max(...rs.map((r) => r.right)) - x), h: Math.round(Math.max(...rs.map((r) => r.bottom)) - y) };
+    })() : null,
+    trRects: verseEls.map((v) => { const t = v.box.querySelector('.tr'); return t ? rect(t) : null; }).filter(Boolean),
     fontsLoaded: {
       amiriQuran: document.fonts.check('84px "Amiri Quran"', 'بِسْمِ'),
       cormorant: document.fonts.check('500 46px Cormorant', 'A'),
