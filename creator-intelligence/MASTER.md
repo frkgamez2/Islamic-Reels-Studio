@@ -1,6 +1,6 @@
 # MASTER RECORD: Creator Intelligence HQ (single source of truth)
 
-Last verified: **21 Dec 2026**, against the git history of all four repositories. Every entry marked *done* names a
+Last verified: **21 Dec 2026**, against the git history of all four repositories. Status board updated **22 Dec 2026** (section 0b). Every entry marked *done* names a
 commit or a measured output. Anything that could not be recovered or verified says so.
 
 > **For a separate Claude project chat:** nothing done in the Creator Chat reaches you automatically. All of this work
@@ -10,12 +10,16 @@ commit or a measured output. Anything that could not be recovered or verified sa
 
 ## 0. Where things are
 
-| Repo | Working branch | Commits ahead of main (21 Dec) | Head before this record |
+| Repo | Working branch | Commits ahead of main (22 Dec) | Branch head (22 Dec) |
 |---|---|---|---|
-| frkgamez2/YouTube-Production | claude/fervent-keller-8nyg4n | 128 | 662f5b4 |
-| frkgamez2/Shorts-Studio | claude/fervent-keller-8nyg4n | 99 | 7f515d2 |
-| frkgamez2/Islamic-Reels-Studio | claude/fervent-keller-8nyg4n | 52 | 6472dfe |
-| frkgamez2/3D-Websites | claude/fervent-keller-8nyg4n | 68 | 5dfe9f4 |
+| frkgamez2/YouTube-Production | claude/fervent-keller-8nyg4n | 155 | 800b03e |
+| frkgamez2/Shorts-Studio | claude/fervent-keller-8nyg4n | 132 | f6c34d2 |
+| frkgamez2/Islamic-Reels-Studio | claude/fervent-keller-8nyg4n | 75 | e8b5054 |
+| frkgamez2/3D-Websites | claude/fervent-keller-8nyg4n | 104 | e675b38 |
+| frkgamez2/3D-Websites (RainTech premium rebuild, folder `premium/`) | premium-redesign-site | (separate line of work) | 0f2acd2 |
+
+A commit named here is on the branch in this table, which is not necessarily the branch a given chat has checked out.
+main is unchanged in every repo; nothing has been deployed beyond the owner-approved router deploy of 20 Dec.
 
 `creator-intelligence/` is the same folder in every repo. Edit it in one place, then copy it to all four, so the copies stay identical.
 Project code stays in its own repo: port ideas between projects, don't share code across languages.
@@ -26,6 +30,41 @@ Supporting records in this folder:
 - REFERENCES*.md: research.
 - TECHNIQUES.md, QUALITY.md, TOOLS.md, TOOL-SELECTION.md, INTEGRATIONS.md, SHARED.md.
 - CHECKPOINT.md (history 18–20 Dec) and PROJECTS.md (15 Dec audit, partly superseded by this file).
+
+## 0b. Status board (22 Dec 2026)
+
+"Verified here" = checked by Claude in the Creator Chat with the named test or commit. "Owner-reported" = result the
+owner reported from another session; recorded as given, not re-run here.
+
+**Where credentials live (none are in any repo, commit, log or website):**
+
+| Credential | Where | Used by |
+|---|---|---|
+| `PIXABAY_API_KEY` | Claude Code cloud environment "islamic-reels-studio" → Edit → Environment variables (Pixabay reads the key from the URL, so Network secrets cannot carry it) | YouTube-Production `searchPixabay` (b-roll); also reaches the other repos' sessions on that environment |
+| `UNSPLASH_ACCESS_KEY` (+ optional `UNSPLASH_APP_NAME`) | Same environment → Environment variables | 3D-Websites `scripts/unsplash.mjs` only |
+| `PEXELS_API_KEY` | Not set (Pexels paused new keys); code dormant | YouTube-Production, 3D-Websites `photos.mjs` |
+| Router client key | Owner's environment and the session scratchpad only | All four project clients |
+| Groq, Cloudflare, Hugging Face | Network secrets on the same environment | Router tooling / tests |
+| Router provider keys | Cloudflare Worker secrets (deployed 20 Dec) | Router |
+
+### Projects
+
+| Project | Latest work (commit) | Tests | Status / unfinished | Blockers |
+|---|---|---|---|---|
+| **3D-Websites** | Unsplash integration e675b38; agent fix 6e40df0; premium: on-demand 3D yard b9a8cbd, hero water 012b460, roster cards 1a11b11 / 0f2acd2 | test:ai 21 pass (verified here). **Owner-reported:** live Unsplash test passed with the real Access Key: 2 photos, hotlinked images load, attribution OK, download-tracking requests succeed | **Fix needed:** download tracking fires too early (`findPhotos` triggers it for every photo written to the manifest; it must fire only when a photo is actually placed on a page). Team photos pending | Real RainTech staff photos; RainTech photo permission |
+| **YouTube-Production** | Pixabay provider a35b746; stock:check dbbd19f; routes/charts in Artemis II film + Apollo sample bf5a5c7 | unit 193 pass, tsc clean (verified here). **Owner-reported:** Pixabay photo and video searches tested successfully | Sources: NASA and Wikimedia (existing), Pixabay (live), Pexels (dormant). Full Artemis II end-to-end render not re-run this round | YouTube analytics export |
+| **Shorts-Studio** | Cut repairs verified before shipping a55f285 (verify_repair); repair step 6a0a3f2 | Fast suite: **341 passed, 4 skipped** at a55f285 (verified here; the earlier 340/4 report was at 6a0a3f2). Slow e2e cannot run here (Whisper model download blocked) | Done for this round | none |
+| **Islamic-Reels-Studio** | Credits/dots above the Reels overlay + blocking QC check 5e5c862; verse-join click fix 52aa865 | npm test 64 pass; real e2e render 94:5-6 passes every QC category (verified here) | Pixabay key is in the environment (owner-reported) but no Pixabay code here, by design; **Unsplash not required** | Reciter permission (publishing blocked) |
+| **Freebuff** (separate app and workspace) | **Owner-reported:** new `/garden-3d` work, **uncommitted** | none recorded | Needs its GitHub transfer completed: commit it in Freebuff and push to the agreed repo and branch, then record the commit here. Not reachable from the Creator Chat repos (earlier commit 4f1c3c9 was also not found) | Owner action in Freebuff |
+
+### AI infrastructure (tracked separately)
+
+| Component | Status | Evidence | Unfinished |
+|---|---|---|---|
+| **Cloudflare router** (Worker, $0) | **Live**, deployed 20 Dec (owner-approved) | Live health 21 Dec: 147 attempts, 106 ok, $0 | Branch improvements (cache, learned timeouts, token-fit, budgets) **not deployed**: need owner approval |
+| **Provider failover** (inside the router) | Verified offline; partly live | test-failover 21/21 and the other offline suites PASS; all 4 clients failed over through `sim-server.mjs` | The newer failover logic ships only with the next approved deploy |
+| **Aider free coding agent** (GitHub Actions) | **Operational** | Run 50942800638 completed a queued task, fixed its own test error, kept only green commits; `- [ ] BLOCKED…` lines are skipped (6e40df0) | 3D-Websites agent used `includes('BLOCKED')` rather than starts-with in its own helper (harmless; the workflow is correct) |
+| **OmniRoute** (full self-hosted app) | **Not complete, not running** | Ruled out on measured RAM and disk (573–690 MB, 2.7 GB; no card-free host). Reference config only in `omniroute-host/` | Do not mark complete until it runs and is verified on a real host |
 
 ## 1. Standing rules (owner's words, all still in force)
 
@@ -100,7 +139,7 @@ Supporting records in this folder:
 | Priority (latest instruction) | Status |
 |---|---|
 | Implement every useful Instagram technique across all projects | **Done and verified** for 33 references. See TRACEABILITY.md, rows T1–T19 and the per-link checklist. Partial or limited: DhBEbsItoAn and DhDJ3HEDXGz (some slides not reachable). Four reels (DgL4IsIu-YO, Df6eD4Qo10R, DgKlzubI_6J, DhCtH-FIiB1) were blocked earlier and later watched through the public embed route (register commit 8f5be65) |
-| OmniRoute and automatic provider switching | **Done locally and verified.** The worker passes 21/21 fault-injection scenarios, and all four project clients failed over through `sim-server.mjs`. **Not deployed** (needs approval). Full OmniRoute was ruled out on measured RAM and disk; see OMNIROUTE.md, "Final state" |
+| Automatic provider switching (Cloudflare router failover) | **Verified offline, partly live.** 21/21 fault-injection scenarios; all four clients failed over through `sim-server.mjs`. Newest logic not deployed (needs approval). **Full OmniRoute is a separate item and is not complete** (see 0b) |
 | Central master record (this file), plus per-repo instructions | Done 21 Dec (this commit). Each repo's `CLAUDE.md` points here |
 | Then: audit the remaining historical requirements and do the outstanding work in order | In progress. See section 9 |
 
