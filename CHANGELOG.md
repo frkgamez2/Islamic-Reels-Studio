@@ -2,6 +2,12 @@
 
 This lists what is implemented **and tested**. Anything not verified is marked as such.
 
+## Unreleased — 2026-12-22
+
+- **Authorized recordings:** upload a recording of one surah on the reciter's page, mark where each ayah starts and ends by ear, and render reels from it. Rights start unverified, so publishing stays blocked until permission is recorded. *Tested:* `test/recordings.test.js`, plus the iPhone flow in `test/e2e/ui.test.js`. Not yet tried with a real recitation upload (tests use a tone).
+- **Creator:** the word-timed mp3quran.net recordings were missing from the recitation list and can now be chosen. A passage without timings is refused before rendering, with the step that fixes it.
+- **Batches:** automatic source choice uses only EveryAyah or mp3quran.net recordings, and prefers per-ayah ones when rights are equal.
+
 ## 0.1.0 — 2026-12-14
 
 ### Verified Quran data

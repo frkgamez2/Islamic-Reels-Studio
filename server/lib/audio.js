@@ -12,6 +12,7 @@ import { getAyahs, getSurah } from './quran.js';
 import { getSource, everyayahFolder, mp3quranSource } from './reciters.js';
 import { rasmForm } from './arabic.js';
 import { httpError } from './auth.js';
+import { isUpload, uploadFile } from './recordings.js';
 
 const run = promisify(execFile);
 const SR = 48000;
@@ -111,17 +112,19 @@ export async function analyseAudio(file) {
 export async function buildPassageAudio({ sourceId, surah, from, to, includeBasmala = true, gapMs = 450, leadInMs = 1200, tailMs = 1800 }) {
   const folder = everyayahFolder(sourceId);
   const mq = folder ? null : mp3quranSource(sourceId);
-  if (!folder && !mq) throw httpError(400, 'Passage assembly needs a per-ayah source (EveryAyah-style) or a word-timed mp3quran.net source. For continuous uploads use alignment review.');
+  const up = isUpload(sourceId);
+  if (!folder && !mq && !up) throw httpError(400, 'Passage assembly needs a per-ayah source (EveryAyah-style), a word-timed mp3quran.net source or an uploaded recording with marked ayahs.');
   getSource(sourceId);
   getSurah(surah);
   const segs = [];
   let withBasmala = includeBasmala && from === 1 && surah !== 1 && surah !== 9;
-  if (mq) {
-    // Full-surah file: each ayah is cut at the edges of its own timed words (imported, cited timings).
+  if (mq || up) {
+    // Full-surah file: each ayah is cut at the edges of its own timed words (imported, cited timings),
+    // or, for an uploaded recording, at the start and end a person marked by ear.
     const spans = getDb().prepare("SELECT level, ayah, start_ms, end_ms FROM timings WHERE source_id=? AND surah=? AND level IN ('ayah','basmala')").all(sourceId, surah);
     for (let a = from; a <= to; a++)
-      if (!spans.some((r) => r.level === 'ayah' && r.ayah === a)) throw httpError(409, `No imported timings for ${surah}:${a} on this recording — import the surah's word timings first.`);
-    const file = await fetchMp3QuranSurah(sourceId, surah);
+      if (!spans.some((r) => r.level === 'ayah' && r.ayah === a)) throw httpError(409, `No timings for ${surah}:${a} on this recording — ${up ? 'mark its ayahs' : "import the surah's word timings"} first.`);
+    const file = up ? uploadFile(sourceId) : await fetchMp3QuranSurah(sourceId, surah);
     const basm = spans.find((r) => r.level === 'basmala');
     if (withBasmala && !basm) withBasmala = false; // no clearly timed basmala in the reciter's own voice: leave it out rather than guess
     if (withBasmala) segs.push({ kind: 'basmala', surah: 1, ayah: 1, file, trim: { startMs: basm.start_ms, endMs: basm.end_ms } });
@@ -156,7 +159,7 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
     const dur = await toWav(s.file, wav, s.trim);
     const stats = await analyseAudio(wav);
     segments.push({ kind: s.kind, surah: s.surah, ayah: s.ayah, startMs: t, endMs: t + dur, durationMs: dur, file: path.relative(config.storage, s.file), stats,
-      boundaryMethod: s.trim ? 'word-timing-edges' : 'per-ayah-file', boundaryStatus: s.trim ? 'imported' : 'verified' });
+      boundaryMethod: up ? 'human-ayah-marks' : s.trim ? 'word-timing-edges' : 'per-ayah-file', boundaryStatus: s.trim && !up ? 'imported' : 'verified' });
     list.push(wav);
     t += dur;
     if (i < segs.length - 1) {

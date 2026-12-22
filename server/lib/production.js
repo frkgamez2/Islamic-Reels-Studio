@@ -15,6 +15,7 @@ import { validateRange } from './quran.js';
 import { getStyle } from './visuals.js';
 import { checkOriginalText } from './accuracy.js';
 import { getSource, rightsSummary } from './reciters.js';
+import { assertPassageTimed } from './recordings.js';
 
 // Renders are cached by spec; the renderer's own code is part of the key so a renderer
 // change (layout, legibility, effects) produces fresh videos instead of reusing stale ones.
@@ -46,6 +47,7 @@ export function validateSpec(format, spec) {
   if (FORMATS[format].recitation) {
     if (!spec.quran.sourceId) throw httpError(400, 'A recitation source is required for recitation formats');
     getSource(spec.quran.sourceId);
+    assertPassageTimed(spec.quran.sourceId, spec.quran);
   }
   if (spec.style && !getStyle(spec.style)) throw httpError(400, 'Unknown visual style');
   const warnings = [];

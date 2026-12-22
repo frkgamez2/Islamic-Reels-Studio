@@ -150,7 +150,7 @@ The Monetization page only reports income and costs you record. It never project
 
 ## Known limitations
 
-- **Islam Sobhi:** there is no per-ayah source for him in EveryAyah. You need an authorized recording, and rendering from uploaded full-surah files is not implemented yet.
-- **Word-level timing:** there is no bundled timing data. The quran-align release files could not be fetched from this environment, so use tap-sync or import a timing file.
+- **Islam Sobhi:** there is no per-ayah source for him in EveryAyah. You need an authorized recording, and upload it on the reciter's page, mark where each ayah starts and ends, then record the permission. A leading Basmala is not added for uploaded recordings, and word-by-word highlighting is not available for them yet.
+- **Word-level timing:** available on the word-timed mp3quran.net recordings (import a surah on the reciter's page, CC BY 4.0). For EveryAyah recordings, use tap-sync or import a timing file.
 - **Makkah/Madinah style:** requires licensed footage, which is not bundled.
 - **Islamic Stories:** stories can be planned and accuracy-checked, but there is no story video template yet.
