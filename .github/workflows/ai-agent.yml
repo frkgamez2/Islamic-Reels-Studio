@@ -27,7 +27,7 @@ jobs:
       - name: Preflight and router sign-in (no key is ever printed)
         run: |
           mkdir -p .agent && touch .agent/task.md
-          [ -s .agent/task.md ] || grep -q "^- \[ \] " .agent/queue.md 2>/dev/null || { echo "::error::nothing to do: .agent/task.md is empty and .agent/queue.md has no open task"; exit 1; }
+          [ -s .agent/task.md ] || grep "^- \[ \] " .agent/queue.md 2>/dev/null | grep -qvi "BLOCKED" || { echo "::error::nothing to do: .agent/task.md is empty and .agent/queue.md has no open task"; exit 1; }
           R="${OMNIROUTE_BASE_URL%/v1}"
           curl -fsS --max-time 15 "$R/health" > /dev/null || { echo "::error::router unreachable"; exit 1; }
           if [ -z "$OMNIROUTE_API_KEY" ]; then
@@ -118,7 +118,7 @@ jobs:
             # one automatic retry for tasks that failed in an earlier run (not this one), then they stay [!]
             sed -i -E '/\(retry\)/! s/^- \[!\] (.*) \(FAILED in run [0-9]+[^)]*\)$/- [ ] \1 (retry)/' .agent/queue.md
             for n in 1 2 3 4 5; do
-              line=$(grep -n -m1 '^- \[ \] ' .agent/queue.md || true); [ -n "$line" ] || break
+              line=$(grep -n '^- \[ \] ' .agent/queue.md | grep -vi 'BLOCKED' | head -1 || true); [ -n "$line" ] || break  # "BLOCKED on owner" lines wait for the owner and never run
               num=${line%%:*}; text=${line#*:- \[ \] }
               run_one "$text"
               # failures stay visible: "- [!] ... (FAILED in run N after 3 providers: see .agent/history.md)"; the next push

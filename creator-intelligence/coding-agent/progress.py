@@ -36,7 +36,7 @@ def short(task: str, n: int = 110) -> str:
 
 
 def parse_queue(text: str) -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {"open": [], "retry": [], "failed": [], "done": []}
+    out: dict[str, list[str]] = {"open": [], "retry": [], "failed": [], "done": [], "owner": []}
     for line in text.splitlines():
         m = re.match(r"^- \[( |x|X|!)\] (.+)$", line)
         if not m:
@@ -46,6 +46,8 @@ def parse_queue(text: str) -> dict[str, list[str]]:
             out["failed"].append(task)
         elif mark in "xX":
             out["done"].append(task)
+        elif "BLOCKED" in task.upper():  # waits for the owner; the workflow never runs it
+            out["owner"].append(task)
         elif "(retry" in task:
             out["retry"].append(task)
         else:
@@ -112,6 +114,9 @@ def render(root: Path, now: datetime | None = None) -> str:
         lines += ["## Needs attention", "Failed tasks (tests still red after 3 providers) keep their work in `.agent/failed/` "
                   "and are retried once automatically on the next push. Lines marked BLOCKED wait for you.", ""]
         lines += [f"- {short(t)}" for t in q["failed"]] + [""]
+    if q["owner"]:
+        lines += ["## Waiting for you", "The agent skips these until you act (see creator-intelligence/IG-RESEARCH.md, owner actions).", ""]
+        lines += [f"- {short(t)}" for t in q["owner"]] + [""]
     if q["retry"] or q["open"]:
         lines += ["## Still to do", ""]
         lines += [f"- (retry) {short(t)}" for t in q["retry"]] + [f"- {short(t)}" for t in q["open"]] + [""]
