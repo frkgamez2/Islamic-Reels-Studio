@@ -1,8 +1,9 @@
 // Mobile UI smoke test: iPhone viewport, owner setup, every page renders without errors or sideways scrolling.
-import '../helpers.js';
+import { TMP } from '../helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
 import { ROOT } from '../../server/lib/config.js';
@@ -43,6 +44,29 @@ test('all dashboard pages work on iPhone', { timeout: 180_000, skip: !existsSync
     const ar = page.locator('.arabic').first();
     await ar.waitFor();
     assert.equal(await ar.evaluate((el) => getComputedStyle(el).direction), 'rtl');
+    // upload a recording (a tone stands in), mark one ayah by ear and save it
+    const wav = path.join(TMP, 'tone.wav');
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=f=220:d=6', wav]);
+    await page.goto(base + '/recitations/islamsobhi');
+    await page.getByLabel('Surah number').fill('94');
+    await page.setInputFiles('input[type=file]', wav);
+    await page.getByRole('button', { name: 'Upload', exact: true }).click();
+    await page.getByRole('button', { name: 'Ayah 1 starts now' }).waitFor();
+    const seek = (t) => page.evaluate((x) => new Promise((done) => { const a = document.querySelector('audio'); a.onseeked = done; a.currentTime = x; }), t);
+    await seek(0.5);
+    await page.getByRole('button', { name: 'Ayah 1 starts now' }).click();
+    await seek(2.5);
+    await page.getByRole('button', { name: 'Ayah 1 ends now' }).click();
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    await page.getByRole('button', { name: 'Save ayah times' }).click();
+    await page.getByText('Ayah times saved').waitFor();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 0, `ayah marking scrolls sideways by ${overflow}px`);
+    // every usable recording can be chosen in the Creator, including word-timed and uploaded ones
+    await page.goto(base + '/create');
+    const options = page.locator('select option');
+    await options.filter({ hasText: 'uploaded recording' }).first().waitFor({ state: 'attached' });
+    assert.ok(await options.filter({ hasText: 'mp3quran.net' }).count());
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

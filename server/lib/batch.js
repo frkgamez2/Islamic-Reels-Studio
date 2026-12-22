@@ -43,15 +43,16 @@ function recentlyUsedRefs(days = 30) {
     .map((r) => parseJson(r.spec, {}).quran).filter(Boolean).map((q) => `${q.surah}:${q.from}-${q.to}`));
 }
 
+// Uploaded recordings cover one surah, so a batch never picks them by itself.
 function defaultSourceId(reciterId) {
   const preferred = getSetting('default_source_id');
   const db = getDb();
   if (reciterId) {
-    const s = db.prepare("SELECT id FROM sources WHERE reciter_id=? AND kind != 'video' ORDER BY (license_status IN ('permission_documented','licensed','public_domain','owner_original')) DESC LIMIT 1").get(reciterId);
+    const s = db.prepare("SELECT id FROM sources WHERE reciter_id=? AND provider IN ('everyayah','mp3quran') ORDER BY (license_status IN ('permission_documented','licensed','public_domain','owner_original')) DESC, provider='everyayah' DESC LIMIT 1").get(reciterId);
     if (s) return s.id;
   }
   if (preferred) return preferred;
-  return db.prepare("SELECT id FROM sources ORDER BY (license_status IN ('permission_documented','licensed','public_domain','owner_original')) DESC, id = 'everyayah:Alafasy_128kbps' DESC LIMIT 1").get()?.id ?? null;
+  return db.prepare("SELECT id FROM sources WHERE provider IN ('everyayah','mp3quran') ORDER BY (license_status IN ('permission_documented','licensed','public_domain','owner_original')) DESC, id = 'everyayah:Alafasy_128kbps' DESC LIMIT 1").get()?.id ?? null;
 }
 
 /** Candidate passages for a topic: verified refs from the theme list, short enough for a reel. */

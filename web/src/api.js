@@ -15,6 +15,13 @@ export async function api(path, { method = 'GET', body } = {}) {
   }
   return data;
 }
+/** Upload one audio file as the request body (the server checks what it really is). */
+export async function uploadAudio(path, file) {
+  const res = await fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'audio/upload' }, body: file });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(data?.error || `Upload failed (${res.status})`);
+  return data;
+}
 export const get = (p) => api(p);
 export const post = (p, body = {}) => api(p, { method: 'POST', body });
 export const put = (p, body = {}) => api(p, { method: 'PUT', body });

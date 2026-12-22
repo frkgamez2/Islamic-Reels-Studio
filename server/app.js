@@ -12,6 +12,7 @@ import * as auth from './lib/auth.js';
 import * as quran from './lib/quran.js';
 import * as reciters from './lib/reciters.js';
 import * as audio from './lib/audio.js';
+import * as recordings from './lib/recordings.js';
 import * as visuals from './lib/visuals.js';
 import * as accuracy from './lib/accuracy.js';
 import * as production from './lib/production.js';
@@ -121,6 +122,14 @@ export async function buildApp({ logger = !config.isTest } = {}) {
     api.get('/api/sources/:id', async (req) => reciters.getSource(id(req)));
     api.put('/api/sources/:id/rights', async (req) => reciters.updateRights(id(req), req.body || {}, actor(req)));
     api.post('/api/sources/:id/permission-request', async (req) => reciters.permissionRequestDraft(id(req), req.body || {}));
+    // the audio file is the request body itself, streamed to disk
+    api.addContentTypeParser(/^audio\//, { bodyLimit: recordings.MAX_UPLOAD_BYTES }, (req, payload, done) => done(null, payload));
+    api.post('/api/recordings', { bodyLimit: recordings.MAX_UPLOAD_BYTES }, async (req) => {
+      if (typeof req.body?.pipe !== 'function') throw httpError(400, 'Send the audio file as the request body');
+      return recordings.saveRecording(req.body, { reciterId: req.query.reciter, surah: req.query.surah, title: req.query.title }, actor(req));
+    });
+    api.get('/api/sources/:id/ayah-marks', async (req) => recordings.ayahMarks(id(req)));
+    api.put('/api/sources/:id/ayah-marks', async (req) => recordings.saveAyahMarks(id(req), req.body || {}, actor(req)));
     api.get('/api/permissions', async () => reciters.permissionTracker());
     api.get('/api/sources/:id/ayah-audio', async (req) => {
       const folder = reciters.everyayahFolder(id(req));
@@ -291,7 +300,7 @@ export async function buildApp({ logger = !config.isTest } = {}) {
   return app;
 }
 
-const TYPES = { '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.json': 'application/json' };
+const TYPES = { '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.flac': 'audio/flac', '.json': 'application/json' };
 
 /** Streams a file from storage with HTTP Range support (needed for video seeking on iPhone Safari). */
 function sendMedia(req, reply, rel) {
