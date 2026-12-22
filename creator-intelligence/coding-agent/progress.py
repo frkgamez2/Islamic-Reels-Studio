@@ -46,7 +46,7 @@ def parse_queue(text: str) -> dict[str, list[str]]:
             out["failed"].append(task)
         elif mark in "xX":
             out["done"].append(task)
-        elif "BLOCKED" in task.upper():  # waits for the owner; the workflow never runs it
+        elif task.startswith("BLOCKED"):  # waits for the owner; the workflow never runs it
             out["owner"].append(task)
         elif "(retry" in task:
             out["retry"].append(task)
