@@ -4,7 +4,7 @@
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync, existsSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { config } from './config.js';
 import { getAyahs, getBasmala, getSurah, getEdition } from './quran.js';
@@ -12,7 +12,10 @@ import { buildPassageAudio, wordTimingsFor, VOLTARO } from './audio.js';
 import { getSource, getReciter } from './reciters.js';
 import { ensureStyleAssets } from './visuals.js';
 import { arabicNumber } from './arabic.js';
-import { storyTimeline } from './story.js';
+import { planScenes, storyTimeline, voicedPhrases } from './story.js';
+import { NARRATION_CREDIT, narrate, writeWav } from './narration.js';
+import { mixStory } from './soundmix.js';
+import { readWavMono } from './joins.js';
 
 const run = promisify(execFile);
 
@@ -55,10 +58,35 @@ async function ambience(kind, durationMs) {
   const graph = {
     rain: `anoisesrc=c=pink:a=0.5:d=${d}:r=48000,highpass=f=400,lowpass=f=7500,volume=0.45,afade=t=in:d=1.5,afade=t=out:st=${(durationMs / 1000 - 1.8).toFixed(2)}:d=1.8`,
     ocean: `anoisesrc=c=brown:a=0.6:d=${d}:r=48000,lowpass=f=1400,volume='0.35+0.25*sin(2*PI*t/7)':eval=frame,afade=t=in:d=2,afade=t=out:st=${(durationMs / 1000 - 2).toFixed(2)}:d=2`,
+    wind: `anoisesrc=c=pink:a=0.5:d=${d}:r=48000:seed=3,highpass=f=90,lowpass=f=620,volume='0.5+0.28*sin(2*PI*t/11)+0.14*sin(2*PI*t/4.3)':eval=frame`,
   }[kind];
   if (!graph) return null;
   await run('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', graph, '-ac', '2', '-c:a', 'pcm_s16le', out]);
   return out;
+}
+
+/** Narration + ambience + scene-change sound for a story, or null when it is silent. Cached by content. */
+async function storyAudio({ cards, segments, durationMs }, { speech, bedKind, cues }) {
+  if (!speech && !bedKind) return null;
+  const clips = speech ? cards.flatMap((c) => (c.phrases ?? []).map((p) => ({ startMs: p.startMs, file: speech.get(p.text).file }))) : [];
+  const quiet = segments.map((s) => [s.showFrom - 300, s.showTo + 100]);
+  const dir = path.join(config.cacheDir, 'story-audio');
+  mkdirSync(dir, { recursive: true });
+  const key = createHash('sha1').update(JSON.stringify({ clips, bedKind, cues, quiet, durationMs, v: 1 })).digest('hex').slice(0, 20);
+  const out = path.join(dir, `${key}.wav`);
+  if (existsSync(out)) return out;
+  const bed = bedKind ? readWavMono(await ambience(bedKind, 24000)).pcm.subarray(3 * 48000, 21 * 48000) : null;
+  writeWav(`${out}.part`, mixStory({ durationMs, bed, cues, quiet, clips: clips.map((c) => ({ startMs: c.startMs, pcm: readWavMono(c.file).pcm })) }));
+  renameSync(`${out}.part`, out);
+  return out;
+}
+
+/** The renderer's description of one background. */
+function backdrop(style, asset, yawCenter) {
+  if (style.kind === 'illustrated') return { kind: 'illustrated', palette: style.palette, effects: style.effects, grade: style.grade };
+  return { kind: 'panorama', band: `/media/${asset.local_path}`, soft: `/media/${asset.meta.soft}`, width: asset.meta.width, bandHeight: asset.meta.bandHeight,
+    bandY0: asset.meta.bandY0, fullHeight: asset.meta.fullHeight, cam: { ...style.cam, yawCenter: yawCenter ?? style.cam.yawCenter ?? 0 },
+    effects: style.effects, grade: style.grade, raysX: style.raysX };
 }
 
 export async function compose(project) {
@@ -75,7 +103,9 @@ export async function compose(project) {
   const reflection = fmt.reflection && spec.reflection?.text ? spec.reflection : null;
 
   let segments = [], audioFile = null, durationMs, cards = [], header, footer, attribution = {};
-  const story = fmt.story ? storyTimeline(spec) : null;
+  const speech = fmt.story && spec.narration?.voice ? await narrate(voicedPhrases(spec), spec.narration) : null;
+  const story = fmt.story ? storyTimeline(spec, speech) : null;
+  let looks = [{ style, asset, from: 0 }];
   const ayahs = story ? story.ayahs : getAyahs(surah.number, spec.quran.from, spec.quran.to, { translation, transliteration: opts.transliteration });
   const edition = getEdition(translation);
 
@@ -83,9 +113,13 @@ export async function compose(project) {
     ({ cards, segments, durationMs } = story);
     sync.notes.push('Story reel: no recitation audio, so no audio synchronisation is claimed.');
     sync.wordLevel = false;
-    if (spec.ambience && spec.ambience !== 'none') audioFile = await ambience(spec.ambience, durationMs);
+    looks = [];
+    for (const s of planScenes(spec, story)) looks.push({ ...(await ensureStyleAssets(s.style)), from: s.from });
+    const bedKind = spec.ambience && spec.ambience !== 'none' ? spec.ambience : null;
+    audioFile = await storyAudio(story, { speech, bedKind, cues: spec.transitionSound ? looks.slice(1).map((l) => l.from + 400) : [] });
     header = { surahAr: null, meta: 'Islamic story', reciter: spec.story.title, showFrom: story.headerFrom };
-    footer = [story.edition ? `Translation: ${story.edition.name}` : null, audioFile ? `Ambient sound: synthesised ${spec.ambience} (original)` : null].filter(Boolean);
+    footer = [story.edition ? `Translation: ${story.edition.name}` : null, speech ? NARRATION_CREDIT : null,
+      bedKind ? `Ambient sound: synthesised ${spec.ambience} (original)` : null].filter(Boolean);
   } else if (fmt.recitation) {
     const source = getSource(spec.quran.sourceId);
     const reciter = source.reciter_id ? getReciter(source.reciter_id) : null;
@@ -167,29 +201,17 @@ export async function compose(project) {
     footer = [`Translation: ${edition?.name ?? translation}`, spec.ambience && spec.ambience !== 'none' ? `Ambient sound: synthesised ${spec.ambience} (original)` : null].filter(Boolean);
   }
 
-  footer.push(style.kind === 'illustrated' ? `Visual: original illustration (${asset.title})` : `Visual: ${asset.title} — Poly Haven (CC0)`);
+  const titles = (kind) => [...new Set(looks.filter((l) => (l.style.kind === 'illustrated') === kind).map((l) => l.asset.title))].join(', ');
+  if (titles(true)) footer.push(`Visual: original illustration (${titles(true)})`);
+  if (titles(false)) footer.push(`Visual: ${titles(false)} — Poly Haven (CC0)`);
   if (spec.footerExtra) footer.push(spec.footerExtra);
 
   const sceneSpec = {
     durationMs,
     fadeInMs: hook || story ? 300 : 900,
-    ...(story ? { dots: false } : {}),
+    ...(story ? { dots: false, targetLufs: speech ? -14 : -24, scenes: looks.map((l) => ({ from: l.from, bg: backdrop(l.style, l.asset) })) } : {}),
     seed: parseInt(createHash('md5').update(project.id).digest('hex').slice(0, 8), 16),
-    bg: style.kind === 'illustrated'
-      ? { kind: 'illustrated', palette: style.palette, effects: style.effects, grade: style.grade }
-      : {
-        kind: 'panorama',
-        band: `/media/${asset.local_path}`,
-        soft: `/media/${asset.meta.soft}`,
-        width: asset.meta.width,
-        bandHeight: asset.meta.bandHeight,
-        bandY0: asset.meta.bandY0,
-        fullHeight: asset.meta.fullHeight,
-        cam: { ...style.cam, yawCenter: spec.yawCenter ?? style.cam.yawCenter ?? 0 },
-        effects: style.effects,
-        grade: style.grade,
-        raysX: style.raysX,
-      },
+    bg: backdrop(style, asset, spec.yawCenter),
     header,
     footer,
     show: { translation: !!opts.translation, transliteration: !!opts.transliteration },
@@ -203,6 +225,7 @@ export async function compose(project) {
     ayahs,
     attribution,
     style: { id: style.id, asset: { id: asset.id, title: asset.title, author: asset.author, license: asset.license, url: asset.url } },
+    styles: looks.map((l) => ({ id: l.style.id, asset: { id: l.asset.id, title: l.asset.title, author: l.asset.author, license: l.asset.license, url: l.asset.url } })),
     hasMusic: false,
     recitation: !!fmt.recitation,
     ambience: !fmt.recitation ? spec.ambience ?? 'none' : 'none',

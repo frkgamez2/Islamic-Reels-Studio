@@ -2,6 +2,7 @@
 // Nothing is published unless: QC passed, the owner approved the exact render,
 // the platform account is connected, and the owner explicitly scheduled it
 // (or enabled automatic publishing in Settings for that platform).
+import { NARRATION_CREDIT } from './narration.js';
 import { storyCitations, storyRefs } from './story.js';
 import { randomBytes, randomUUID, createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
@@ -364,7 +365,7 @@ export function platformVariant(project, platform) {
   const topicTags = TAGS[spec.topic] || TAGS.hope;
   const isRec = /^recitation/.test(project.format);
   const tags = [...topicTags, ...TAGS.base, ...(isRec ? TAGS.recitation : [])];
-  const credits = story ? [...storyCitations(story), ...(storyRefs(story).length ? [translationCredit(spec)] : [])] : [reciter && `Recitation: ${reciter}${source ? ` (source: ${source})` : ''}`,
+  const credits = story ? [...storyCitations(story), ...(storyRefs(story).length ? [translationCredit(spec)] : []), ...(spec.narration?.voice ? [NARRATION_CREDIT] : [])] : [reciter && `Recitation: ${reciter}${source ? ` (source: ${source})` : ''}`,
     translationCredit(spec)].filter(Boolean);
   const verseLine = story ? (storyRefs(story).length ? `Quran ${storyRefs(story).join(', ')}` : 'Islamic story') : q ? `Quran ${surahName ? surahName + ' ' : ''}${ref}` : '';
   switch (platform) {

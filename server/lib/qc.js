@@ -9,6 +9,7 @@ import { checkContent } from './accuracy.js';
 import { getDb } from './db.js';
 import { FORMATS } from './compose.js';
 import { translationReadingIssues } from './reading.js';
+import { NARRATION_CREDIT } from './narration.js';
 import { checkStory, storyAyahs, storyPart, storyRefs } from './story.js';
 
 const run = promisify(execFile);
@@ -108,6 +109,15 @@ export async function runQc({ project, composed, renderResult, outFile }) {
     });
     checks.push(check('religious', 'Every part shown in full with its source', lost.length ? 'fail' : 'pass',
       lost.length ? `Part ${lost.join(', ')} differs from the checked plan. Render the story again.` : 'On-screen words, labels and sources match the checked plan.'));
+    const voiced = scene.cards.filter((c) => c.phrases);
+    if (spec.narration?.voice) {
+      const bad = scene.cards.filter((c) => !!c.voiced !== !!c.phrases || (c.phrases && (c.phrases.map((p) => p.text).join(' ') !== c.body || c.phrases[0].startMs < c.showFrom || c.phrases.at(-1).endMs > c.showTo)));
+      const over = voiced.flatMap((c) => c.phrases).filter((p) => scene.segments.some((s) => p.startMs < s.showTo && p.endMs > s.showFrom));
+      const disclosed = scene.footer.includes(NARRATION_CREDIT);
+      checks.push(check('religious', 'AI voice reads only the narration', bad.length || over.length || !disclosed ? 'fail' : 'pass',
+        bad.length || over.length ? 'The voice does not match the checked cards, or speaks over a verse.' : !disclosed ? 'The AI voice is not disclosed on screen.'
+          : `${voiced.length} narrated cards, word for word and in time with the subtitles. Verses and hadith are shown in silence or without voice. Listen for the pronunciation of names.`));
+    }
   } else {
   const blocks = [{ type: 'quran', surah: spec.quran.surah, from: spec.quran.from, to: spec.quran.to }];
   for (const c of scene.cards) blocks.push({ type: c.kind === 'hook' ? 'hook' : 'reflection', text: [c.body, c.sub].filter(Boolean).join(' ') });
@@ -193,10 +203,10 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   const derr = await decodeErrors(outFile);
   checks.push(check('technical', 'Frame integrity (full decode)', derr ? 'fail' : 'pass', derr || 'Every frame decodes cleanly.'));
   if (a) {
-    const ld = await loudness(outFile);
+    const ld = await loudness(outFile), target = scene.targetLufs ?? -14;
     checks.push(check('audio', 'Audio stream', a.codec_name === 'aac' && +a.sample_rate === 48000 ? 'pass' : 'fail', `${a.codec_name} ${a.sample_rate} Hz ${a.channels}ch`));
-    if (composed.recitation || composed.ambience !== 'none')
-      checks.push(check('audio', 'Loudness & peaks', ld.lufs > -17 && ld.lufs < -11 && ld.truePeak <= -0.5 ? 'pass' : 'review', `${ld.lufs} LUFS integrated, true peak ${ld.truePeak} dBTP (target −14 LUFS, ≤ −1 dBTP).`, false));
+    if (composed.recitation || composed.ambience !== 'none' || spec.narration?.voice)
+      checks.push(check('audio', 'Loudness & peaks', Math.abs(ld.lufs - target) < 3 && ld.truePeak <= -0.5 ? 'pass' : 'review', `${ld.lufs} LUFS integrated, true peak ${ld.truePeak} dBTP (target ${target} LUFS, ≤ −1 dBTP).`, false));
   } else checks.push(check('audio', 'Audio stream', 'fail', 'No audio stream.'));
 
   // ---------------- 6. Rights
@@ -206,11 +216,12 @@ export async function runQc({ project, composed, renderResult, outFile }) {
       src.rights.publishable ? `${src.license_status}; evidence: ${src.rights_evidence}` : `${src.rights.problems.join(' ')} Record written permission from the rights holder in Sources before publishing.`));
     checks.push(check('rights', 'Reciter attribution shown', composed.attribution.reciter ? 'pass' : 'fail', `On screen: "Recited by ${composed.attribution.reciter}" and source "${composed.attribution.source}".`));
   }
-  const bg = composed.style.asset;
+  for (const { asset: bg } of new Map((composed.styles ?? [composed.style]).map((x) => [x.asset.id, x])).values()) {
   const ownArt = bg.license === 'Original' && String(bg.id || '').startsWith('procedural:');
   checks.push(check('rights', 'Background visual licence', bg.license === 'CC0' || ownArt ? 'pass' : 'review',
     ownArt ? `${bg.title}: drawn by the studio's own renderer (original procedural illustration, no third-party asset).`
       : `${bg.title} by ${bg.author} — ${bg.license}${bg.url ? ` (${bg.url})` : ''}`));
+  }
 
   // ---------------- summary
   const blockingFail = checks.filter((c) => c.blocking && c.status === 'fail');

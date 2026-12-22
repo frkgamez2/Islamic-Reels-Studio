@@ -24,6 +24,7 @@ import * as manager from './lib/manager.js';
 import * as batch from './lib/batch.js';
 import * as jobs from './lib/jobs.js';
 import { FORMATS } from './lib/compose.js';
+import { VOICES } from './lib/narration.js';
 
 const COOKIE = 'irs_session';
 const httpError = auth.httpError;
@@ -148,6 +149,7 @@ export async function buildApp({ logger = !config.isTest } = {}) {
     api.get('/api/styles', async () => visuals.listStyles());
     api.get('/api/assets', async (req) => visuals.listAssets(req.query.kind));
     api.get('/api/formats', async () => Object.entries(FORMATS).map(([k, f]) => ({ id: k, ...f })));
+    api.get('/api/voices', async () => VOICES);
     api.get('/api/themes', async () => ({ themes: scripts.THEMES, duas: scripts.QURANIC_DUAS }));
 
     // ---------------- accuracy engine, hadith, adhkar
@@ -300,7 +302,7 @@ export async function buildApp({ logger = !config.isTest } = {}) {
   return app;
 }
 
-const TYPES = { '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.flac': 'audio/flac', '.json': 'application/json' };
+const TYPES = { '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.flac': 'audio/flac', '.srt': 'application/x-subrip; charset=utf-8', '.json': 'application/json' };
 
 /** Streams a file from storage with HTTP Range support (needed for video seeking on iPhone Safari). */
 function sendMedia(req, reply, rel) {

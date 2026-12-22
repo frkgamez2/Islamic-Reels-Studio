@@ -53,6 +53,7 @@ function ReviewDetail({ id, onChange }) {
               {rendering && <Card><p className="small">Rendering… {Math.round((p.render?.progress || 0) * 100)}%</p><Progress value={p.render?.progress} /></Card>}
               {p.render?.status === 'failed' && <Notice tone="red" title="Render failed:">{p.render.error}</Notice>}
               {p.render?.stripUrl && p.render.status === 'done' && <img className="strip" src={p.render.stripUrl} alt="Six frames sampled across the video" />}
+              {p.render?.subtitlesUrl && p.render.status === 'done' && <p className="small"><a href={p.render.subtitlesUrl} download>Download subtitles (.srt)</a></p>}
               <Tabs tabs={[{ id: 'qc', label: 'QC report' }, { id: 'hooks', label: `Hooks (${p.hooks.length})` }, { id: 'posts', label: 'Platform posts' }, { id: 'history', label: 'History' }]} value={tab} onChange={setTab} />
               {tab === 'qc' && <Card><QcReport qc={p.render?.qc} /></Card>}
               {tab === 'hooks' && <Card>{p.hooks.length ? <ul className="list">{p.hooks.map((h) => <li key={h.id}><span className="score">{h.total.toFixed(1)}</span><span className="grow">{h.text} <span className="muted small">· {h.approach}</span></span>{h.selected ? <Badge tone="green">selected</Badge> : null}</li>)}</ul> : <p className="muted">No hook set for this project.</p>}</Card>}

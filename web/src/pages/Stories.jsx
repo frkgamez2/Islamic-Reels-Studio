@@ -20,6 +20,8 @@ const toApi = (b) => {
   if (b.type === 'scholarly') return { type: 'scholarly', text: b.text, attribution: b.attribution, source: b.source };
   return { type: 'reflection', text: b.text };
 };
+const withScene = (b) => ({ ...toApi(b), ...(b.style ? { style: b.style } : {}) });
+const LOOK = { narration: { voice: 'af_heart', pace: 'calm' }, ambience: 'wind', scenes: 'auto', transitionSound: true };
 const fromApi = (b) => ({ ...blank(b.type), ...b, sources: (b.sources || []).join('\n') });
 
 /** A new story is a draft on this device; an existing story project is opened with ?project=id. */
@@ -36,19 +38,23 @@ function SavedStory({ id }) {
   return <Async q={q}>{(p) => (p.spec.story ? <EditStory p={p} /> : <Notice tone="red">This project is not a story.</Notice>)}</Async>;
 }
 function EditStory({ p }) {
-  const [story, setStory] = useState({ title: p.spec.story.title, blocks: p.spec.story.blocks.map(fromApi), style: p.spec.style, ambience: p.spec.ambience });
+  const [story, setStory] = useState({ title: p.spec.story.title, blocks: p.spec.story.blocks.map(fromApi), style: p.spec.style, ambience: p.spec.ambience || 'none', narration: p.spec.narration || { voice: '' }, scenes: p.spec.scenes || 'single', transitionSound: !!p.spec.transitionSound });
   return <StoryForm story={story} setStory={setStory} id={p.id} />;
 }
 
 /** Story planner: each part of a story is a typed block checked by the Islamic Accuracy Engine. */
-function StoryForm({ story, setStory, id }) {
+function StoryForm({ story: saved, setStory, id }) {
+  const story = { ...LOOK, ...saved };
+  const voices = useApi('/api/voices');
+  const looks = useApi('/api/styles');
   const nav = useNavigate();
   const [res, setRes] = useState(null);
   const [run, busy] = useAction();
   const upd = (i, patch) => setStory({ ...story, blocks: story.blocks.map((b, j) => (j === i ? { ...b, ...patch } : b)) });
   const check = async () => { const r = await run(() => post('/api/accuracy/check', { blocks: story.blocks.map(toApi) })); if (r) setRes(r); };
   const render = async () => {
-    const spec = { story: { title: story.title.trim(), blocks: story.blocks.map(toApi) }, style: story.style || 'night-sky', ambience: story.ambience || 'none' };
+    const spec = { story: { title: story.title.trim(), blocks: story.blocks.map(withScene) }, style: story.style || 'night-sky', ambience: story.ambience,
+      narration: story.narration.voice ? story.narration : null, scenes: story.scenes, transitionSound: story.transitionSound };
     const r = await run(async () => {
       if (!id) return (await post('/api/projects', { title: spec.story.title, format: 'story', spec, render: true })).project;
       const p = await patch(`/api/projects/${id}`, { title: spec.story.title, spec });
@@ -85,6 +91,7 @@ function StoryForm({ story, setStory, id }) {
                   <Field label="Scholar / work"><input value={b.attribution} onChange={(e) => upd(i, { attribution: e.target.value })} /></Field>
                   <Field label="Checkable source"><input value={b.source} onChange={(e) => upd(i, { source: e.target.value })} /></Field>
                 </div>}
+                <Field label="Scene for this part"><Select value={b.style || ''} onChange={(style) => upd(i, { style })} options={[{ value: '', label: 'Automatic' }, ...(looks.data || []).filter((s) => s.kind !== 'video').map((s) => ({ value: s.id, label: s.name }))]} /></Field>
                 {res?.results?.[i]?.issues?.map((x, k) => <Notice key={k} tone={x.level === 'fail' ? 'red' : 'gold'}>{x.text}</Notice>)}
               </div>
             </Card>
@@ -98,7 +105,14 @@ function StoryForm({ story, setStory, id }) {
           <Button kind="primary" onClick={check} busy={busy} style={{ width: '100%' }}>Check story</Button>
           <div className="form" style={{ marginTop: 12 }}>
             <StyleSelect value={story.style || 'night-sky'} onChange={(style) => setStory({ ...story, style })} />
-            <Field label="Ambience"><Select value={story.ambience || 'none'} onChange={(ambience) => setStory({ ...story, ambience })} options={[{ value: 'none', label: 'Silence' }, { value: 'rain', label: 'Soft rain (synthesised)' }, { value: 'ocean', label: 'Ocean (synthesised)' }]} /></Field>
+            <label className="check"><input type="checkbox" checked={story.scenes === 'auto'} onChange={(e) => setStory({ ...story, scenes: e.target.checked ? 'auto' : 'single' })} /> Change the scene as the story moves</label>
+            <Field label="Narration voice" hint="An AI voice reads your narration. It never reads the Quran or a hadith, and the video says it is AI."><Select value={story.narration.voice} onChange={(voice) => setStory({ ...story, narration: { ...story.narration, voice } })} options={[{ value: '', label: 'No voice (text only)' }, ...(voices.data || []).map((v) => ({ value: v.id, label: `${v.name} · ${v.about}` }))]} /></Field>
+            {story.narration.voice && <>
+              <audio key={story.narration.voice} src={`/voices/${story.narration.voice}.mp3`} controls preload="none" style={{ width: '100%' }} aria-label="Voice sample" />
+              <Field label="Pace"><Select value={story.narration.pace || 'calm'} onChange={(pace) => setStory({ ...story, narration: { ...story.narration, pace } })} options={[{ value: 'calm', label: 'Calm' }, { value: 'natural', label: 'Natural' }]} /></Field>
+            </>}
+            <Field label="Ambience" hint="Quiet under the voice, and silent while a verse is on screen."><Select value={story.ambience} onChange={(ambience) => setStory({ ...story, ambience })} options={[{ value: 'none', label: 'Silence' }, { value: 'rain', label: 'Soft rain (synthesised)' }, { value: 'ocean', label: 'Ocean (synthesised)' }, { value: 'wind', label: 'Soft wind (synthesised)' }]} /></Field>
+            <label className="check"><input type="checkbox" checked={story.transitionSound} onChange={(e) => setStory({ ...story, transitionSound: e.target.checked })} /> Soft sound when the scene changes</label>
             <Button kind="success" onClick={render} busy={busy} disabled={!story.title.trim() || !story.blocks.length}>{id ? 'Save & re-render' : 'Create story video'}</Button>
           </div>
           {res && <p style={{ marginTop: 12 }}>Overall: <Badge status={res.status}>{res.status}</Badge></p>}

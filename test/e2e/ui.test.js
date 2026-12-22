@@ -72,10 +72,16 @@ test('all dashboard pages work on iPhone', { timeout: 180_000, skip: !existsSync
     await page.getByLabel('Story title').fill('A placeholder story');
     await page.getByLabel('Text', { exact: true }).fill('Placeholder narration.');
     await page.getByLabel('References (one per line)').fill('Example Book, p. 1');
+    await page.getByLabel('Narration voice').selectOption('bf_emma');
+    assert.equal(await page.evaluate(async () => (await fetch(document.querySelector('audio').src)).headers.get('content-type')), 'audio/mpeg');
     await page.getByRole('button', { name: 'Create story video' }).click();
     await page.waitForURL(/\/review\//);
     await page.getByRole('link', { name: 'Edit', exact: true }).click();
     await page.getByRole('button', { name: 'Save & re-render' }).waitFor();
+    await page.locator('option[value=bf_emma]').waitFor({ state: 'attached' });
+    assert.equal(await page.getByLabel('Narration voice').inputValue(), 'bf_emma');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    if (process.env.SHOT2) await page.screenshot({ path: process.env.SHOT2, fullPage: true });
     assert.match(await page.getByLabel('References (one per line)').inputValue(), /Example Book, p\. 1/);
     assert.deepEqual(errors, []);
   } finally {

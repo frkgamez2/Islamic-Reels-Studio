@@ -125,7 +125,7 @@ export async function renderVideo({ spec, audioFile, outFile, fps = 30, pages = 
     let audioInfo = null;
     const norm = path.join(work, 'audio.wav');
     if (audioFile) {
-      audioInfo = await normaliseAudio(audioFile, norm);
+      audioInfo = await normaliseAudio(audioFile, norm, { targetLufs: spec.targetLufs });
     } else {
       await run('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(spec.durationMs / 1000), norm]);
     }

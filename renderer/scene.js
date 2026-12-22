@@ -4,8 +4,11 @@
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('bg');
-const ctx = canvas.getContext('2d', { alpha: false });
+const mainCtx = canvas.getContext('2d', { alpha: false });
+let ctx = mainCtx; // backdrops draw here; during a crossfade the incoming one is drawn off screen first
 let spec, img, soft, noise, grains = [], stars = [], drops = [], sliders = [], refr, refrCtx;
+let scenes = [], cur, fadeCanvas, motes = [];
+const CROSSFADE = 1200;
 let verseEls = [], cardEls = [], dotEls = [], headerEl, footerEl;
 
 // ---------------------------------------------------------------- helpers
@@ -86,7 +89,7 @@ function makeGrain(seed) {
 
 // ---------------------------------------------------------------- camera
 function camera(t) {
-  const b = spec.bg, cam = b.cam, p = easeInOut(t / spec.durationMs);
+  const b = spec.bg, cam = b.cam, p = easeInOut((t - cur.from) / (cur.to - cur.from));
   const pxPerDeg = b.width / 360;
   const zoom = lerp(cam.zoom[0], cam.zoom[1], p);
   const yaw = (cam.yawCenter || 0) + lerp(cam.yaw[0], cam.yaw[1], p);
@@ -152,7 +155,7 @@ function initIllustrated(rnd) {
   const pal = spec.bg.palette;
   const width = Math.round(W * 1.35);
   const layers = pal.layers.map((color, i) => ridgeCanvas(width, H * (0.6 + i * 0.09), H * (0.05 - i * 0.008), 101 + i * 37 + (spec.seed || 0) % 997, color,
-    i === (pal.mosqueLayer ?? 1) ? { x: 0.56, scale: 1.05 - i * 0.12 } : null));
+    !spec.scenes && i === (pal.mosqueLayer ?? 1) ? /* a story may be set long before mosques: leave it out */ { x: 0.56, scale: 1.05 - i * 0.12 } : null));
   let orb = null;
   if (pal.orb) {
     orb = document.createElement('canvas'); orb.width = orb.height = 520;
@@ -170,7 +173,7 @@ function initIllustrated(rnd) {
   illus = { layers, orb, pts, width };
 }
 function drawIllustrated(t) {
-  const pal = spec.bg.palette, p = easeInOut(t / spec.durationMs);
+  const pal = spec.bg.palette, p = easeInOut((t - cur.from) / (cur.to - cur.from));
   const sky = ctx.createLinearGradient(0, 0, 0, H * 0.78);
   pal.sky.forEach((c, i) => sky.addColorStop(i / (pal.sky.length - 1), c));
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
@@ -345,7 +348,8 @@ function buildVerse(seg) {
   const ar = el('div', 'ar' + (seg.wordTimings ? ' wbw' : ''));
   const spans = [];
   seg.words.forEach((w, i) => {
-    const s = el('span', 'w', w.text + (w.pause ? ' ' + w.pause : ''));
+    // a pause mark belongs above the end of its word: joined, it can never wrap onto the next line
+    const s = el('span', 'w', w.text + (w.pause || ''));
     spans.push(s);
     ar.appendChild(s);
     if (i < seg.words.length - 1) ar.appendChild(document.createTextNode(' '));
@@ -372,39 +376,36 @@ function buildVerse(seg) {
 function buildCard(c) {
   const box = el('div', 'card' + (c.kind === 'story' ? ' story' : ''));
   if (c.label) box.appendChild(el('div', 'label', c.label));
-  const body = el('div', 'body', c.body);
+  const body = el('div', 'body', c.phrases ? null : c.body);
+  // narrated cards: one span per spoken phrase, lit while it is being said
+  const spans = (c.phrases ?? []).map((p, i) => {
+    if (i) body.appendChild(document.createTextNode(' '));
+    return body.appendChild(el('span', 'ph', p.text));
+  });
   box.appendChild(body);
   if (c.sub) box.appendChild(el('div', 'sub', c.sub));
   document.getElementById('main').appendChild(box);
   fitText(body, 460, [64, 58, 54, 50, 46, 42]);
   const height = box.lastElementChild.getBoundingClientRect().bottom - box.firstElementChild.getBoundingClientRect().top;
   box.style.opacity = 0;
-  return { c, box, overflow: height > 640 || box.scrollWidth > box.clientWidth };
+  return { c, box, spans, overflow: height > 640 || box.scrollWidth > box.clientWidth };
 }
 
 // ---------------------------------------------------------------- API
 async function init(s) {
   spec = s;
   const rnd = mulberry32(spec.seed || 7);
-  canvas.style.filter = spec.bg.grade ? `brightness(${spec.bg.grade.brightness}) contrast(${spec.bg.grade.contrast}) saturate(${spec.bg.grade.saturate})` : '';
-  if (spec.bg.kind === 'panorama') {
-    img = await loadImage(spec.bg.band);
-    if (spec.bg.effects.includes('rain-glass')) soft = await loadImage(spec.bg.soft);
-  }
-  if (spec.bg.kind === 'illustrated') initIllustrated(rnd);
   noise = makeNoise(256, 11);
   grains = [makeGrain(1), makeGrain(2), makeGrain(3)];
-  if (spec.bg.kind === 'panorama') for (let i = 0; i < 320; i++) stars.push({ x: rnd() * spec.bg.width, y: rnd() * spec.bg.bandHeight * 0.6, r: 0.6 + rnd() * 1.3, a: 0.25 + rnd() * 0.5, f: 0.6 + rnd() * 2.2, ph: rnd() * 6.28 });
-  if (spec.bg.effects.includes('rain-glass')) {
-    refr = document.createElement('canvas'); refr.width = 270; refr.height = 480;
-    refrCtx = refr.getContext('2d');
-    for (let i = 0; i < 230; i++) {
-      const r = rnd() < 0.8 ? 4 + rnd() * 9 : 13 + rnd() * 14;
-      drops.push({ x: rnd() * W, y: rnd() * H, r, t0: rnd() * spec.durationMs * 0.9 - 2500, life: rnd() < 0.3 ? 4000 + rnd() * 8000 : 0 });
-    }
-    for (let i = 0; i < Math.round(spec.durationMs / 2600); i++)
-      sliders.push({ x: 40 + rnd() * (W - 80), y0: rnd() * H * 0.6, v: 0.8 + rnd() * 1.6, r: 9 + rnd() * 7, t0: rnd() * spec.durationMs, wf: 1 + rnd() * 2, ph: rnd() * 6 });
+  const list = spec.scenes ?? [{ from: 0, bg: spec.bg }];
+  for (let i = 0; i < list.length; i++) {
+    const state = await initBackdrop(list[i].bg, rnd);
+    // each backdrop keeps moving until the next one has fully covered it
+    scenes.push({ ...state, from: list[i].from, to: i + 1 < list.length ? list[i + 1].from + CROSSFADE : spec.durationMs });
   }
+  if (scenes.length > 1) { fadeCanvas = document.createElement('canvas'); fadeCanvas.width = W; fadeCanvas.height = H; }
+  document.body.classList.toggle('story-reel', !!spec.scenes);
+  if (spec.scenes) motes = Array.from({ length: 34 }, () => ({ x: rnd() * W, y: rnd() * H, r: 1.2 + rnd() * 3.2, vx: 4 + rnd() * 12, vy: -(3 + rnd() * 9), ph: rnd() * 6.28, a: 0.05 + rnd() * 0.16 }));
   await document.fonts.ready;
   await Promise.all([
     document.fonts.load('84px "Amiri Quran"', 'بِسْمِ'),
@@ -454,12 +455,40 @@ async function init(s) {
     },
   };
 }
+/** Load one backdrop and return everything its drawing functions need. */
+async function initBackdrop(bg, rnd) {
+  spec.bg = bg; img = soft = refr = refrCtx = null; stars = []; drops = []; sliders = []; illus = null;
+  if (spec.bg.kind === 'panorama') {
+    img = await loadImage(spec.bg.band);
+    if (spec.bg.effects.includes('rain-glass')) soft = await loadImage(spec.bg.soft);
+  }
+  if (spec.bg.kind === 'illustrated') initIllustrated(rnd);
+  if (spec.bg.kind === 'panorama') for (let i = 0; i < 320; i++) stars.push({ x: rnd() * spec.bg.width, y: rnd() * spec.bg.bandHeight * 0.6, r: 0.6 + rnd() * 1.3, a: 0.25 + rnd() * 0.5, f: 0.6 + rnd() * 2.2, ph: rnd() * 6.28 });
+  if (spec.bg.effects.includes('rain-glass')) {
+    refr = document.createElement('canvas'); refr.width = 270; refr.height = 480;
+    refrCtx = refr.getContext('2d');
+    for (let i = 0; i < 230; i++) {
+      const r = rnd() < 0.8 ? 4 + rnd() * 9 : 13 + rnd() * 14;
+      drops.push({ x: rnd() * W, y: rnd() * H, r, t0: rnd() * spec.durationMs * 0.9 - 2500, life: rnd() < 0.3 ? 4000 + rnd() * 8000 : 0 });
+    }
+    for (let i = 0; i < Math.round(spec.durationMs / 2600); i++)
+      sliders.push({ x: 40 + rnd() * (W - 80), y0: rnd() * H * 0.6, v: 0.8 + rnd() * 1.6, r: 9 + rnd() * 7, t0: rnd() * spec.durationMs, wf: 1 + rnd() * 2, ph: rnd() * 6 });
+  }
+  return { bg, img, soft, stars, drops, sliders, refr, refrCtx, illus };
+}
+
 function rect(n) {
   const r = n.getBoundingClientRect();
   return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
 }
 
-function render(t) {
+/** Draw one backdrop at time t into the current context. */
+function drawBackdrop(scene, t) {
+  cur = scene;
+  ({ img, soft, stars, drops, sliders, refr, refrCtx, illus } = scene);
+  spec.bg = scene.bg;
+  const push = spec.scenes && spec.bg.kind === 'illustrated'; // slow push-in; panoramas have their own camera
+  if (push) { const z = 1 + 0.07 * easeInOut((t - cur.from) / (cur.to - cur.from)); ctx.save(); ctx.translate(W / 2, H * 0.58); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.58); }
   const v = spec.bg.kind === 'panorama' ? camera(t) : null;
   if (v) {
     if (spec.bg.effects.includes('rain-glass')) drawWrapped(ctx, soft, soft.width / img.width, v, 0, 0, W, H);
@@ -477,6 +506,33 @@ function render(t) {
   if (fx.includes('mist')) drawNoiseLayer(t, 9, 4.2, 0.12, H * 0.45, H);
   if (fx.includes('rays')) drawRays(t);
   if (fx.includes('rain-glass') && v) drawRainGlass(t, v);
+  if (push) ctx.restore();
+}
+const gradeOf = (bg) => bg.grade ?? { brightness: 1, contrast: 1, saturate: 1 };
+
+function render(t) {
+  let k = scenes.length - 1;
+  while (k > 0 && t < scenes[k].from) k--;
+  const mix = k > 0 ? easeInOut((t - scenes[k].from) / CROSSFADE) : 1;
+  let grade = gradeOf(scenes[k].bg);
+  if (mix < 1) {
+    const g0 = gradeOf(scenes[k - 1].bg);
+    grade = { brightness: lerp(g0.brightness, grade.brightness, mix), contrast: lerp(g0.contrast, grade.contrast, mix), saturate: lerp(g0.saturate, grade.saturate, mix) };
+    drawBackdrop(scenes[k - 1], t);
+    ctx = fadeCanvas.getContext('2d', { alpha: false });
+    drawBackdrop(scenes[k], t);
+    ctx = mainCtx;
+    ctx.globalAlpha = mix; ctx.drawImage(fadeCanvas, 0, 0); ctx.globalAlpha = 1;
+  } else drawBackdrop(scenes[k], t);
+  const css = `brightness(${grade.brightness}) contrast(${grade.contrast}) saturate(${grade.saturate})`;
+  canvas.style.filter = css === 'brightness(1) contrast(1) saturate(1)' ? '' : css;
+  // drifting dust in the light: depth for story reels
+  for (const m of motes) {
+    const x = (((m.x + (m.vx * t) / 1000 + 14 * Math.sin(t / 2600 + m.ph)) % W) + W) % W, y = (((m.y + (m.vy * t) / 1000) % H) + H) % H;
+    ctx.fillStyle = `rgba(255,240,214,${(m.a * (0.6 + 0.4 * Math.sin(t / 900 + m.ph))).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x, y, m.r, 0, 6.283); ctx.fill();
+  }
+  const fx = spec.bg.effects;
   drawGrade();
   if (fx.includes('grain')) {
     ctx.save(); ctx.globalAlpha = 0.05; ctx.globalCompositeOperation = 'overlay';
@@ -513,6 +569,7 @@ function render(t) {
     }
   }
   for (const ce of cardEls) {
+    ce.spans.forEach((s, i) => { const p = ce.c.phrases[i], cls = t >= p.endMs ? 'ph past' : t >= p.startMs ? 'ph now' : 'ph'; if (s.className !== cls) s.className = cls; });
     const a = windowAlpha(t, ce.c.showFrom, ce.c.showTo, ce.c.fadeInMs ?? 700, 600);
     ce.box.style.opacity = a.toFixed(3);
     ce.box.style.transform = `translateY(${((1 - a) * 16).toFixed(2)}px)`;

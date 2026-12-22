@@ -16,7 +16,7 @@ import { getStyle } from './visuals.js';
 import { checkOriginalText } from './accuracy.js';
 import { getSource, rightsSummary } from './reciters.js';
 import { assertPassageTimed } from './recordings.js';
-import { assertStory, checkStory } from './story.js';
+import { assertStory, checkStory, toSrt } from './story.js';
 
 // Renders are cached by spec; the renderer's own code is part of the key so a renderer
 // change (layout, legibility, effects) produces fresh videos instead of reusing stale ones.
@@ -38,6 +38,7 @@ export function hydrateProject(p) {
 
 export function hydrateRender(r) {
   return { ...r, qc: parseJson(r.qc), videoUrl: r.output_path ? `/media/${r.output_path}` : null, posterUrl: r.poster_path ? `/media/${r.poster_path}` : null,
+    subtitlesUrl: r.output_path && existsSync(path.join(config.storage, r.output_path.replace(/\.mp4$/, '.srt'))) ? `/media/${r.output_path.replace(/\.mp4$/, '.srt')}` : null,
     stripUrl: r.output_path ? `/media/${r.output_path.replace(/\.mp4$/, '.strip.jpg')}` : null };
 }
 
@@ -148,6 +149,7 @@ export async function renderJob(job) {
       } });
     writeFileSync(reportFile, JSON.stringify(renderResult));
   }
+  if (FORMATS[project.format].story) writeFileSync(outFile.replace(/\.mp4$/, '.srt'), toSrt(composed.sceneSpec));
   // poster: a frame where the main verse is fully visible (a story opens on its title)
   const { segments, cards } = composed.sceneSpec;
   const mid = FORMATS[project.format].story ? cards[0] : segments[Math.min(segments.length - 1, Math.floor(segments.length / 2))];

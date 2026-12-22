@@ -54,6 +54,12 @@
   .card .label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; }
   .card .body { font-family: 'Cormorant', serif; font-style: italic; font-weight: 500; font-size: 60px; line-height: 1.22; color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.75); }
   .card.story .body { font-style: normal; }
+  /* story reels: a soft shadow behind the words keeps them readable on bright skies */
+  .story-reel .card, .story-reel .verse { left: 60px; right: 60px; padding: 0 60px; background: radial-gradient(closest-side, rgba(4,8,16,.6), rgba(4,8,16,.42) 60%, rgba(4,8,16,0)); }
+  .story-reel .card { left: 50px; right: 50px; }
+  .card .ph { color: rgba(255,250,240,.6); }
+  .card .ph.now { color: #ffe9b8; }
+  .card .ph.past { color: var(--ink); }
   .card .sub { margin-top: 26px; font-family: 'Inter', sans-serif; font-size: 25px; color: rgba(255,250,240,.78); line-height: 1.45; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
 
   /* progress + footer */
