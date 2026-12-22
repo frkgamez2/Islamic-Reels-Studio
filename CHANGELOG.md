@@ -5,6 +5,7 @@ This lists what is implemented **and tested**. Anything not verified is marked a
 ## Unreleased — 2026-12-22
 
 - **Authorized recordings:** upload a recording of one surah on the reciter's page, mark where each ayah starts and ends by ear, and render reels from it. Rights start unverified, so publishing stays blocked until permission is recorded. *Tested:* `test/recordings.test.js`, plus the iPhone flow in `test/e2e/ui.test.js`. Not yet tried with a real recitation upload (tests use a tone).
+- **Story videos:** a story planned on the Islamic Stories page can be rendered, reviewed, edited and captioned like any other reel. Long parts continue on further cards, sources and disputed accounts are labelled on screen, and hadith must already be verified in the library. Narration that carries the words of Allah, the Quran or a Prophet is refused outside a verified part. Publishing a story always needs the owner's approval. *Tested:* `test/story.test.js`, `test/e2e/story.test.js` (real render, placeholder wording) and the iPhone flow.
 - **Creator:** the word-timed mp3quran.net recordings were missing from the recitation list and can now be chosen. A passage without timings is refused before rendering, with the step that fixes it.
 - **Batches:** automatic source choice uses only EveryAyah or mp3quran.net recordings, and prefers per-ayah ones when rights are equal.
 

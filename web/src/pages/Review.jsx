@@ -43,7 +43,7 @@ function ReviewDetail({ id, onChange }) {
     <Async q={q}>
       {() => (
         <>
-          <PageHeader title={p.title} subtitle={`${p.format} · ${p.template} · ${p.spec.quran.surah}:${p.spec.quran.from}${p.spec.quran.to > p.spec.quran.from ? '–' + p.spec.quran.to : ''}`}
+          <PageHeader title={p.title} subtitle={`${p.format} · ${p.template} · ${p.spec.story ? `${p.spec.story.blocks.length} parts` : `${p.spec.quran.surah}:${p.spec.quran.from}${p.spec.quran.to > p.spec.quran.from ? '–' + p.spec.quran.to : ''}`}`}
             actions={<><Badge status={p.status}>{p.status}</Badge><Button kind="ghost" onClick={() => nav('/review')}>← Queue</Button></>} />
           <div className="split">
             <div className="stack">
@@ -71,7 +71,7 @@ function ReviewDetail({ id, onChange }) {
                   <Button kind="danger" onClick={() => decide('reject')} busy={busy} disabled={!p.render || p.render.status !== 'done'}>Reject</Button>
                 </div>
                 <div className="row gap wrap" style={{ marginTop: 10 }}>
-                  <Link className="btn btn-sm" to={`/editor/${p.id}`}>Edit</Link>
+                  <Link className="btn btn-sm" to={p.spec.story ? `/stories?project=${p.id}` : `/editor/${p.id}`}>Edit</Link>
                   <Button className="btn-sm" busy={busy} disabled={!p.render?.output_path} onClick={async () => { if (await run(() => post(`/api/projects/${id}/qc`), 'QC re-run')) q.reload(); }}>Re-run QC</Button>
                   <Button className="btn-sm" busy={busy} disabled={rendering} onClick={async () => { if (await run(() => post(`/api/projects/${id}/render`), 'Re-render queued')) q.reload(); }}>Re-render</Button>
                 </div>

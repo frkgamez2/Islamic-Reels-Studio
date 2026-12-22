@@ -2,6 +2,7 @@
 // Nothing is published unless: QC passed, the owner approved the exact render,
 // the platform account is connected, and the owner explicitly scheduled it
 // (or enabled automatic publishing in Settings for that platform).
+import { storyCitations, storyRefs } from './story.js';
 import { randomBytes, randomUUID, createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -347,6 +348,8 @@ const TAGS = {
   gratitude: ['#Gratitude', '#Alhamdulillah'], dua: ['#Dua'], hope: ['#Hope'], remembrance: ['#Dhikr'],
 };
 
+const translationCredit = (spec) => `Translation: ${spec.translation === 'en.yusufali' ? 'Abdullah Yusuf Ali' : 'Saheeh International'}`;
+
 /** Different title/caption/hashtag strategy per platform — never one post copied everywhere. */
 export function platformVariant(project, platform) {
   const spec = project.spec;
@@ -356,13 +359,14 @@ export function platformVariant(project, platform) {
   try { if (q) surahName = getSurah(q.surah).name_en; } catch { /* reference DB missing */ }
   const reciter = project.render?.qc?.attribution?.reciter;
   const source = project.render?.qc?.attribution?.source;
-  const hook = spec.hook?.text || project.title;
+  const { story } = spec;
+  const hook = spec.hook?.text || story?.title || project.title;
   const topicTags = TAGS[spec.topic] || TAGS.hope;
   const isRec = /^recitation/.test(project.format);
   const tags = [...topicTags, ...TAGS.base, ...(isRec ? TAGS.recitation : [])];
-  const credits = [reciter && `Recitation: ${reciter}${source ? ` (source: ${source})` : ''}`,
-    `Translation: ${spec.translation === 'en.yusufali' ? 'Abdullah Yusuf Ali' : 'Saheeh International'}`].filter(Boolean);
-  const verseLine = q ? `Quran ${surahName ? surahName + ' ' : ''}${ref}` : '';
+  const credits = story ? [...storyCitations(story), ...(storyRefs(story).length ? [translationCredit(spec)] : [])] : [reciter && `Recitation: ${reciter}${source ? ` (source: ${source})` : ''}`,
+    translationCredit(spec)].filter(Boolean);
+  const verseLine = story ? (storyRefs(story).length ? `Quran ${storyRefs(story).join(', ')}` : 'Islamic story') : q ? `Quran ${surahName ? surahName + ' ' : ''}${ref}` : '';
   switch (platform) {
     case 'youtube': return { // searchable title, fuller description, #Shorts
       title: `${hook.replace(/[.!]$/, '')} | ${verseLine}`.slice(0, 95),

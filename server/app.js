@@ -183,7 +183,7 @@ export async function buildApp({ logger = !config.isTest } = {}) {
     api.get('/api/projects/:id', async (req) => {
       const p = production.getProject(id(req));
       return { ...p, gate: production.publishGate(p), publications: getDb().prepare('SELECT * FROM publications WHERE project_id=? ORDER BY created_at DESC').all(p.id),
-        variants: p.spec.quran ? Object.fromEntries(Object.keys(publishing.PLATFORMS).map((pl) => [pl, publishing.platformVariant(p, pl)])) : null,
+        variants: p.spec.quran || p.spec.story ? Object.fromEntries(Object.keys(publishing.PLATFORMS).map((pl) => [pl, publishing.platformVariant(p, pl)])) : null,
         hooks: getDb().prepare('SELECT * FROM hook_candidates WHERE project_id=? ORDER BY total DESC').all(p.id).map((h) => ({ ...h, scores: parseJson(h.scores, {}) })) };
     });
     api.patch('/api/projects/:id', async (req) => production.updateProject(id(req), req.body || {}, actor(req)));

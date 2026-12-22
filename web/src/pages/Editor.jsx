@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { patch, post } from '../api.js';
 import { Async, Button, Card, Field, Notice, PageHeader, Select, Video, useAction, useApi } from '../ui.jsx';
 import { HookPicker, PassagePicker, ProjectSelect, StyleSelect, TOPICS } from '../components.jsx';
@@ -23,12 +23,13 @@ function EditProject({ id }) {
   const [s, setS] = useState(null);
   const [run, busy] = useAction();
   useEffect(() => {
-    if (q.data) {
+    if (q.data?.spec.quran) {
       const sp = q.data.spec;
       setS({ title: q.data.title, topic: sp.topic || 'hope', style: sp.style || q.data.template, translation: sp.translation || 'en.sahih', quran: { surah: sp.quran.surah, from: sp.quran.from, to: sp.quran.to },
         hook: sp.hook || null, reflection: sp.reflection?.text || '', transliteration: !!sp.show?.transliteration, yawCenter: sp.yawCenter ?? '', wordHighlight: sp.wordHighlight || 'auto', includeBasmala: sp.quran.includeBasmala !== false });
     }
   }, [q.data]);
+  if (q.data?.spec.story) return <Navigate to={`/stories?project=${id}`} replace />;
   if (!s) return <Async q={q}>{() => null}</Async>;
   const p = q.data;
   const set = (k) => (v) => setS((x) => ({ ...x, [k]: v }));

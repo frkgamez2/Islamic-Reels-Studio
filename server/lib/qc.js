@@ -9,6 +9,7 @@ import { checkContent } from './accuracy.js';
 import { getDb } from './db.js';
 import { FORMATS } from './compose.js';
 import { translationReadingIssues } from './reading.js';
+import { checkStory, storyAyahs, storyPart, storyRefs } from './story.js';
 
 const run = promisify(execFile);
 const SAFE = { left: 60, right: 1020, top: 190, bottom: 1520 };
@@ -55,7 +56,8 @@ export async function runQc({ project, composed, renderResult, outFile }) {
 
   // ---------------- 1. Quran text & references
   const segs = scene.segments.filter((s) => s.kind === 'ayah');
-  const expected = getAyahs(spec.quran.surah, spec.quran.from, spec.quran.to, { translation: spec.translation || 'en.sahih', transliteration: true });
+  const refs = fmt.story ? storyRefs(spec.story).join(', ') || 'no Quran part' : `${spec.quran.surah}:${spec.quran.from}–${spec.quran.to}`;
+  const expected = fmt.story ? storyAyahs(spec) : getAyahs(spec.quran.surah, spec.quran.from, spec.quran.to, { translation: spec.translation || 'en.sahih', transliteration: true });
   let textOk = true, refOk = true, trOk = true, tlOk = true;
   const textIssues = [];
   if (segs.length !== expected.length) { refOk = false; textIssues.push(`Expected ${expected.length} ayahs, video has ${segs.length}.`); }
@@ -78,13 +80,13 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   }
   checks.push(check('religious', 'Quran Arabic text verified word-by-word', textOk ? 'pass' : 'fail',
     textOk ? `${segs.length} ayahs, ${segs.reduce((n, s) => n + s.words.length, 0)} words match the cross-verified Tanzil Uthmani text.` : textIssues.join(' ')));
-  checks.push(check('religious', 'Surah & ayah references', refOk ? 'pass' : 'fail', refOk ? `${spec.quran.surah}:${spec.quran.from}–${spec.quran.to}, numbering matches.` : textIssues.join(' ')));
-  if (scene.show.translation) {
+  checks.push(check('religious', 'Surah & ayah references', refOk ? 'pass' : 'fail', refOk ? `${refs}, numbering matches.` : textIssues.join(' ')));
+  if (scene.show.translation && segs.length) {
     const ed = getEdition(spec.translation || 'en.sahih');
     checks.push(check('religious', 'Translation matches published edition', trOk ? 'pass' : 'fail', trOk ? `Verbatim ${ed?.name}.` : textIssues.join(' ')));
     checks.push(check('rights', 'Translation licence', ed?.commercial_use === 'public_domain_ca' ? 'pass' : 'review', ed?.license_note ?? 'Unknown edition', false));
   }
-  if (scene.show.translation) {
+  if (scene.show.translation && segs.length) {
     const timed = segs.map((s) => ({ id: s.id, startMs: s.showFrom ?? s.startMs, endMs: s.showTo ?? s.endMs, translation: s.translation }))
       .filter((s) => Number.isFinite(s.startMs) && Number.isFinite(s.endMs) && s.endMs > s.startMs);
     const slow = translationReadingIssues(timed);
@@ -94,6 +96,19 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   if (scene.show.transliteration) checks.push(check('religious', 'Transliteration matches reference', tlOk ? 'pass' : 'fail', tlOk ? 'Tanzil transliteration (display form).' : textIssues.join(' ')));
 
   // ---------------- 2. Content blocks (hook/reflection/hadith) through the accuracy engine
+  if (fmt.story) {
+    const st = checkStory(spec.story);
+    const list = (xs) => xs.map((x) => x.text).join(' ');
+    checks.push(check('religious', 'Story title', st.titleIssues.some((x) => x.level === 'fail') ? 'fail' : st.titleIssues.length ? 'review' : 'pass', list(st.titleIssues) || 'Original title, no attributions.'));
+    st.results.forEach((r, i) => checks.push(check('religious', `Story part ${i + 1}: ${r.type}`, r.status, list(r.issues) || 'Passes the accuracy engine.')));
+    const lost = spec.story.blocks.flatMap((b, i) => {
+      if (b.type === 'quran') return [];
+      const p = storyPart(b), shown = scene.cards.filter((c) => c.part === i + 1);
+      return shown.map((c) => c.body).join(' ') === p.text && shown.every((c) => c.sub === p.source && c.label === p.label) ? [] : [i + 1];
+    });
+    checks.push(check('religious', 'Every part shown in full with its source', lost.length ? 'fail' : 'pass',
+      lost.length ? `Part ${lost.join(', ')} differs from the checked plan. Render the story again.` : 'On-screen words, labels and sources match the checked plan.'));
+  } else {
   const blocks = [{ type: 'quran', surah: spec.quran.surah, from: spec.quran.from, to: spec.quran.to }];
   for (const c of scene.cards) blocks.push({ type: c.kind === 'hook' ? 'hook' : 'reflection', text: [c.body, c.sub].filter(Boolean).join(' ') });
   for (const b of spec.blocks || []) blocks.push(b);
@@ -103,6 +118,7 @@ export async function runQc({ project, composed, renderResult, outFile }) {
     checks.push(check('religious', `Accuracy engine: ${r.type}`, r.status, r.issues.map((x) => x.text).join(' ') || 'Original writing — clearly separated from Quran text, no attributions or manipulative framing.'));
     void i;
   });
+  }
 
   // ---------------- 3. Synchronisation
   if (composed.recitation) {
@@ -148,11 +164,14 @@ export async function runQc({ project, composed, renderResult, outFile }) {
   checks.push(check('subtitles', 'Credits and overlays clear of the Reels interface', hidden.length ? 'fail' : 'pass',
     hidden.length ? `Under the platform overlay: ${[...new Set(hidden.map(([n, r]) => `${n} (y ${r.y}–${r.y + r.h}, x ${r.x}–${r.x + r.w})`))].join('; ')}`
       : `Credits, dots and translation stay above y ${SAFE.bottom} and clear of the button column.`));
+  const longCards = (L.cards ?? []).filter((c) => c.overflow);
+  if (scene.cards.length) checks.push(check('subtitles', 'Text cards fit the screen', longCards.length ? 'fail' : 'pass',
+    longCards.length ? `Too long: ${longCards.map((c) => c.id).join(', ')}. Shorten the text or its source line.` : `All ${scene.cards.length} cards fit.`));
   const rtl = L.verses.every((v) => v.direction === 'rtl');
   checks.push(check('subtitles', 'Arabic RTL rendering', rtl && L.fontsLoaded.amiriQuran ? 'pass' : 'fail',
     rtl && L.fontsLoaded.amiriQuran ? 'Direction rtl, Amiri Quran loaded (HarfBuzz shaping in Chromium), no invalid codepoints.' : `rtl=${rtl}, font loaded=${L.fontsLoaded.amiriQuran}`));
   const minSize = Math.min(...L.verses.map((v) => v.arSize));
-  checks.push(check('subtitles', 'Arabic legibility', minSize >= 52 ? 'pass' : 'review', `Smallest Arabic size ${minSize}px at 1080×1920.`, false));
+  if (L.verses.length) checks.push(check('subtitles', 'Arabic legibility', minSize >= 52 ? 'pass' : 'review', `Smallest Arabic size ${minSize}px at 1080×1920.`, false));
   checks.push(check('technical', 'Renderer errors', renderResult.errors.length ? 'fail' : 'pass', renderResult.errors.join('; ') || 'No page errors.'));
 
   // ---------------- 5. Video & audio technical checks

@@ -16,6 +16,7 @@ import { getStyle } from './visuals.js';
 import { checkOriginalText } from './accuracy.js';
 import { getSource, rightsSummary } from './reciters.js';
 import { assertPassageTimed } from './recordings.js';
+import { assertStory, checkStory } from './story.js';
 
 // Renders are cached by spec; the renderer's own code is part of the key so a renderer
 // change (layout, legibility, effects) produces fresh videos instead of reusing stale ones.
@@ -42,6 +43,11 @@ export function hydrateRender(r) {
 
 export function validateSpec(format, spec) {
   if (!FORMATS[format]) throw httpError(400, `Unknown format. Options: ${Object.keys(FORMATS).join(', ')}`);
+  if (spec?.style && !getStyle(spec.style)) throw httpError(400, 'Unknown visual style');
+  if (FORMATS[format].story) {
+    if (!spec?.story) throw httpError(400, 'spec.story { title, blocks } is required');
+    return assertStory(spec);
+  }
   if (!spec?.quran) throw httpError(400, 'spec.quran { surah, from, to } is required');
   validateRange(spec.quran.surah, spec.quran.from, spec.quran.to);
   if (FORMATS[format].recitation) {
@@ -49,7 +55,6 @@ export function validateSpec(format, spec) {
     getSource(spec.quran.sourceId);
     assertPassageTimed(spec.quran.sourceId, spec.quran);
   }
-  if (spec.style && !getStyle(spec.style)) throw httpError(400, 'Unknown visual style');
   const warnings = [];
   for (const k of ['hook', 'reflection']) {
     if (spec[k]?.text) {
@@ -143,8 +148,9 @@ export async function renderJob(job) {
       } });
     writeFileSync(reportFile, JSON.stringify(renderResult));
   }
-  // poster: a frame where the main verse is fully visible
-  const mid = composed.sceneSpec.segments[Math.min(composed.sceneSpec.segments.length - 1, Math.floor(composed.sceneSpec.segments.length / 2))];
+  // poster: a frame where the main verse is fully visible (a story opens on its title)
+  const { segments, cards } = composed.sceneSpec;
+  const mid = FORMATS[project.format].story ? cards[0] : segments[Math.min(segments.length - 1, Math.floor(segments.length / 2))];
   const posterRel = outRel.replace(/\.mp4$/, '.poster.jpg');
   if (!existsSync(path.join(config.storage, posterRel))) await renderStill(composed.sceneSpec, Math.round((mid.showFrom + mid.showTo) / 2), path.join(config.storage, posterRel));
   // preview strip: 6 frames across the video, from the actual encoded file
@@ -236,7 +242,11 @@ export function publishGate(project, { platform, at = new Date() } = {}) {
     if (!r?.publishable) reasons.push(...(r?.problems ?? ['Recitation source not found.']));
   }
   const approval = project.reviews.find((r) => r.render_id === project.render?.id && r.decision === 'approve');
-  if (getSetting('manual_approval') !== false && !approval) reasons.push('Not approved by the owner (manual approval is enabled).');
+  const isStory = !!FORMATS[project.format]?.story;
+  if ((isStory || getSetting('manual_approval') !== false) && !approval)
+    reasons.push(isStory ? 'Stories always need the owner to confirm the narration and its sources.' : 'Not approved by the owner (manual approval is enabled).');
+  // a hadith verification can be withdrawn after rendering
+  if (isStory) reasons.push(...checkStory(project.spec.story).issues.filter((i) => i.level === 'fail').map((i) => i.text));
   if (project.status === 'rejected') reasons.push('Project was rejected.');
   return { allowed: reasons.length === 0, reasons, approval };
 }

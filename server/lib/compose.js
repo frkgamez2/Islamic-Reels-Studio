@@ -12,6 +12,7 @@ import { buildPassageAudio, wordTimingsFor, VOLTARO } from './audio.js';
 import { getSource, getReciter } from './reciters.js';
 import { ensureStyleAssets } from './visuals.js';
 import { arabicNumber } from './arabic.js';
+import { storyTimeline } from './story.js';
 
 const run = promisify(execFile);
 
@@ -24,11 +25,14 @@ export const FORMATS = {
   'verse-reminder': { name: 'Emotional reminder built on a verse (text, no recitation)', recitation: false, show: { translation: true, transliteration: false }, hook: true, reflection: true },
   'daily-dua': { name: 'Daily dua (Arabic · transliteration · meaning)', recitation: false, show: { translation: true, transliteration: true }, hook: true, reflection: true },
   'verse-explanation': { name: 'Quran verse explanation (verse + clearly-labelled reflection)', recitation: false, show: { translation: true, transliteration: false }, hook: true, reflection: true },
+  story: { name: 'Islamic story (sourced parts, no recitation)', recitation: false, story: true, show: { translation: true, transliteration: false }, wordHighlight: 'off' },
 };
 
-const readMs = (text, wpm = 150) => Math.max(2600, Math.round((String(text || '').split(/\s+/).length / wpm) * 60000) + 1200);
+export function readMs(text, wpm = 150) {
+  return Math.max(2600, Math.round((String(text || '').split(/\s+/).length / wpm) * 60000) + 1200);
+}
 
-function verseSegment(a, { kind = 'ayah', surahName }) {
+export function verseSegment(a, { kind = 'ayah', surahName }) {
   return {
     id: kind === 'basmala' ? 'basmala' : a.key,
     kind,
@@ -64,17 +68,25 @@ export async function compose(project) {
   const opts = { ...fmt.show, ...(spec.show || {}) };
   const translation = spec.translation || 'en.sahih';
   const { style, asset } = await ensureStyleAssets(spec.style || 'night-sky');
-  const surah = getSurah(spec.quran.surah);
-  const surahName = surah.name_en;
+  const surah = fmt.story ? null : getSurah(spec.quran.surah);
+  const surahName = surah?.name_en;
   const sync = { boundaries: [], words: [], notes: [] };
   const hook = fmt.hook && spec.hook?.text ? spec.hook : null;
   const reflection = fmt.reflection && spec.reflection?.text ? spec.reflection : null;
 
   let segments = [], audioFile = null, durationMs, cards = [], header, footer, attribution = {};
-  const ayahs = getAyahs(surah.number, spec.quran.from, spec.quran.to, { translation, transliteration: opts.transliteration });
+  const story = fmt.story ? storyTimeline(spec) : null;
+  const ayahs = story ? story.ayahs : getAyahs(surah.number, spec.quran.from, spec.quran.to, { translation, transliteration: opts.transliteration });
   const edition = getEdition(translation);
 
-  if (fmt.recitation) {
+  if (story) {
+    ({ cards, segments, durationMs } = story);
+    sync.notes.push('Story reel: no recitation audio, so no audio synchronisation is claimed.');
+    sync.wordLevel = false;
+    if (spec.ambience && spec.ambience !== 'none') audioFile = await ambience(spec.ambience, durationMs);
+    header = { surahAr: null, meta: 'Islamic story', reciter: spec.story.title, showFrom: story.headerFrom };
+    footer = [story.edition ? `Translation: ${story.edition.name}` : null, audioFile ? `Ambient sound: synthesised ${spec.ambience} (original)` : null].filter(Boolean);
+  } else if (fmt.recitation) {
     const source = getSource(spec.quran.sourceId);
     const reciter = source.reciter_id ? getReciter(source.reciter_id) : null;
     const leadInMs = hook ? Math.max(3800, readMs(hook.text, 170)) : 1400;
@@ -160,7 +172,8 @@ export async function compose(project) {
 
   const sceneSpec = {
     durationMs,
-    fadeInMs: hook ? 300 : 900,
+    fadeInMs: hook || story ? 300 : 900,
+    ...(story ? { dots: false } : {}),
     seed: parseInt(createHash('md5').update(project.id).digest('hex').slice(0, 8), 16),
     bg: style.kind === 'illustrated'
       ? { kind: 'illustrated', palette: style.palette, effects: style.effects, grade: style.grade }

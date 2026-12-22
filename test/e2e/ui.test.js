@@ -67,6 +67,16 @@ test('all dashboard pages work on iPhone', { timeout: 180_000, skip: !existsSync
     const options = page.locator('select option');
     await options.filter({ hasText: 'uploaded recording' }).first().waitFor({ state: 'attached' });
     assert.ok(await options.filter({ hasText: 'mp3quran.net' }).count());
+    // plan a story, send it to rendering, then reopen it for editing with its parts intact
+    await page.goto(base + '/stories');
+    await page.getByLabel('Story title').fill('A placeholder story');
+    await page.getByLabel('Text', { exact: true }).fill('Placeholder narration.');
+    await page.getByLabel('References (one per line)').fill('Example Book, p. 1');
+    await page.getByRole('button', { name: 'Create story video' }).click();
+    await page.waitForURL(/\/review\//);
+    await page.getByRole('link', { name: 'Edit', exact: true }).click();
+    await page.getByRole('button', { name: 'Save & re-render' }).waitFor();
+    assert.match(await page.getByLabel('References (one per line)').inputValue(), /Example Book, p\. 1/);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

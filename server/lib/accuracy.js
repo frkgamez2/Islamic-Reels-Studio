@@ -39,6 +39,14 @@ const REFERENCE_FORMAT_PATTERNS = [
   [/\byou(?:'re| are)\s+(?:praying|reciting|reading|doing)\b[^.]{0,30}\bwrong\b/i, 'review', 'telling the viewer their worship is wrong, which reads as a ruling'],
 ];
 
+/** Narration may not carry the words of Allah, the Quran or a Prophet: those need a verified Quran or Hadith part. */
+function checkNarration(text) {
+  const issues = ATTRIBUTION_PATTERNS.slice(0, 3).filter(([re]) => re.test(text))
+    .map(([, what]) => ({ level: 'fail', code: 'attribution', text: `Narration ${what}. Move those words into a verified Quran or Hadith part.` }));
+  if (hasArabic(text.replace(/\uFDFA/g, ''))) issues.push({ level: 'fail', code: 'arabic-in-original', text: 'Arabic text must come from a verified Quran part.' });
+  return issues;
+}
+
 /** Check original writing (hooks, reflections, captions). */
 export function checkOriginalText(text, { kind = 'reflection' } = {}) {
   const issues = [];
@@ -150,6 +158,7 @@ export function checkBlock(block, { appDb } = {}) {
       if (!block.sources?.length) issues.push({ level: 'fail', code: 'unsourced-history', text: 'Historical account needs reliable references.' });
       if (block.disputed && !block.disputedNoted) issues.push({ level: 'fail', code: 'disputed', text: 'Disputed account must be presented with its uncertainty.' });
       if (block.depictsProphet) issues.push({ level: 'fail', code: 'depiction', text: 'Prophets must never be depicted.' });
+      issues.push(...checkNarration(block.text || ''));
       issues.push({ level: 'review', code: 'history-review', text: 'Historical narration requires reviewer confirmation.' });
       break;
     case 'reflection':

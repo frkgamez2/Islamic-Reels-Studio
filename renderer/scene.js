@@ -370,15 +370,16 @@ function buildVerse(seg) {
 }
 
 function buildCard(c) {
-  const box = el('div', 'card');
+  const box = el('div', 'card' + (c.kind === 'story' ? ' story' : ''));
   if (c.label) box.appendChild(el('div', 'label', c.label));
   const body = el('div', 'body', c.body);
   box.appendChild(body);
   if (c.sub) box.appendChild(el('div', 'sub', c.sub));
   document.getElementById('main').appendChild(box);
   fitText(body, 460, [64, 58, 54, 50, 46, 42]);
+  const height = box.lastElementChild.getBoundingClientRect().bottom - box.firstElementChild.getBoundingClientRect().top;
   box.style.opacity = 0;
-  return { c, box };
+  return { c, box, overflow: height > 640 || box.scrollWidth > box.clientWidth };
 }
 
 // ---------------------------------------------------------------- API
@@ -428,7 +429,7 @@ async function init(s) {
   cardEls = (spec.cards || []).map(buildCard);
   const dots = document.getElementById('dots');
   const ayahSegs = spec.segments.filter((x) => x.kind === 'ayah');
-  if (ayahSegs.length > 1 && ayahSegs.length <= 20) dotEls = ayahSegs.map((sg) => { const d = el('span'); dots.appendChild(d); return { sg, d }; });
+  if (spec.dots !== false && ayahSegs.length > 1 && ayahSegs.length <= 20) dotEls = ayahSegs.map((sg) => { const d = el('span'); dots.appendChild(d); return { sg, d }; });
 
   // layout report used by QC (overflow, RTL direction, glyph coverage)
   return {
@@ -437,6 +438,7 @@ async function init(s) {
       arRect: rect(v.ar), boxRect: rect(v.box),
       wordCount: v.spans.length, fontFamily: getComputedStyle(v.ar).fontFamily,
     })),
+    cards: cardEls.map((x, i) => ({ id: `${x.c.kind} ${i + 1}`, overflow: x.overflow })),
     // credits and progress dots: must stay visible above the platform's caption/button overlay
     footerRect: footerEl && footerEl.childElementCount ? rect(footerEl) : null,
     dotsRect: dotEls.length ? (() => { // the visible dots, not their full-width row

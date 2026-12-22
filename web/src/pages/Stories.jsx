@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { post } from '../api.js';
-import { Badge, Button, Card, Field, Notice, PageHeader, Select, useAction, useLocalState } from '../ui.jsx';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { patch, post } from '../api.js';
+import { StyleSelect } from '../components.jsx';
+import { Async, Badge, Button, Card, Field, Notice, PageHeader, Select, useAction, useApi, useLocalState } from '../ui.jsx';
 
 const TYPES = [
   { value: 'history', label: 'Historical narration (needs references)' },
@@ -11,24 +13,54 @@ const TYPES = [
 ];
 const blank = (type) => ({ type, text: '', sources: '', disputed: false, disputedNoted: false, depictsProphet: false, surah: '', from: '', to: '', hadithId: '', attribution: '', source: '' });
 
-/** Story planner: each part of a story is a typed block checked by the Islamic Accuracy Engine. */
+const toApi = (b) => {
+  if (b.type === 'history') return { type: 'history', text: b.text, sources: b.sources.split('\n').map((s) => s.trim()).filter(Boolean), disputed: b.disputed, disputedNoted: b.disputedNoted, depictsProphet: b.depictsProphet };
+  if (b.type === 'quran') return { type: 'quran', surah: Number(b.surah), from: Number(b.from), to: Number(b.to || b.from) };
+  if (b.type === 'hadith') return { type: 'hadith', hadithId: b.hadithId || undefined };
+  if (b.type === 'scholarly') return { type: 'scholarly', text: b.text, attribution: b.attribution, source: b.source };
+  return { type: 'reflection', text: b.text };
+};
+const fromApi = (b) => ({ ...blank(b.type), ...b, sources: (b.sources || []).join('\n') });
+
+/** A new story is a draft on this device; an existing story project is opened with ?project=id. */
 export default function Stories() {
+  const pid = useSearchParams()[0].get('project');
+  return pid ? <SavedStory key={pid} id={pid} /> : <DraftStory />;
+}
+function DraftStory() {
   const [story, setStory] = useLocalState('irs.story', { title: '', blocks: [blank('history')] });
+  return <StoryForm story={story} setStory={setStory} />;
+}
+function SavedStory({ id }) {
+  const q = useApi(`/api/projects/${id}`);
+  return <Async q={q}>{(p) => (p.spec.story ? <EditStory p={p} /> : <Notice tone="red">This project is not a story.</Notice>)}</Async>;
+}
+function EditStory({ p }) {
+  const [story, setStory] = useState({ title: p.spec.story.title, blocks: p.spec.story.blocks.map(fromApi), style: p.spec.style, ambience: p.spec.ambience });
+  return <StoryForm story={story} setStory={setStory} id={p.id} />;
+}
+
+/** Story planner: each part of a story is a typed block checked by the Islamic Accuracy Engine. */
+function StoryForm({ story, setStory, id }) {
+  const nav = useNavigate();
   const [res, setRes] = useState(null);
   const [run, busy] = useAction();
   const upd = (i, patch) => setStory({ ...story, blocks: story.blocks.map((b, j) => (j === i ? { ...b, ...patch } : b)) });
-  const toApi = (b) => {
-    if (b.type === 'history') return { type: 'history', text: b.text, sources: b.sources.split('\n').map((s) => s.trim()).filter(Boolean), disputed: b.disputed, disputedNoted: b.disputedNoted, depictsProphet: b.depictsProphet };
-    if (b.type === 'quran') return { type: 'quran', surah: Number(b.surah), from: Number(b.from), to: Number(b.to || b.from) };
-    if (b.type === 'hadith') return { type: 'hadith', hadithId: b.hadithId || undefined };
-    if (b.type === 'scholarly') return { type: 'scholarly', text: b.text, attribution: b.attribution, source: b.source };
-    return { type: 'reflection', text: b.text };
-  };
   const check = async () => { const r = await run(() => post('/api/accuracy/check', { blocks: story.blocks.map(toApi) })); if (r) setRes(r); };
+  const render = async () => {
+    const spec = { story: { title: story.title.trim(), blocks: story.blocks.map(toApi) }, style: story.style || 'night-sky', ambience: story.ambience || 'none' };
+    const r = await run(async () => {
+      if (!id) return (await post('/api/projects', { title: spec.story.title, format: 'story', spec, render: true })).project;
+      const p = await patch(`/api/projects/${id}`, { title: spec.story.title, spec });
+      await post(`/api/projects/${id}/render`);
+      return p;
+    }, 'Rendering');
+    if (r) nav(`/review/${r.id}`);
+  };
   return (
     <>
       <PageHeader title="Islamic Stories" subtitle="Plan stories of the Prophets, Companions and Islamic history as clearly separated, sourced parts." />
-      <Notice tone="blue">Prophets are never depicted. Disputed accounts must say so. Stories are planned and checked here; the story video template is not built yet, so stories cannot be rendered — drafts are saved on this device.</Notice>
+      <Notice tone="blue">Prophets are never depicted. Disputed accounts must say so. Every part shows its source on screen, and you confirm the sources when you approve the video. New drafts are saved on this device.</Notice>
       <div className="split">
         <div className="stack">
           <Field label="Story title"><input value={story.title} onChange={(e) => setStory({ ...story, title: e.target.value })} placeholder="e.g. The patience of Prophet Ayyub (ʿalayhi as-salām)" /></Field>
@@ -64,6 +96,11 @@ export default function Stories() {
         <Card title="Accuracy engine" tone={res ? (res.status === 'pass' ? 'green' : res.status === 'fail' ? 'red' : 'gold') : undefined}>
           <p className="small muted">Separates Quran, hadith, scholarly, historical and original content, and flags anything unverifiable.</p>
           <Button kind="primary" onClick={check} busy={busy} style={{ width: '100%' }}>Check story</Button>
+          <div className="form" style={{ marginTop: 12 }}>
+            <StyleSelect value={story.style || 'night-sky'} onChange={(style) => setStory({ ...story, style })} />
+            <Field label="Ambience"><Select value={story.ambience || 'none'} onChange={(ambience) => setStory({ ...story, ambience })} options={[{ value: 'none', label: 'Silence' }, { value: 'rain', label: 'Soft rain (synthesised)' }, { value: 'ocean', label: 'Ocean (synthesised)' }]} /></Field>
+            <Button kind="success" onClick={render} busy={busy} disabled={!story.title.trim() || !story.blocks.length}>{id ? 'Save & re-render' : 'Create story video'}</Button>
+          </div>
           {res && <p style={{ marginTop: 12 }}>Overall: <Badge status={res.status}>{res.status}</Badge></p>}
           {res?.status === 'fail' && <Notice tone="red">A failed religious accuracy check blocks publishing.</Notice>}
         </Card>

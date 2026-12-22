@@ -153,4 +153,4 @@ The Monetization page only reports income and costs you record. It never project
 - **Islam Sobhi:** there is no per-ayah source for him in EveryAyah. You need an authorized recording, and upload it on the reciter's page, mark where each ayah starts and ends, then record the permission. A leading Basmala is not added for uploaded recordings, and word-by-word highlighting is not available for them yet.
 - **Word-level timing:** available on the word-timed mp3quran.net recordings (import a surah on the reciter's page, CC BY 4.0). For EveryAyah recordings, use tap-sync or import a timing file.
 - **Makkah/Madinah style:** requires licensed footage, which is not bundled.
-- **Islamic Stories:** stories can be planned and accuracy-checked, but there is no story video template yet.
+- **Islamic Stories:** story videos are silent text over original or CC0 scenery (optional synthesised rain or ocean): no narration voice. Each is up to 180 s. The engine checks structure, sources and wording, not whether a cited source really says it: you confirm that when you approve.
