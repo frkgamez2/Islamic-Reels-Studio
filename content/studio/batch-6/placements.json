@@ -1,0 +1,234 @@
+{
+ "status": "Assignments chosen by the owner, 28 December 2026. Rendered without nasheeds in content/studio/batch-7, ready for the songs to be added inside Instagram. at/to are reel seconds, songFrom is the second of the song. Songs have not been heard by the assistant: sections come from YouTube replay graphs and need the owner's ear.",
+ "replaces": "the Jawad Syed stand-in still named in the recipes of the earlier previews",
+ "songs": {
+  "ila-rabbi": {
+   "title": "Ila Rabbi (إلى ربي)",
+   "artist": "Abdulaziz Alrashed",
+   "seconds": 81,
+   "official": "https://www.youtube.com/watch?v=hZ2nI3w6cJM",
+   "reference": [
+    "https://www.instagram.com/reel/DfM2lqiTukT/",
+    "https://www.instagram.com/reel/DggLuShNCxv/"
+   ],
+   "missingFile": "Ila_Rabbi_Abdulaziz_Alrashed",
+   "ask": "Abdulaziz Alrashed",
+   "permission": "none found; not embedded",
+   "fileReceived": false
+  },
+  "beauty-of-existence": {
+   "title": "The Beauty of Existence (feat. Hamoud Al Qahtani)",
+   "artist": "Muhammad Al Muqit",
+   "album": "Anasheeds, Vol. 3",
+   "seconds": 260,
+   "official": "https://www.youtube.com/watch?v=VeZdVvPTrHY",
+   "reference": [
+    "https://youtu.be/VeZdVvPTrHY"
+   ],
+   "rights": "(P) 2018 Muhammad Al Muqit, through CD Baby",
+   "missingFile": "The_Beauty_of_Existence_Muhammad_Al_Muqit",
+   "ask": "Muhammad Al Muqit",
+   "permission": "none found; not embedded",
+   "fileReceived": false
+  },
+  "allahu-yalam": {
+   "title": "Allahu Ya'lam (الله يعلم)",
+   "artist": "Abdulaziz Alrashed",
+   "words": "Al-Ghawth Muhammad",
+   "sound": "Nafas Records",
+   "isrc": "QZES62363387",
+   "seconds": 64,
+   "official": "https://www.youtube.com/watch?v=9cFcYaMziJ8",
+   "alsoOfficial": "https://www.youtube.com/watch?v=ORgpH3C7ztY",
+   "reference": [
+    "https://www.instagram.com/reel/De6ETrPsHqt/"
+   ],
+   "missingFile": "Allahu_Yalam_Abdulaziz_Alrashed",
+   "ask": "Nafas Records and Abdulaziz Alrashed",
+   "permission": "none found; not embedded",
+   "fileReceived": false
+  },
+  "i-rise": {
+   "title": "I Rise (أسمو)",
+   "artist": "Muhammad Al Muqit",
+   "isrc": "TCADW1851871",
+   "seconds": 265,
+   "official": "https://www.youtube.com/watch?v=mrFvRJCNlwU",
+   "reference": [
+    "https://www.instagram.com/reel/DhVZvxgIfIb/"
+   ],
+   "missingFile": "I_Rise_Muhammad_Al_Muqit",
+   "ask": "Muhammad Al Muqit",
+   "permission": "none found; not embedded",
+   "fileReceived": false
+  },
+  "taweel-al-shawq": {
+   "title": "Taweel Al Shawq (طويل الشوق)",
+   "artist": "Ahmed Bukhatir",
+   "words": "Dr. A'id al-Qarni",
+   "album": "Alquds Tunadeena",
+   "isrc": "TCAAZ1184823",
+   "seconds": 339,
+   "official": "https://www.youtube.com/watch?v=o2W8_mvLuxU",
+   "reference": [
+    "https://www.instagram.com/reel/DhOM22WReIS/"
+   ],
+   "missingFile": "Taweel_Al_Shawq_Ahmed_Bukhatir",
+   "ask": "Ahmed Bukhatir",
+   "permission": "none found; not embedded",
+   "fileReceived": false
+  }
+ },
+ "reels": {
+  "1-sheikh-google": {
+   "identity": "The conversation",
+   "seconds": 36.8,
+   "nasheed": [
+    {
+     "song": "ila-rabbi",
+     "at": 0,
+     "to": 36.8,
+     "songFrom": 0,
+     "note": "section provisional: no replay data could be read"
+    }
+   ],
+   "moments": [
+    [
+     17.55,
+     "\"surrendering\": rises"
+    ],
+    [
+     22.7,
+     "falls away for \"the game is over\""
+    ],
+    [
+     23.9,
+     "returns under \"Everything stops\""
+    ],
+    [
+     25.4,
+     "opens for the breath before \"SubhanAllah\""
+    ]
+   ],
+   "effects": [],
+   "cuts": "quick, hard",
+   "recipe": "content/studio/batch-7/1-sheikh-google.json"
+  },
+  "2-before-the-sun": {
+   "identity": "The tide",
+   "seconds": 25.1,
+   "nasheed": [
+    {
+     "song": "beauty-of-existence",
+     "at": 0,
+     "to": 25.1,
+     "songFrom": 27,
+     "note": "the song's most replayed point, 0:46, lands on \"until the sun rises from its west\""
+    }
+   ],
+   "moments": [
+    [
+     19.1,
+     "the swell"
+    ]
+   ],
+   "effects": [
+    "one sea"
+   ],
+   "cuts": "long, slow fades",
+   "recipe": "content/studio/batch-7/2-before-the-sun.json"
+  },
+  "3-al-fatihah": {
+   "identity": "First light",
+   "nasheed": [],
+   "recitationOnly": true,
+   "effects": [
+    "morning air at the start, gone before long"
+   ],
+   "cuts": "slow"
+  },
+  "4-al-kahf-7-8": {
+   "identity": "Stillness",
+   "nasheed": [],
+   "recitationOnly": true,
+   "effects": [],
+   "cuts": "long still shots"
+  },
+  "5-the-cave": {
+   "identity": "Sealed in",
+   "seconds": 62.0,
+   "nasheed": [
+    {
+     "song": "allahu-yalam",
+     "at": 8.6,
+     "to": 52.3,
+     "songFrom": 0,
+     "note": "enters on \"call on Allah\"; fades under the last stone"
+    },
+    {
+     "song": "i-rise",
+     "at": 52.3,
+     "to": 62.0,
+     "songFrom": 18,
+     "note": "enters on \"And the rock was gone\""
+    }
+   ],
+   "moments": [
+    [
+     4.5,
+     "rock lands, rain cut off"
+    ],
+    [
+     27.6,
+     "stone moves"
+    ],
+    [
+     35.9,
+     "nearly silent for \"fear Allah\""
+    ],
+    [
+     39.8,
+     "stone moves, bigger"
+    ],
+    [
+     52.3,
+     "open sky"
+    ]
+   ],
+   "effects": [
+    "rain",
+    "the rock",
+    "cave echo and drips"
+   ],
+   "cuts": "held shots that open up",
+   "recipe": "content/studio/batch-7/5-the-cave.json"
+  },
+  "6-the-kaaba": {
+   "identity": "The arrival",
+   "seconds": 16.0,
+   "nasheed": [
+    {
+     "song": "taweel-al-shawq",
+     "at": 0,
+     "to": 16.0,
+     "songFrom": 0
+    }
+   ],
+   "moments": [
+    [
+     6.5,
+     "the crowd opens on \"Every nation\""
+    ],
+    [
+     9.5,
+     "\"One direction\""
+    ]
+   ],
+   "effects": [
+    "the real Haram crowd"
+   ],
+   "cuts": "one flowing movement",
+   "recipe": "content/studio/batch-7/6-the-kaaba.json"
+  }
+ }
+}

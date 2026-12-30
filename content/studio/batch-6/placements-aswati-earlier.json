@@ -1,0 +1,56 @@
+{
+ "note": "The sound design is finished in 1-, 5- and 6-*.json with a stand-in nasheed. When the owner's Aswati files arrive: add them to assets/music, music.js and SOURCES.md, put them in \"music\" of those recipes and set the levels again on the real files. Track choices follow Aswati's own descriptions.",
+ "reels": {
+  "1-sheikh-google": {
+   "recipe": "content/studio/batch-6/1-sheikh-google.json",
+   "replace": {
+    "music": [
+     {
+      "track": "Aswati_Gentle_Reflection"
+     }
+    ],
+    "sound": {
+     "underSpeechDb": -6.5,
+     "inGapsDb": 0
+    }
+   },
+   "backupTrack": "Aswati_Peaceful_Contemplation",
+   "seconds": 35.8,
+   "placement": "Soft and steady under the Mufti; it opens up at the pause before \"SubhanAllah\" (25.8 s) and at the end."
+  },
+  "5-the-cave": {
+   "recipe": "content/studio/batch-6/5-the-cave.json",
+   "replace": {
+    "music": [
+     {
+      "track": "Aswati_Heartfelt_Gratitude"
+     }
+    ],
+    "sound": {
+     "underSpeechDb": -3,
+     "inGapsDb": 3
+    }
+   },
+   "backupTrack": "Aswati_Steady_Motivation",
+   "seconds": 61.3,
+   "placement": "Low at the start while the rock falls (3.1 s). It should lift each time the rock moves: 27.3, 39.6 and 52.1 s. Softest under the last question (57.5 s)."
+  },
+  "6-the-kaaba": {
+   "recipe": "content/studio/batch-6/6-the-kaaba.json",
+   "replace": {
+    "music": [
+     {
+      "track": "Aswati_Rising_Hope"
+     }
+    ],
+    "sound": {
+     "underSpeechDb": -3,
+     "inGapsDb": 3
+    }
+   },
+   "backupTrack": "Aswati_Morning_Serenity",
+   "seconds": 15.4,
+   "placement": "Start inside the build, so the swell lands on \"One direction\" (9.2 s) and carries the prayer (10.4 s)."
+  }
+ }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Islamic Reels Studio — Live action</title>
+<style>
+  /* Instagram safe zone: words stay between y 210 and 1500 (of 1920) and inside x 90–990 (of 1080). */
+  @font-face { font-family: 'Amiri Quran'; src: url('/fonts/amiri-quran/files/amiri-quran-arabic-400-normal.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('/fonts/inter/files/inter-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+  @font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+  @font-face { font-family: 'Amiri'; src: url('/fonts/amiri/files/amiri-arabic-400-normal.woff2') format('woff2'); font-display: block; }
+  * { margin: 0; padding: 0; box-sizing: border-box; } html, body { width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+  #c { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+  #text { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: scale(var(--k)); color: #fffaf0; text-align: center; }
+  .t { position: absolute; left: 100px; right: 100px; } .w { display: inline-block; white-space: pre; } .gold, .em { color: #ffdfa0; }
+  .say, .line { top: 1310px; font: 600 86px/1.12 'Cormorant', serif; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 5px rgba(0,0,0,.75), 0 0 46px rgba(0,0,0,.85); } .say.mid { top: 800px; } .say .em { font-style: italic; font-weight: 500; } .line .em { color: #ffd98a; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.8), 0 0 46px rgba(0,0,0,.85); }
+  .bold { top: 1230px; font: 600 104px/1.0 'Inter', sans-serif; text-transform: uppercase; letter-spacing: -.045em; word-spacing: .1em; text-shadow: 0 3px 8px rgba(0,0,0,.65), 0 0 60px rgba(0,0,0,.75); text-wrap: balance; }
+  .cap { top: 1290px; font: 600 62px/1.2 'Inter', sans-serif; letter-spacing: -.025em; text-wrap: balance; text-shadow: 0 2px 5px rgba(0,0,0,.9), 0 0 34px rgba(0,0,0,.9); } .cap .em { color: inherit; } .cap .now { color: #ffdfa0; }
+  .title.hook { top: 330px; left: 90px; right: 90px; font: 600 112px/1.04 'Cormorant', serif; color: #fff3d6; text-wrap: balance; text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 70px rgba(0,0,0,.7); }
+  .title { top: 236px; font: 500 30px/1.4 'Inter', sans-serif; color: #ffe9c4; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+  .plate { top: 1530px; left: 100px; right: auto; text-align: left; } .plate .name { font: 600 40px/1.2 'Cormorant', serif; text-shadow: 0 2px 6px #000; } .plate .src { font: 500 23px/1.4 'Inter', sans-serif; color: #ecd9b0; text-shadow: 0 1px 5px #000; }
+  .verse { top: 560px; } .ar { font: 400 104px/1.9 'Amiri Quran', serif; direction: rtl; color: #ffe9bd; text-shadow: 0 0 60px rgba(255,200,110,.28); }
+  .tr { margin-top: 34px; font: 500 60px/1.2 'Cormorant', serif; text-wrap: balance; } .ref { margin-top: 40px; font: 500 25px/1.6 'Inter', sans-serif; letter-spacing: .08em; color: #d9c08c; white-space: pre-line; } .orn { display: none; }
+  /* Smaller, steadier words, as in the owner's reference reels: one line that stays while the pictures change. */
+  .line.hold { top: 850px; font: 600 74px/1.16 'Cormorant', serif; letter-spacing: 0; } .line.hold .gold { color: #ffe3ad; }
+  .line.plain { top: 880px; font: 500 47px/1.3 'Inter', sans-serif; letter-spacing: -.02em; } .line.plain .gold { color: #fff; font-weight: 600; }
+  .line.up { font-size: 98px; line-height: 1.08; }
+  .line.one { top: 830px; font: 600 150px/1 'Cormorant', serif; letter-spacing: .01em; }
+  .line.up { top: 420px; } .line.low { top: 1330px; } .line.ink, .line.ink .gold { color: #14161a; text-shadow: none; }
+  .line.tiny { top: 900px; font: 500 46px/1.45 'Inter', sans-serif; letter-spacing: -.01em; } .line.tiny.low { top: 1330px; } .line.tiny .gold { color: #fff; }
+  .line.ar-one { top: 215px; font: 400 120px/1.5 'Amiri', serif; direction: rtl; }
+  /* Spoken reminders, as in the owner's references: bold, large, a few words at a time, exactly on the voice. */
+  .punch { top: 1130px; font: 800 118px/1.02 'Inter', sans-serif; letter-spacing: -.05em; word-spacing: .06em; text-wrap: balance; text-shadow: 0 3px 8px rgba(0,0,0,.7), 0 0 60px rgba(0,0,0,.75); }
+  .mid { top: 1180px; font: 800 98px/1.08 'Inter', sans-serif; letter-spacing: -.045em; word-spacing: .05em; text-wrap: balance; text-shadow: 0 2px 7px rgba(0,0,0,.7), 0 0 54px rgba(0,0,0,.8); }
+  .verse.big .ar { font-size: 104px; } .verse.big .tr { font-size: 62px; line-height: 1.16; font-weight: 600; } .verse.big .ref { font-size: 32px; }
+  .punch .em, .mid .em { color: #ffd98a; } .say.big { font-size: 104px; font-weight: 700; top: 1180px; }
+  .line.heavy { top: 760px; left: 80px; right: 80px; font: 800 100px/1.08 'Inter', sans-serif; letter-spacing: -.05em; word-spacing: .06em; } .line.grand { top: 720px; left: 70px; right: 70px; font: 700 128px/1.04 'Cormorant', serif; }
+  .line.heavy.up, .line.grand.up { top: 330px; } .line.heavy.low, .line.grand.low { top: 1210px; } .line.heavy, .line.grand { text-shadow: 0 3px 9px rgba(0,0,0,.65), 0 0 70px rgba(0,0,0,.7); }
+  .verse.high { top: 300px; } .verse.high .ar { font-size: 88px; } .verse.high .tr { font-size: 54px; margin-top: 20px; } .verse.high .ref { margin-top: 24px; }
+  .verse.deep { top: 1060px; } .verse.high .ref { color: #f0dcae; }
+  .verse.high .ar, .verse.high .tr, .verse.high .ref { text-shadow: 0 2px 10px rgba(0,0,0,.6), 0 0 50px rgba(0,0,0,.55); }
+  .verse.long { top: 330px; } .verse.long .ar { font-size: 74px; line-height: 1.95; } .verse.long .tr { font-size: 48px; }
+  /* Hadith never looks like Quran: white, another typeface, and the words "The Prophet ﷺ said". */
+  .hadith .ar { font: 400 82px/1.75 'Amiri', serif; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); } .hadith .tr { font-size: 58px; } .hadith .ref { color: #e9e4da; letter-spacing: .03em; font-size: 27px; }
+  /* Batch 5: each reel its own look */
+  .hadith.tale { top: 640px; } .hadith.tale .ar { font-size: 80px; line-height: 1.7; text-shadow: 0 2px 6px rgba(0,0,0,.95), 0 0 24px rgba(0,0,0,.8); } .hadith.tale .ref { text-shadow: 0 1px 5px rgba(0,0,0,.95); font-size: 29px; }
+  .hadith.tale::before { content: ''; position: absolute; z-index: -1; inset: -300px -260px -260px; background: radial-gradient(closest-side, rgba(0,0,0,.58), rgba(0,0,0,.46) 35%, rgba(0,0,0,.22) 62%, rgba(0,0,0,.07) 82%, transparent); }
+  .hadith.sunset { top: 520px; } .hadith.sunset .ar { font-size: 92px; text-shadow: 0 2px 5px rgba(0,0,0,.85), 0 0 26px rgba(0,0,0,.7), 0 0 70px rgba(0,0,0,.6); } .hadith.sunset .tr { font: 600 72px/1.14 'Cormorant', serif; text-shadow: 0 2px 6px rgba(0,0,0,.7), 0 0 60px rgba(0,0,0,.8); } .hadith.sunset .ref { font-size: 30px; text-shadow: 0 1px 6px #000; }
+  .verse.open { top: 640px; } .verse.open .ar { font-size: 112px; line-height: 1.8; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.65), 0 0 70px rgba(0,0,0,.7); } .verse.open .tr { font-size: 60px; font-weight: 600; } .verse.open .ref { font-size: 26px; color: #f2ead8; } .verse.open .tr, .verse.open .ref, .verse.low4 .tr, .verse.low4 .ref { text-shadow: 0 2px 6px rgba(0,0,0,.8), 0 0 50px rgba(0,0,0,.8); }
+  .verse.low4 { top: 830px; } .verse.low4 .ar { font-size: 92px; line-height: 1.85; color: #ffe9bd; text-shadow: 0 2px 10px rgba(0,0,0,.75), 0 0 70px rgba(0,0,0,.8); } .verse.low4 .tr { font-size: 56px; font-weight: 600; } .verse.low4 .ref { font-size: 26px; color: #f0dcae; }
+  .line.kb { top: 1200px; font: 600 100px/1.06 'Cormorant', serif; text-shadow: 0 3px 8px rgba(0,0,0,.85), 0 0 60px rgba(0,0,0,.9); }
+  .verse.open .ar, .verse.low4 .ar { text-wrap: balance; } .verse.open .ar { font-size: 104px; }
+  /* A written page */
+  /* one phrase of an ayah at a time, on a soft shade so it reads over any picture; each reel has its own place and colour */
+  .verse.phrase::before { content: ''; position: absolute; inset: -330px -400px; z-index: -1; background: linear-gradient(transparent, rgba(4,6,14,.2) 18%, rgba(4,6,14,.5) 42%, rgba(4,6,14,.5) 62%, rgba(4,6,14,.2) 84%, transparent); }
+  .verse.phrase .ar { font-size: 112px; line-height: 1.75; text-wrap: balance; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.75), 0 0 60px rgba(0,0,0,.7); } .verse.phrase .tr { margin-top: 46px; font-size: 64px; line-height: 1.14; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.85), 0 0 40px rgba(0,0,0,.8); } .verse.phrase .ref { margin-top: 26px; font-size: 27px; color: #f0e3c4; text-shadow: 0 1px 6px #000; }
+  .verse.phrase.p-low { top: 1000px; } .verse.phrase.p-mid { top: 700px; } .verse.phrase.p-top { top: 330px; } .verse.phrase.c-gold .ar { color: #ffdf9e; } .verse.phrase.c-rose .ar { color: #ffe3d2; } .verse.phrase.c-moon .ar { color: #dfe9ff; } .verse.phrase.c-leaf .ar { color: #f4f3cf; }
+  .sheet { left: 0; right: 0; top: 0; height: 1920px; background: #f4f1ea; } .paper, .paper .ar, .paper .ref { color: #1b1a18; text-shadow: none; } .line.paper { left: 130px; right: 130px; top: 690px; text-align: left; font: 500 66px/1.3 'Cormorant', serif; text-shadow: none; } .line.paper .gold { color: #1b1a18; font-weight: 600; } .paper .ref { color: #6b655b; }
+</style></head>
+<body><canvas id="c"></canvas><div id="text"></div><script type="module" src="/renderer/live/live.js"></script></body></html>

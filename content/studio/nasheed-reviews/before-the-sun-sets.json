@@ -1,0 +1,41 @@
+{
+ "reel": "Reel 2 · Before the Sun Sets",
+ "version": "nasheed review v1",
+ "note": "The finished reel is a layer of its own and is not changed; the nasheed steps back while somebody speaks. The 24 s cut is continued from a matching phrase.",
+ "seconds": 25.1,
+ "layers": [
+  {
+   "id": "film",
+   "type": "film",
+   "file": "storage/finished/Reel2_FINAL_Before-The-Sun-Sets_add-nasheed.mp4",
+   "at": 0,
+   "seconds": 25.1,
+   "fadeIn": 0,
+   "fadeOut": 0
+  },
+  {
+   "id": "nasheed",
+   "type": "nasheed",
+   "track": "15-morning-serenity-24s",
+   "at": 0,
+   "seconds": 20.24,
+   "volumeDb": -1.9,
+   "duckDb": 4,
+   "fadeIn": 0.3,
+   "fadeOut": 0.2,
+   "from": 0
+  },
+  {
+   "id": "nasheed continues",
+   "type": "nasheed",
+   "track": "15-morning-serenity-24s",
+   "at": 20.04,
+   "seconds": 5.06,
+   "volumeDb": -1.9,
+   "duckDb": 4,
+   "fadeIn": 0.2,
+   "fadeOut": 1.4,
+   "from": 9.04
+  }
+ ]
+}

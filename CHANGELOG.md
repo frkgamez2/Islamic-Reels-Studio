@@ -11,6 +11,12 @@ This lists what is implemented **and tested**. Anything not verified is marked a
 - **Creator:** the word-timed mp3quran.net recordings were missing from the recitation list and can now be chosen. A passage without timings is refused before rendering, with the step that fixes it.
 - **Batches:** automatic source choice uses only EveryAyah or mp3quran.net recordings, and prefers per-ayah ones when rights are equal.
 
+- **Five studio formats:** Reminder Reels, Sheikh Clips, Islamic Stories and Cinematic Motivation now have their own animated scenes, editing, words and sound; Quran recitation reels keep their existing workflow. Samples and rules: `content/studio/README.md`. Sheikh Clips has only been tried with a technical test recording, never with a real talk. *Tested:* `test/studio.test.js`
+
+- **Real footage and voices-only sound:** Reminder, Story, Motivation and Sheikh samples can use licensed photographs and clips with camera depth, spoken phrases as subtitles, and twelve original wordless vocal tracks, chosen from the owner's saved sound bag (`assets/music/sound-bag.json`). Reminder Reels refuse instruments, and all sound stops under Quran text. Sound guide and reference collection: `content/studio/NASHEED.md`. *Tested:* `test/studio.test.js`
+- **Quotes, ayat and hadith instead of motivation:** six new reel layouts, each from a different reference reel: one-line reminders, a written page, black and white, hadith panels with collection and number, and talk → ayah → reminder. Quran is silent and a speaker's name leaves before it. The hadith library still needs a person's check, so these are previews. Direction: `content/studio/DIRECTION.md`. *Tested:* `test/studio.test.js`
+- **Recited ayat and the owner's sounds only:** a studio reel can show ayat while a listed, genuine recitation of exactly those ayat plays, uninterrupted and with nothing under it. Quote and night reels are delivered silent and timed to one of the owner's saved Instagram sounds. Four previews in `content/studio/batch-3/`. Rights of the recitation are proven for Egypt only, so it is a preview. *Tested:* `test/studio.test.js`.
+
 ## 0.1.0 — 2026-12-14
 
 ### Verified Quran data

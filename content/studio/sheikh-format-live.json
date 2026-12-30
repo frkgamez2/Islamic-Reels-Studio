@@ -1,0 +1,90 @@
+{
+ "format": "sheikh",
+ "name": "Sheikh Clips: format test (no Sheikh) (live action)",
+ "title": "Format test · no Sheikh speaking",
+ "titleSeconds": 60,
+ "recording": {
+  "file": "../../storage/cache/studio/format-test.wav",
+  "speaker": "No speaker: AI test voice",
+  "source": "Neutral test text",
+  "voice": "ai",
+  "test": true,
+  "rights": {
+   "status": "authorised",
+   "evidence": "The studio's own test recording. It contains no religious teaching."
+  }
+ },
+ "plate": {
+  "name": "Speaker's name goes here",
+  "source": "Talk title · source · with permission"
+ },
+ "music": [
+  {
+   "track": "Low_Light_Voices"
+  }
+ ],
+ "plates": {
+  "mosque-golden-floor": "mosque-golden-floor",
+  "mosque-sunbeam": "mosque-sunbeam",
+  "quran-stand": "quran-stand"
+ },
+ "parts": [
+  {
+   "text": "",
+   "recorded": true,
+   "shots": [
+    {
+     "plate": "mosque-golden-floor",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "to": [
+      0.5,
+      0.48,
+      1.05
+     ],
+     "exposure": 0.9,
+     "dust": 0.6
+    },
+    {
+     "at": 0.36,
+     "plate": "quran-stand",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.45,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.47,
+      1.25
+     ],
+     "exposure": 1.1,
+     "dust": 0.4
+    },
+    {
+     "at": 0.7,
+     "plate": "mosque-sunbeam",
+     "grade": "gold",
+     "from": [
+      0.55,
+      0.45,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "exposure": 0.95,
+     "dust": 0.6
+    }
+   ]
+  }
+ ],
+ "edition": "en.yusufali"
+}

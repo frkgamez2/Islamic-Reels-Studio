@@ -319,7 +319,8 @@ function drawGrade() {
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.35, `rgba(0,0,0,${extraBot * 0.8})`); g.addColorStop(1, `rgba(0,0,0,${extraBot})`);
     ctx.fillStyle = g; ctx.fillRect(0, H * 0.7, W, H * 0.3);
   }
-  // legibility scrim behind text, then vignette
+  // legibility scrim behind text, then vignette. The bold layout has large, shadowed letters: it needs less, so the light in the picture stays.
+  ctx.save(); ctx.globalAlpha = spec.layout === 'bold' ? 0.5 : 1;
   const s = ctx.createLinearGradient(0, 0, 0, H);
   s.addColorStop(0, 'rgba(0,0,0,0.42)');
   s.addColorStop(0.18, 'rgba(0,0,0,0.12)');
@@ -332,6 +333,7 @@ function drawGrade() {
   v.addColorStop(0, 'rgba(0,0,0,0)');
   v.addColorStop(1, 'rgba(0,0,0,0.55)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
 }
 
 // ---------------------------------------------------------------- text layout
@@ -360,21 +362,23 @@ function buildVerse(seg) {
   }
   box.appendChild(ar);
   let tr, tl;
-  if (spec.show.translation && seg.translation) box.appendChild((tr = el('div', 'tr', seg.translation)));
+  if (spec.show.translation && seg.translation) box.appendChild((tr = el('div', 'tr', seg.translation.replace(/(\w)-(?=\w)/g, '$1\u2060-\u2060')) /* never split Guardian-Lord over two lines */));
   if (spec.show.transliteration && seg.transliteration) box.appendChild((tl = el('div', 'tl', seg.transliteration)));
   if (seg.refLabel) box.appendChild(el('div', 'ref', seg.refLabel));
   document.getElementById('main').appendChild(box);
   // auto-fit: Arabic first (priority), then translation
-  const arSize = fitText(ar, spec.show.translation ? 440 : 720, [96, 90, 84, 78, 72, 66, 60, 56, 52, 48]);
-  if (tr) fitText(tr, 280, [50, 46, 42, 39, 36, 33, 30]);
+  const bold = spec.layout === 'bold';
+  const arMax = bold ? 560 : spec.show.translation ? 440 : 720;
+  const arSize = fitText(ar, arMax, [...(bold ? (seg.kind === 'basmala' ? [118, 108] : [210, 190, 172, 156, 142, 130, 118, 108]) : []), 96, 90, 84, 78, 72, 66, 60, 56, 52, 48]);
+  if (tr) fitText(tr, 280, [...(bold ? [60, 55] : []), 50, 46, 42, 39, 36, 33, 30]);
   box.style.visibility = 'hidden';
   box.style.opacity = 0;
-  const overflow = box.scrollHeight > 840 || ar.scrollHeight > (spec.show.translation ? 440 : 720);
+  const overflow = box.scrollHeight > (bold ? (seg.kind === 'basmala' ? 560 : 880) : 840) || ar.scrollHeight > arMax || ar.scrollWidth > box.clientWidth;
   return { seg, box, ar, spans, arSize, overflow };
 }
 
 function buildCard(c) {
-  const box = el('div', 'card' + (c.kind === 'story' ? ' story' : ''));
+  const box = el('div', 'card' + (c.kind === 'story' ? ' story' : '') + (c.place === 'top' ? ' top' : ''));
   if (c.label) box.appendChild(el('div', 'label', c.label));
   const body = el('div', 'body', c.phrases ? null : c.body);
   // narrated cards: one span per spoken phrase, lit while it is being said
@@ -385,7 +389,7 @@ function buildCard(c) {
   box.appendChild(body);
   if (c.sub) box.appendChild(el('div', 'sub', c.sub));
   document.getElementById('main').appendChild(box);
-  fitText(body, 460, [64, 58, 54, 50, 46, 42]);
+  fitText(body, c.place === 'top' ? 300 : 460, [...(c.place === 'top' ? [92, 84, 76] : []), 64, 58, 54, 50, 46, 42]);
   const height = box.lastElementChild.getBoundingClientRect().bottom - box.firstElementChild.getBoundingClientRect().top;
   box.style.opacity = 0;
   return { c, box, spans, overflow: height > 640 || box.scrollWidth > box.clientWidth };
@@ -404,7 +408,8 @@ async function init(s) {
     scenes.push({ ...state, from: list[i].from, to: i + 1 < list.length ? list[i + 1].from + CROSSFADE : spec.durationMs });
   }
   if (scenes.length > 1) { fadeCanvas = document.createElement('canvas'); fadeCanvas.width = W; fadeCanvas.height = H; }
-  document.body.classList.toggle('story-reel', !!spec.scenes);
+  document.body.classList.toggle('story-reel', !!spec.scenes && spec.layout !== 'bold');
+  document.body.classList.toggle('bold', spec.layout === 'bold');
   if (spec.scenes) motes = Array.from({ length: 34 }, () => ({ x: rnd() * W, y: rnd() * H, r: 1.2 + rnd() * 3.2, vx: 4 + rnd() * 12, vy: -(3 + rnd() * 9), ph: rnd() * 6.28, a: 0.05 + rnd() * 0.16 }));
   await document.fonts.ready;
   await Promise.all([
@@ -565,6 +570,13 @@ function render(t) {
           else if (local >= wt.startMs) cls += ' now';
         } else if (local >= ve.seg.endMs) cls += ' past';
         if (s.className !== cls) s.className = cls;
+        if (spec.layout === 'bold' && wt) {
+          // the light passes from word to word: half lit as the reciter begins the word, settling to white after it
+          const on = clamp((local - wt.startMs + 80) / 120, 0, 1), off = clamp((local - wt.endMs) / 260, 0, 1);
+          const g = on * (1 - off), a = lerp(0.62, 1, on);
+          s.style.color = `rgba(255,${Math.round(lerp(250, 208, g))},${Math.round(lerp(240, 104, g))},${a.toFixed(3)})`;
+          s.style.textShadow = `0 0 ${Math.round(34 * g)}px rgba(255,196,84,${(0.8 * g).toFixed(3)}), 0 3px 5px rgba(0,0,0,.7), 0 0 46px rgba(0,0,0,.6)`;
+        }
       });
     }
   }

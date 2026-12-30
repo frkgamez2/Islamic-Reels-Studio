@@ -1,0 +1,397 @@
+{
+ "format": "motivation",
+ "name": "The Mountain Doesn't Move (live action)",
+ "narrator": {
+  "design": "A deep, calm, powerful man's voice in his thirties, speaking closely and sincerely to one friend who is struggling. Starts almost whispering, builds conviction, ends quiet and certain. Natural, human, with real pauses. Not a trailer announcer.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "Mountain_Voices"
+  }
+ ],
+ "plates": {
+  "bowed-man": "bowed-man",
+  "climber": "climber",
+  "dark-bed": "dark-bed",
+  "desert-dusk": "desert-dusk",
+  "footprints": "footprints",
+  "man-alone-window": "man-alone-window",
+  "mosque-sunbeam": "mosque-sunbeam",
+  "prayer-window": "prayer-window",
+  "quran-stand": "quran-stand",
+  "screen-sun": "screen-sun",
+  "stone-peak": "stone-peak",
+  "sunrise-mountains": "sunrise-mountains",
+  "teal-mosque": "teal-mosque",
+  "two-hands": "two-hands",
+  "walkers": "walkers"
+ },
+ "parts": [
+  {
+   "text": "Get up.",
+   "gap": 0.7,
+   "stress": [
+    "up"
+   ],
+   "shots": [
+    {
+     "plate": "dark-bed",
+     "grade": "grief",
+     "from": [
+      0.55,
+      0.5,
+      1.5
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "exposure": 2.0
+    }
+   ]
+  },
+  {
+   "text": "The world is still asleep, and you were given another morning.",
+   "gap": 0.25,
+   "stress": [
+    "you",
+    "morning"
+   ],
+   "shots": [
+    {
+     "plate": "teal-mosque",
+     "grade": "night",
+     "from": [
+      0.45,
+      0.45,
+      1.05
+     ],
+     "to": [
+      0.45,
+      0.42,
+      1.2
+     ],
+     "exposure": 1.05
+    },
+    {
+     "at": "you",
+     "plate": "sunrise-mountains",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.02
+     ],
+     "to": [
+      0.55,
+      0.47,
+      1.15
+     ],
+     "exposure": [
+      0.6,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Not everyone was.",
+   "gap": 0.4,
+   "stress": [
+    "not"
+   ],
+   "shots": [
+    {
+     "plate": "desert-dusk",
+     "grade": "grief",
+     "from": [
+      0.45,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.45,
+      0.5,
+      1.18
+     ],
+     "exposure": 1.1
+    }
+   ]
+  },
+  {
+   "text": "You said you'd change when life got easier.",
+   "gap": 0.25,
+   "stress": [
+    "easier"
+   ],
+   "shots": [
+    {
+     "plate": "man-alone-window",
+     "grade": "grief",
+     "from": [
+      0.5,
+      0.53,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.53,
+      1.15
+     ],
+     "exposure": 1.7
+    }
+   ]
+  },
+  {
+   "text": "It didn't get easier.",
+   "gap": 0.45,
+   "stress": [
+    "didn't"
+   ],
+   "shots": [
+    {
+     "plate": "bowed-man",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.52,
+      1.5
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.25
+     ],
+     "exposure": 1.05
+    }
+   ]
+  },
+  {
+   "text": "So change now.",
+   "gap": 0.3,
+   "stress": [
+    "now"
+   ],
+   "shots": [
+    {
+     "plate": "screen-sun",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.42,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.45,
+      1.05
+     ],
+     "exposure": [
+      0.55,
+      0.95
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One prayer, on time.",
+   "gap": 0.2,
+   "stress": [
+    "prayer"
+   ],
+   "shots": [
+    {
+     "plate": "prayer-window",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "exposure": 1.35,
+     "dust": 0.4
+    }
+   ]
+  },
+  {
+   "text": "One page.",
+   "gap": 0.2,
+   "stress": [
+    "page"
+   ],
+   "shots": [
+    {
+     "plate": "quran-stand",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.45,
+      1.15
+     ],
+     "to": [
+      0.5,
+      0.45,
+      1.3
+     ],
+     "exposure": 1.2,
+     "dust": 0.4
+    }
+   ]
+  },
+  {
+   "text": "One apology you've been avoiding.",
+   "gap": 0.3,
+   "stress": [
+    "apology"
+   ],
+   "shots": [
+    {
+     "plate": "two-hands",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.45,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.45,
+      1.3
+     ],
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Small steps.",
+   "gap": 0.15,
+   "stress": [
+    "small"
+   ],
+   "shots": [
+    {
+     "plate": "footprints",
+     "grade": "gold",
+     "from": [
+      0.55,
+      0.62,
+      1.35
+     ],
+     "to": [
+      0.55,
+      0.5,
+      1.15
+     ],
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Every single day.",
+   "gap": 0.35,
+   "stress": [
+    "every"
+   ],
+   "shots": [
+    {
+     "plate": "walkers",
+     "grade": "dawn",
+     "from": [
+      0.5,
+      0.66,
+      1.2
+     ],
+     "to": [
+      0.5,
+      0.62,
+      1.4
+     ],
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The mountain doesn't move.",
+   "gap": 0.3,
+   "stress": [
+    "mountain"
+   ],
+   "shots": [
+    {
+     "plate": "stone-peak",
+     "grade": "grief",
+     "from": [
+      0.5,
+      0.42,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.4,
+      1.2
+     ],
+     "exposure": 0.8
+    }
+   ]
+  },
+  {
+   "text": "You do.",
+   "gap": 0.5,
+   "stress": [
+    "you",
+    "do"
+   ],
+   "shots": [
+    {
+     "plate": "climber",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.5,
+      1.55
+     ],
+     "to": [
+      0.48,
+      0.48,
+      1.2
+     ],
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "card": "Start with *Fajr.*",
+   "seconds": 3.0,
+   "shots": [
+    {
+     "plate": "mosque-sunbeam",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "to": [
+      0.5,
+      0.48,
+      1.03
+     ],
+     "exposure": [
+      0.8,
+      1.0
+     ],
+     "dust": 0.6
+    }
+   ]
+  }
+ ],
+ "edition": "en.yusufali"
+}

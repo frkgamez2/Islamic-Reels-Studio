@@ -1,0 +1,92 @@
+{
+ "format": "reminder",
+ "name": "You will not be there to answer",
+ "reference": "DeMPcO2OiXh",
+ "tail": 0.6,
+ "sheet": 2,
+ "music": [
+  {
+   "track": "Long_Echo_Voices"
+  }
+ ],
+ "parts": [
+  {
+   "text": "One day your phone will ring, and *you will not be there to answer.*",
+   "cls": "paper",
+   "seconds": 6.4,
+   "step": 0.17,
+   "shots": [
+    {
+     "plate": "foggy-bridge",
+     "from": [
+      0.5,
+      0.62,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.62,
+      1.3
+     ],
+     "exposure": 0.95,
+     "grade": "mono"
+    }
+   ]
+  },
+  {
+   "hadith": {
+    "id": "nawawi_40",
+    "arabic": "كُنْ فِي الدُّنْيَا كَأَنَّك غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+    "english": "Be in this world as though you were a stranger or a wayfarer.",
+    "reference": "Sahih al-Bukhari 6416 · Nawawi 40"
+   },
+   "cls": "paper",
+   "seconds": 7.0,
+   "shots": [
+    {
+     "plate": "foggy-bridge",
+     "from": [
+      0.5,
+      0.62,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.62,
+      1.3
+     ],
+     "exposure": 0.95,
+     "grade": "mono"
+    }
+   ]
+  },
+  {
+   "text": "Travel *light.*",
+   "cls": "hold up ink",
+   "seconds": 5.4,
+   "step": 0.4,
+   "after": 0.9,
+   "shots": [
+    {
+     "plate": "foggy-bridge",
+     "from": [
+      0.5,
+      0.62,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.55,
+      1.03
+     ],
+     "grade": "mono",
+     "exposure": 0.95,
+     "melt": 0
+    }
+   ]
+  }
+ ],
+ "plates": {
+  "foggy-bridge": "foggy-bridge"
+ }
+}

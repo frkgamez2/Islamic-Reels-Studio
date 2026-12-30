@@ -1,0 +1,527 @@
+{
+ "format": "story",
+ "name": "The stranger who asked about the Last Day",
+ "openNow": true,
+ "kind": "history",
+ "sources": [
+  "Sahih Muslim 8"
+ ],
+ "tail": 1.2,
+ "sound": {
+  "underSpeechDb": -3,
+  "inGapsDb": 3
+ },
+ "narrator": {
+  "design": "A mature, deep, warm storyteller in his forties telling a true story at night to people sitting close by. Quiet and gripping from the first word, natural conversational pace, building suspense, real awe, then slow and personal at the end. Clear diction. Human and real. Not an announcer.",
+  "take": "A stranger walked in, and nobody knew him. Umar was there. This is what he saw. One day, we were sitting with the Messenger of Allah, may Allah's peace and blessings be upon him, when there appeared before us a man dressed in extremely white clothes and had very black hair. No traces of travel were visible on him, and none of us knew him. He asked about Islam. He asked about faith. And then, he asked about the end. He said: Tell me about the Hour. The Prophet, peace be upon him, said, The one questioned about it knows no more than the questioner. He said: Then, tell me about its signs. The Prophet, peace be upon him, said, you will see the barefoot, naked, and destitute herdsmen competing in constructing lofty buildings. Then, he departed. The Prophet, peace be upon him, said, O Umar, do you know who the questioner was? He was Jibreel, Gabriel. He came to teach you your religion. That was more than fourteen hundred years ago. Now, look up.",
+  "seed": 7,
+  "pause": 0.5
+ },
+ "titles": [
+  {
+   "part": 0,
+   "text": "Signs of the Hour · Part 1 of 3",
+   "seconds": 300
+  },
+  {
+   "part": 0,
+   "cls": "hook",
+   "text": "The stranger who asked about the Last Day",
+   "seconds": 4.2
+  }
+ ],
+ "plates": {
+  "c-storm": "c-storm",
+  "cloud-rays": "cloud-rays",
+  "desert-dusk": "desert-dusk",
+  "dune-shadows": "dune-shadows",
+  "footprints": "footprints",
+  "j-burj": "j-burj",
+  "j-caravan": "j-caravan",
+  "j-cranes": "j-cranes",
+  "j-dusk": "j-dusk",
+  "j-lantern": "j-lantern",
+  "j-sands": "j-sands",
+  "j-sheep": "j-sheep",
+  "light-in-desert": "light-in-desert",
+  "lone-traveller": "lone-traveller",
+  "man-in-sun": "man-in-sun",
+  "milky-way": "milky-way",
+  "mosque-golden-floor": "mosque-golden-floor",
+  "quran-stand": "quran-stand",
+  "stars": "stars"
+ },
+ "design": [],
+ "parts": [
+  {
+   "text": "A stranger walked in, and nobody knew him. Umar was there. This is what he saw.",
+   "gap": 0.4,
+   "shots": [
+    {
+     "plate": "j-caravan",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "One day, we were sitting with the Messenger of Allah (may Allah's peace and blessings be upon him) when there appeared before us a man dressed in extremely white clothes and had very black hair.",
+   "gap": 0.35,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ، شَدِيدُ سَوَادِ الشَّعَرِ",
+    "english": "One day, we were sitting with the Messenger of Allah (may Allah's peace and blessings be upon him) when there appeared before us a man dressed in extremely white clothes and had very black hair.",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "mosque-golden-floor",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 0.6
+    },
+    {
+     "plate": "man-in-sun",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.62,
+     "melt": 0.6,
+     "at": "appeared"
+    },
+    {
+     "plate": "desert-dusk",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6,
+     "at": "hair"
+    }
+   ]
+  },
+  {
+   "text": "No traces of travel were visible on him, and none of us knew him.",
+   "gap": 0.35,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "لَا يُرَى عَلَيْهِ أَثَرُ السَّفَرِ، وَلَا يَعْرِفُهُ مِنَّا أَحَدٌ",
+    "english": "No traces of travel were visible on him, and none of us knew him.",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "footprints",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.62,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "He asked about Islam. He asked about faith. And then, he asked about the end.",
+   "gap": 0.45,
+   "shots": [
+    {
+     "plate": "light-in-desert",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-lantern",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.95,
+     "melt": 0.6,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "text": "He said: \"Tell me about the Hour.\"",
+   "gap": 0.35,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "فَأَخْبِرْنِي عَنِ السَّاعَةِ",
+    "english": "He said: \"Tell me about the Hour.\"",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "c-storm",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.0,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "The Prophet, peace be upon him, said, The one questioned about it knows no more than the questioner.",
+   "gap": 0.35,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "مَا الْمَسْؤُولُ عَنْهَا بِأَعْلَمَ مِنَ السَّائِلِ",
+    "english": "The one questioned about it knows no more than the questioner.",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "milky-way",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "He said: \"Then, tell me about its signs.\"",
+   "gap": 0.35,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "فَأَخْبِرْنِي عَنْ أَمَارَتِهَا",
+    "english": "He said: \"Then, tell me about its signs.\"",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "j-sands",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.9,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "The Prophet, peace be upon him, said, you will see the barefoot, naked, and destitute herdsmen competing in constructing lofty buildings.",
+   "gap": 0.6,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "وَأَنْ تَرَى الْحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ الشَّاءِ يَتَطَاوَلُونَ فِي الْبُنْيَانِ",
+    "english": "you will see the barefoot, naked, and destitute herdsmen competing in constructing lofty buildings.",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "dune-shadows",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-sheep",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 0.75,
+     "melt": 0.6,
+     "at": "barefoot"
+    },
+    {
+     "plate": "j-cranes",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "melt": 0.6,
+     "at": "competing"
+    },
+    {
+     "plate": "j-burj",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.95,
+     "melt": 0.6,
+     "at": "lofty"
+    }
+   ]
+  },
+  {
+   "text": "Then, he departed.",
+   "gap": 0.35,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "ثُمَّ انْطَلَقَ",
+    "english": "Then, he departed.",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "lone-traveller",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.68,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "The Prophet, peace be upon him, said, O 'Umar, do you know who the questioner was?",
+   "gap": 0.6,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "يَا عُمَرُ، أَتَدْرِي مَنِ السَّائِلُ؟",
+    "english": "O 'Umar, do you know who the questioner was?",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "stars",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "He was Jibrīl (Gabriel). He came to teach you your religion.",
+   "gap": 0.6,
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4563",
+    "arabic": "فَإِنَّهُ جِبْرِيلُ، أَتَاكُمْ يُعَلِّمُكُمْ دِينَكُمْ",
+    "english": "He was Jibrīl (Gabriel). He came to teach you your religion.",
+    "reference": "Sahih Muslim 8 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "cloud-rays",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 0.85,
+     "melt": 0.6
+    },
+    {
+     "plate": "quran-stand",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6,
+     "at": "teach"
+    }
+   ]
+  },
+  {
+   "text": "That was more than fourteen hundred years ago. Now, look up.",
+   "gap": 0.6,
+   "shots": [
+    {
+     "plate": "j-dusk",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.95,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-burj",
+     "from": [
+      0.5,
+      0.5,
+      1.25
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.6,
+     "clipFrom": 3.2,
+     "at": "now"
+    }
+   ],
+   "last": true
+  }
+ ]
+}

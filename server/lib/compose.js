@@ -82,10 +82,10 @@ async function storyAudio({ cards, segments, durationMs }, { speech, bedKind, cu
 }
 
 /** The renderer's description of one background. */
-function backdrop(style, asset, yawCenter) {
+function backdrop(style, asset, yawCenter, pitch) {
   if (style.kind === 'illustrated') return { kind: 'illustrated', palette: style.palette, effects: style.effects, grade: style.grade };
   return { kind: 'panorama', band: `/media/${asset.local_path}`, soft: `/media/${asset.meta.soft}`, width: asset.meta.width, bandHeight: asset.meta.bandHeight,
-    bandY0: asset.meta.bandY0, fullHeight: asset.meta.fullHeight, cam: { ...style.cam, yawCenter: yawCenter ?? style.cam.yawCenter ?? 0 },
+    bandY0: asset.meta.bandY0, fullHeight: asset.meta.fullHeight, cam: { ...style.cam, yawCenter: yawCenter ?? style.cam.yawCenter ?? 0, pitch: pitch ?? style.cam.pitch },
     effects: style.effects, grade: style.grade, raysX: style.raysX };
 }
 
@@ -123,10 +123,13 @@ export async function compose(project) {
   } else if (fmt.recitation) {
     const source = getSource(spec.quran.sourceId);
     const reciter = source.reciter_id ? getReciter(source.reciter_id) : null;
-    const leadInMs = hook ? Math.max(3800, readMs(hook.text, 170)) : 1400;
+    // an opening line may sit above the Basmala: the recitation then starts at once, with nothing but its own voice
+    const hookOverBasmala = hook?.with === 'basmala';
+    const leadInMs = hookOverBasmala ? 350 : hook ? Math.max(3800, readMs(hook.text, 170)) : 1400;
     const tailMs = reflection ? Math.max(5200, readMs(reflection.text, 160) + 1200) : 2200;
     const manifest = await buildPassageAudio({ sourceId: source.id, surah: surah.number, from: spec.quran.from, to: spec.quran.to,
-      includeBasmala: spec.quran.includeBasmala !== false, leadInMs, tailMs });
+      includeBasmala: spec.quran.includeBasmala !== false, leadInMs, tailMs, continuous: spec.quran.continuous === true });
+    if (hookOverBasmala && !manifest.withBasmala) throw new Error('The opening line needs the Basmala, which is not timed for this recording. Use a normal opening line.');
     audioFile = manifest.audioFile;
     durationMs = manifest.durationMs;
     const basmala = manifest.withBasmala ? getBasmala({ translation, transliteration: opts.transliteration }) : null;
@@ -157,18 +160,32 @@ export async function compose(project) {
     }
     sync.wordLevel = wordsReady;
     sync.audioChecks = manifest.checks;
+    const tone = !!manifest.voice?.synthetic;
+    const named = !!reciter && source.rights.publishable && !tone;
+    sync.voice = manifest.voice;
     header = { surahAr: surah.name_ar, meta: `${surah.name_en} · ${surah.number}:${spec.quran.from}${spec.quran.to > spec.quran.from ? '–' + spec.quran.to : ''}`,
-      reciter: reciter ? `Recited by ${reciter.name}` : null, showFrom: hook ? leadInMs - 600 : 300 };
+      // the reciter is named only on a real recording whose rights are recorded; anything else is marked, never credited
+      reciter: tone ? 'TEST TONE — NOT A RECITATION' : named ? `Recited by ${reciter.name}` : 'Private preview · recitation permission pending', showFrom: hookOverBasmala ? segments[1].startMs - 300 : hook ? leadInMs - 600 : 300 };
     const sourceName = { everyayah: 'EveryAyah.com', mp3quran: 'mp3quran.net' }[source.provider] ?? source.title;
-    attribution = { reciter: reciter?.name ?? null, reciterId: reciter?.id ?? null, source: sourceName, sourceUrl: source.url, sourceId: source.id };
-    footer = [`Translation: ${edition?.name ?? translation}`, `Recitation: ${reciter?.name ?? 'Unknown'} · Source: ${attribution.source}`];
+    attribution = { reciter: named ? reciter.name : null, reciterId: reciter?.id ?? null, source: sourceName, sourceUrl: source.url, sourceId: source.id };
+    footer = [`Translation: ${edition?.name ?? translation}`, tone ? 'Test tone: not Quran recitation' : named ? `Recitation: ${reciter.name} · Source: ${attribution.source}` : `Recording: ${attribution.source} · private preview`];
     // CC BY 4.0 requires credit wherever the imported word timings are used
     if (sync.wordLevel && segments.some((sg) => sg.wordTimings) && source.provider === 'mp3quran') {
-      footer.push(VOLTARO.credit);
+      footer.push(VOLTARO.credit.replace(/, on .*/, '')); // the line above names the recording's source; a wrapped fifth line would sit under the Reels overlay
       attribution.wordTimings = VOLTARO.credit;
     }
     // the hook is on screen within ~0.15 s so the first 1–3 seconds stop the scroll
-    if (hook) cards.push({ kind: 'hook', label: hook.label ?? null, body: hook.text, sub: hook.sub ?? null, showFrom: 120, fadeInMs: 280, showTo: leadInMs - 350 });
+    if (hook) cards.push({ kind: 'hook', label: hook.label ?? null, body: hook.text, sub: hook.sub ?? null, showFrom: hookOverBasmala ? 0 : 120, fadeInMs: hookOverBasmala ? 0 : 280,
+      ...(hookOverBasmala ? { place: 'top', showTo: segments[1].startMs - 280 } : { showTo: leadInMs - 350 }) });
+    if (spec.scenes?.length) {
+      // backgrounds that follow the meaning of the verses: each named scene starts as its ayah begins
+      looks = [];
+      for (const s of spec.scenes) {
+        const seg = segments.find((x) => (s.at === 'basmala' ? x.kind === 'basmala' : x.kind === 'ayah' && x.ref.ayah === s.at));
+        if (!seg) throw new Error(`No ayah ${s.at} in this passage for its background.`);
+        looks.push({ ...(await ensureStyleAssets(s.style)), yawCenter: s.yawCenter, pitch: s.pitch, grade: s.grade, from: looks.length ? Math.max(0, seg.startMs - 500) : 0 });
+      }
+    }
     if (reflection) {
       const lastEnd = manifest.segments[manifest.segments.length - 1].endMs;
       cards.push({ kind: 'reflection', label: reflection.label ?? 'Reflection', body: reflection.text, sub: reflection.sub ?? null, showFrom: lastEnd + 900, showTo: durationMs - 250 });
@@ -203,12 +220,14 @@ export async function compose(project) {
 
   const titles = (kind) => [...new Set(looks.filter((l) => (l.style.kind === 'illustrated') === kind).map((l) => l.asset.title))].join(', ');
   if (titles(true)) footer.push(`Visual: original illustration (${titles(true)})`);
-  if (titles(false)) footer.push(`Visual: ${titles(false)} — Poly Haven (CC0)`);
+  if (titles(false)) footer.push(spec.layout === 'bold' ? 'Photographs: Poly Haven (CC0)' : `Visual: ${titles(false)} — Poly Haven (CC0)`);
   if (spec.footerExtra) footer.push(spec.footerExtra);
 
   const sceneSpec = {
     durationMs,
-    fadeInMs: hook || story ? 300 : 900,
+    fadeInMs: hook?.with === 'basmala' ? 0 : hook || story ? 300 : 900, // the opening line is on the very first frame: feeds show it as the still
+    ...(fmt.recitation && spec.layout === 'bold' ? { layout: 'bold' } : {}),
+    ...(!story && looks.length > 1 ? { scenes: looks.map((l) => ({ from: l.from, bg: { ...backdrop(l.style, l.asset, l.yawCenter, l.pitch), ...(l.grade ? { grade: l.grade } : {}) } })) } : {}),
     ...(story ? { dots: false, targetLufs: speech ? -14 : -24, scenes: looks.map((l) => ({ from: l.from, bg: backdrop(l.style, l.asset) })) } : {}),
     seed: parseInt(createHash('md5').update(project.id).digest('hex').slice(0, 8), 16),
     bg: backdrop(style, asset, spec.yawCenter),

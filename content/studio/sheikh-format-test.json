@@ -1,0 +1,17 @@
+{
+ "format": "sheikh",
+ "name": "Sheikh Clips: format test (no Sheikh)",
+ "title": "Format test · no Sheikh speaking",
+ "titleSeconds": 60,
+ "recording": {
+  "file": "../../storage/cache/studio/format-test.wav", "speaker": "No speaker: AI test voice", "source": "Neutral test text", "voice": "ai", "test": true,
+  "rights": { "status": "authorised", "evidence": "The studio's own test recording. It contains no religious teaching." }
+ },
+ "plate": { "name": "Speaker's name goes here", "source": "Talk title · source · with permission" },
+ "music": [{ "track": "Nostalgic_Piano", "from": 0 }],
+ "parts": [{ "text": "", "recorded": true, "shots": [
+  { "world": "lake", "time": "dawn", "cam": { "from": [0.4, 1.4, 22], "to": [-0.3, 1.7, 19], "look": [-5, 7, -46], "fov": 40 } },
+  { "at": 0.36, "world": "desert", "time": "dusk", "cam": { "from": [-10, 4, 17], "to": [-8, 3.6, 15], "look": [3, 3.6, -22], "fov": 44 }, "set": { "lamp": 0 } },
+  { "at": 0.7, "world": "court", "time": "dawn", "cam": { "from": [0, 1.9, 15], "to": [0, 2.1, 13], "look": [0, 7.5, -28], "fov": 50 } }
+ ] }]
+}

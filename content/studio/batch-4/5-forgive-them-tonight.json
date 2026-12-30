@@ -1,0 +1,152 @@
+{
+ "format": "reminder",
+ "plates": {
+  "rock-waves": "rock-waves",
+  "rain-train": "rain-train",
+  "fog-man": "fog-man",
+  "gold-water": "gold-water",
+  "walking-away": "walking-away"
+ },
+ "openNow": true,
+ "sound": {
+  "underSpeechDb": -7,
+  "inGapsDb": -4,
+  "musicOnlyDb": 0
+ },
+ "name": "Forgive them tonight",
+ "structure": "Format 2",
+ "tail": 0.8,
+ "music": [
+  {
+   "track": "Forgive_Voices",
+   "from": 0.9
+  }
+ ],
+ "references": [
+  "https://www.instagram.com/reel/DhIi4wKihll/",
+  "https://www.instagram.com/reel/DgFqkpnMUaW/",
+  "https://www.instagram.com/reel/DfNlJTZyUaX/"
+ ],
+ "parts": [
+  {
+   "text": "Forgive them *tonight.*",
+   "seconds": 4.2,
+   "cls": "grand",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "rock-waves",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.62
+    }
+   ]
+  },
+  {
+   "text": "Not because they said sorry.",
+   "seconds": 4.3,
+   "cls": "grand",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "rain-train",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Not because it didn’t hurt.",
+   "seconds": 4.3,
+   "cls": "grand up",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "fog-man",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.55
+    }
+   ]
+  },
+  {
+   "text": "Because tomorrow you will ask Allah to *forgive you.*",
+   "seconds": 6.2,
+   "cls": "grand",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "gold-water",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  },
+  {
+   "text": "",
+   "seconds": 3.4,
+   "cls": "grand",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "walking-away",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.8
+    }
+   ]
+  }
+ ]
+}

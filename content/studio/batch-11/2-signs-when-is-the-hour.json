@@ -1,0 +1,494 @@
+{
+ "format": "story",
+ "name": "When is the Last Day?",
+ "openNow": true,
+ "kind": "history",
+ "sources": [
+  "Sahih al-Bukhari 3688",
+  "Sahih al-Bukhari 5231",
+  "Sahih al-Bukhari 7115",
+  "Musnad Ahmad 10943"
+ ],
+ "tail": 1.2,
+ "captionWords": 8,
+ "captionChars": 38,
+ "sound": {
+  "underSpeechDb": -3,
+  "inGapsDb": 3
+ },
+ "narrator": {
+  "voice": "Voice 2 gentle, approved by the owner on 30 December 2026",
+  "take": "A man came to Prophet Muhammad, peace be upon him, with one question. When is the Hour? Before the answer, listen to the signs. Prophet Muhammad, peace be upon him, said, Among the portents of the Hour is that knowledge will be taken away, ignorance will prevail. Prophet Muhammad, peace be upon him, said, The Hour will not be established until the time is shortened, so a year will be like a month, a month like a week, a week like a day, a day like an hour. Prophet Muhammad, peace be upon him, said, The Hour will not be established until a man would pass by the grave of another man and say: I wish I were in his place. So when is it? The man was not given a date. He was given a question. What have you prepared for it? He said: Nothing, except that I love Allah and His Messenger. Prophet Muhammad, peace be upon him, said, You will be with whom you love. And you? What have you prepared?",
+  "file": "storage/narration/signs-part-2.voice2-natural.wav",
+  "flow": true,
+  "gentle": true,
+  "pause": 1.0
+ },
+ "titles": [
+  {
+   "part": 0,
+   "text": "Signs of the Hour · Part 2 of 3",
+   "seconds": 300
+  },
+  {
+   "part": 0,
+   "cls": "hook",
+   "text": "When is the Last Day?",
+   "seconds": 4.2
+  }
+ ],
+ "plates": {
+  "c-camel": "c-camel",
+  "dark-waves": "dark-waves",
+  "desert-dusk": "desert-dusk",
+  "j-book": "j-book",
+  "j-dial": "j-dial",
+  "k-cracked": "k-cracked",
+  "kb-top-long": "kb-top-long",
+  "lantern-day": "lantern-day",
+  "light-in-desert": "light-in-desert",
+  "m-phone": "m-phone",
+  "minaret-night": "minaret-night",
+  "moon-sea": "moon-sea",
+  "mosque-golden-floor": "mosque-golden-floor",
+  "night-traffic": "night-traffic",
+  "open-door": "open-door",
+  "rain-street": "rain-street",
+  "snow-road": "snow-road",
+  "stars": "stars",
+  "sujood": "sujood"
+ },
+ "design": [],
+ "parts": [
+  {
+   "text": "A man came to Prophet Muhammad, peace be upon him, with one question.",
+   "shots": [
+    {
+     "plate": "c-camel",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.95,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "\"When is the Hour?\"",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_3087",
+    "arabic": "مَتَى السَّاعَةُ؟",
+    "english": "\"When is the Hour?\"",
+    "reference": "Bukhari 3688, Muslim 2639 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "moon-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.15,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Before the answer, listen to the signs.",
+   "shots": [
+    {
+     "plate": "lantern-day",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Prophet Muhammad, peace be upon him, said, Among the portents of the Hour is that knowledge will be taken away, ignorance will prevail,",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65021",
+    "arabic": "إِنَّ مِنْ أَشْرَاطِ السَّاعَةِ أَنْ يُرْفَعَ العِلْمُ، وَيَكْثُرَ الجَهْلُ",
+    "english": "Among the portents of the Hour is that knowledge will be taken away, ignorance will prevail,",
+    "reference": "Bukhari 5231, Muslim 2671 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "minaret-night",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-book",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.6,
+     "at": "knowledge"
+    },
+    {
+     "plate": "m-phone",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.85,
+     "melt": 0.6,
+     "at": "ignorance"
+    }
+   ]
+  },
+  {
+   "text": "Prophet Muhammad, peace be upon him, said, The Hour will not be established until the time is shortened,",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65027",
+    "arabic": "لَا تَقُومُ السَّاعَةُ حَتَّى يَتَقَارَبَ الزَّمَانُ",
+    "english": "The Hour will not be established until the time is shortened,",
+    "reference": "Musnad Ahmad 10943 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "stars",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-dial",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6,
+     "melt": 0.6,
+     "at": "shortened"
+    }
+   ]
+  },
+  {
+   "text": "so a year will be like a month, a month like a week, a week like a day, a day like an hour,",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65027",
+    "arabic": "فَتَكُونَ السَّنَةُ كَالشَّهْرِ، وَيَكُونَ الشَّهْرُ كَالْجُمُعَةِ، وَتَكُونَ الْجُمُعَةُ كَالْيَوْمِ، وَيَكُونَ الْيَوْمُ كَالسَّاعَةِ",
+    "english": "so a year will be like a month, a month like a week, a week like a day, a day like an hour,",
+    "reference": "Musnad Ahmad 10943 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "night-traffic",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.85,
+     "melt": 0.6
+    },
+    {
+     "plate": "rain-street",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.95,
+     "melt": 0.6,
+     "at": "week"
+    }
+   ]
+  },
+  {
+   "text": "Prophet Muhammad, peace be upon him, said, The Hour will not be established until a man would pass by the grave of another man and say: 'I wish I were in his place.'",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65022",
+    "arabic": "لاَ تَقُومُ السَّاعَةُ حَتَّى يَمُرَّ الرَّجُلُ بِقَبْرِ الرَّجُلِ فَيَقُولُ: يَا لَيْتَنِي مَكَانَهُ",
+    "english": "The Hour will not be established until a man would pass by the grave of another man and say: 'I wish I were in his place.'",
+    "reference": "Bukhari 7115, Muslim 157 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "dark-waves",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "melt": 0.6
+    },
+    {
+     "plate": "k-cracked",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.8,
+     "melt": 0.6,
+     "at": "pass"
+    },
+    {
+     "plate": "snow-road",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.75,
+     "melt": 0.6,
+     "at": "wish"
+    }
+   ]
+  },
+  {
+   "text": "So when is it? The man was not given a date. He was given a question.",
+   "shots": [
+    {
+     "plate": "desert-dusk",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6
+    },
+    {
+     "plate": "light-in-desert",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.6,
+     "at": "date"
+    }
+   ]
+  },
+  {
+   "text": "What have you prepared for it?",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_3087",
+    "arabic": "وَمَاذَا أَعْدَدْتَ لَهَا",
+    "english": "What have you prepared for it?",
+    "reference": "Bukhari 3688, Muslim 2639 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "open-door",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "He said: \"Nothing, except that I love Allah and His Messenger",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_3087",
+    "arabic": "لاَ شَيْءَ، إِلَّا أَنِّي أُحِبُّ اللَّهَ وَرَسُولَهُ",
+    "english": "He said: \"Nothing, except that I love Allah and His Messenger",
+    "reference": "Bukhari 3688, Muslim 2639 · translation: HadeethEnc.com",
+    "told": true
+   },
+   "shots": [
+    {
+     "plate": "mosque-golden-floor",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.9,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Prophet Muhammad, peace be upon him, said, You will be with whom you love.",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_3087",
+    "arabic": "أَنْتَ مَعَ مَنْ أَحْبَبْتَ",
+    "english": "You will be with whom you love.",
+    "reference": "Bukhari 3688, Muslim 2639 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "kb-top-long",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 0.8,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "And you? What have you prepared?",
+   "shots": [
+    {
+     "plate": "sujood",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.6
+    }
+   ],
+   "last": true
+  }
+ ]
+}

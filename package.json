@@ -2,7 +2,7 @@
   "name": "islamic-reels-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "Islamic Reels Studio \u2014 verified Quran recitation reels, Islamic reminders and short-form production platform.",
+  "description": "Islamic Reels Studio — verified Quran recitation reels, Islamic reminders and short-form production platform.",
   "type": "module",
   "engines": {
     "node": ">=22.13"
@@ -32,7 +32,8 @@
     "@fontsource/inter": "^5.3.2",
     "@fontsource/noto-naskh-arabic": "^5.3.1",
     "fastify": "^5.12.9",
-    "playwright": "^1.63.0"
+    "playwright": "^1.63.0",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@faha1999/al-quran-database": "^2.2.0",

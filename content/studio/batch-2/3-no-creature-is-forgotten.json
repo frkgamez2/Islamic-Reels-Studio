@@ -1,0 +1,123 @@
+{
+ "format": "reminder",
+ "name": "No creature is forgotten",
+ "reference": "DfNlJTZyUaX",
+ "edition": "en.yusufali",
+ "tail": 0.6,
+ "music": [
+  {
+   "track": "Quote_Two_Voice"
+  },
+  {
+   "track": "Quote_Two_Voice",
+   "part": 3,
+   "from": 7.4
+  }
+ ],
+ "parts": [
+  {
+   "text": "Everyone walks past them.",
+   "cls": "plain up",
+   "seconds": 4.6,
+   "step": 0.12,
+   "shots": [
+    {
+     "plate": "street-cat",
+     "from": [
+      0.45,
+      0.55,
+      1.15
+     ],
+     "to": [
+      0.5,
+      0.55,
+      1.3
+     ],
+     "grade": "night",
+     "exposure": 1.25
+    }
+   ]
+  },
+  {
+   "text": "Allah does not *forget them.*",
+   "cls": "plain up",
+   "seconds": 5.0,
+   "step": 0.14,
+   "shots": [
+    {
+     "plate": "dog-at-bowl",
+     "from": [
+      0.6,
+      0.6,
+      1.7
+     ],
+     "to": [
+      0.55,
+      0.58,
+      1.3
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 11,
+    "from": 6,
+    "edition": "en.yusufali"
+   },
+   "seconds": 11,
+   "shots": [
+    {
+     "plate": "amber-cat",
+     "from": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "night",
+     "exposure": 0.24,
+     "blur": 1.6,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "text": "Maybe today He feeds them *through you.*",
+   "cls": "plain up",
+   "seconds": 4.8,
+   "step": 0.14,
+   "shots": [
+    {
+     "plate": "mosque-cat",
+     "from": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "dawn",
+     "exposure": 0.68,
+     "melt": 1.2
+    }
+   ]
+  }
+ ],
+ "plates": {
+  "amber-cat": "amber-cat",
+  "dog-at-bowl": "dog-at-bowl",
+  "mosque-cat": "mosque-cat",
+  "street-cat": "street-cat"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "format": "reminder",
+ "name": "Your Lord has not left you",
+ "structure": "A",
+ "tail": 0.6,
+ "sound_bed": "none: Quran recitation has no music under it",
+ "plates": {
+  "rain-street": "rain-street",
+  "sun-on-clouds": "sun-on-clouds",
+  "full-moon": "full-moon",
+  "man-reflection": "man-reflection",
+  "gold-water": "gold-water",
+  "walking-away": "walking-away",
+  "moon-sea": "moon-sea"
+ },
+ "parts": [
+  {
+   "text": "For the nights you feel *left behind.*",
+   "cls": "hold",
+   "seconds": 3.4,
+   "step": 0.1,
+   "shots": [
+    {
+     "plate": "rain-street",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 93,
+    "from": 1,
+    "to": 2
+   },
+   "recitation": "minshawi-093",
+   "cls": "high",
+   "shots": [
+    {
+     "plate": "sun-on-clouds",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.48,
+      1.08
+     ],
+     "grade": "night",
+     "exposure": 0.45
+    },
+    {
+     "plate": "full-moon",
+     "from": [
+      0.5,
+      0.4,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.4,
+      1.1
+     ],
+     "at": 2.1,
+     "grade": "night",
+     "exposure": 0.55
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 93,
+    "from": 3,
+    "to": 3
+   },
+   "recitation": "minshawi-093",
+   "cls": "high deep",
+   "shots": [
+    {
+     "plate": "man-reflection",
+     "from": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "to": [
+      0.55,
+      0.55,
+      1.1
+     ],
+     "grade": "night",
+     "exposure": 0.5
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 93,
+    "from": 4,
+    "to": 4
+   },
+   "recitation": "minshawi-093",
+   "cls": "high",
+   "shots": [
+    {
+     "plate": "gold-water",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "grade": "night",
+     "exposure": 0.5
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 93,
+    "from": 5,
+    "to": 5
+   },
+   "recitation": "minshawi-093",
+   "cls": "high",
+   "shots": [
+    {
+     "plate": "walking-away",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 0.5
+    }
+   ]
+  },
+  {
+   "text": "If your heart feels far tonight, pray two quiet *rak‘ahs.*",
+   "cls": "hold",
+   "seconds": 4.6,
+   "step": 0.1,
+   "shots": [
+    {
+     "plate": "moon-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.45,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 0.95
+    }
+   ]
+  }
+ ]
+}

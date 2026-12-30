@@ -1,0 +1,53 @@
+{
+ "reel": "Reel 5 · The Cave",
+ "version": "nasheed review v1",
+ "note": "The finished reel is a layer of its own and is not changed; the nasheed steps back while somebody speaks. The 24 s cut is repeated on its own phrase (21.04 s).",
+ "seconds": 62.1,
+ "layers": [
+  {
+   "id": "film",
+   "type": "film",
+   "file": "storage/finished/Reel5_FINAL_The-Cave_add-nasheed.mp4",
+   "at": 0,
+   "seconds": 62.1,
+   "fadeIn": 0,
+   "fadeOut": 0
+  },
+  {
+   "id": "nasheed",
+   "type": "nasheed",
+   "track": "16-steady-motivation-24s",
+   "at": 0,
+   "seconds": 21.56,
+   "volumeDb": -0.7,
+   "duckDb": 4,
+   "fadeIn": 0.3,
+   "fadeOut": 0.2,
+   "from": 0
+  },
+  {
+   "id": "nasheed second time",
+   "type": "nasheed",
+   "track": "16-steady-motivation-24s",
+   "at": 21.36,
+   "seconds": 21.24,
+   "volumeDb": -0.7,
+   "duckDb": 4,
+   "fadeIn": 0.2,
+   "fadeOut": 0.2,
+   "from": 0.32
+  },
+  {
+   "id": "nasheed third time",
+   "type": "nasheed",
+   "track": "16-steady-motivation-24s",
+   "at": 42.4,
+   "seconds": 19.7,
+   "volumeDb": -0.7,
+   "duckDb": 4,
+   "fadeIn": 0.2,
+   "fadeOut": 1.4,
+   "from": 0.32
+  }
+ ]
+}

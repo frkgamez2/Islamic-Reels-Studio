@@ -1,0 +1,586 @@
+{
+ "format": "story",
+ "kind": "fiction",
+ "title": "An original story",
+ "titleSeconds": 3.6,
+ "name": "The Lamp at the Old Well (live action)",
+ "narrator": {
+  "design": "A warm, soft-spoken storyteller in his forties with a gentle, low, slightly textured voice, telling a bedtime tale by lamplight. Intimate and natural, with real wonder, quiet tension when the storm comes, and deep tenderness at the end. Unhurried, thoughtful pauses, clear diction. Never an announcer.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "Old_Well_Voices"
+  }
+ ],
+ "plates": {
+  "baker-hands": "baker-hands",
+  "boy-at-window": "boy-at-window",
+  "boy-silhouette": "boy-silhouette",
+  "dark-room": "dark-room",
+  "desert-dusk": "desert-dusk",
+  "father-and-child": "father-and-child",
+  "footprints": "footprints",
+  "lamp-merchant": "lamp-merchant",
+  "lantern-day": "lantern-day",
+  "lantern-moon": "lantern-moon",
+  "lantern-walker": "lantern-walker",
+  "light-in-desert": "light-in-desert",
+  "lone-traveller": "lone-traveller",
+  "man-in-sun": "man-in-sun",
+  "milky-way": "milky-way",
+  "oil-flame": "oil-flame",
+  "oil-lamp": "oil-lamp",
+  "souk-day": "souk-day",
+  "souk-evening": "souk-evening",
+  "stars": "stars",
+  "storm": "storm"
+ },
+ "parts": [
+  {
+   "text": "Every night, somebody lit the lamp at the old well. And nobody knew who.",
+   "gap": 0.3,
+   "stress": [
+    "nobody"
+   ],
+   "shots": [
+    {
+     "plate": "lantern-moon",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.52,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "exposure": 1.25
+    },
+    {
+     "at": "nobody",
+     "plate": "light-in-desert",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.55,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "exposure": 1.35
+    }
+   ]
+  },
+  {
+   "text": "Travellers could see it from miles away. It led them to water.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "milky-way",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.52,
+      1.2
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.02
+     ],
+     "exposure": 1.2
+    },
+    {
+     "at": "led",
+     "plate": "lantern-walker",
+     "grade": "night",
+     "from": [
+      0.42,
+      0.66,
+      1.25
+     ],
+     "to": [
+      0.42,
+      0.68,
+      1.5
+     ],
+     "exposure": 1.4
+    }
+   ]
+  },
+  {
+   "text": "In the market, everyone had a guess. The baker? The merchant? He just smiled, and didn't say no.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "souk-evening",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "exposure": 1.15,
+     "dust": 0.4
+    },
+    {
+     "at": "baker",
+     "plate": "baker-hands",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.42,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.42,
+      1.2
+     ],
+     "exposure": 1.1
+    },
+    {
+     "at": "merchant",
+     "plate": "lamp-merchant",
+     "grade": "gold",
+     "from": [
+      0.42,
+      0.2,
+      1.9
+     ],
+     "to": [
+      0.46,
+      0.22,
+      1.7
+     ],
+     "exposure": 1.1,
+     "dust": 0.3
+    }
+   ]
+  },
+  {
+   "text": "But after dark, a boy named Hamid carried his family's last cup of oil up the dune.",
+   "gap": 0.25,
+   "stress": [
+    "hamid",
+    "last"
+   ],
+   "shots": [
+    {
+     "plate": "oil-lamp",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.46,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.44,
+      1.3
+     ],
+     "exposure": 1.05
+    },
+    {
+     "at": "last",
+     "plate": "lantern-walker",
+     "grade": "night",
+     "from": [
+      0.38,
+      0.72,
+      1.8
+     ],
+     "to": [
+      0.38,
+      0.7,
+      1.5
+     ],
+     "exposure": 1.5
+    }
+   ]
+  },
+  {
+   "text": "His own home stayed dark.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "dark-room",
+     "grade": "grief",
+     "from": [
+      0.5,
+      0.45,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.42,
+      1.25
+     ],
+     "exposure": 1.5
+    }
+   ]
+  },
+  {
+   "text": "His mother asked him why. Because someone out there is thirsty, he said.",
+   "gap": 0.35,
+   "stress": [
+    "thirsty"
+   ],
+   "shots": [
+    {
+     "plate": "boy-at-window",
+     "grade": "gold",
+     "from": [
+      0.55,
+      0.5,
+      1.25
+     ],
+     "to": [
+      0.6,
+      0.5,
+      1.05
+     ],
+     "exposure": 1.35
+    },
+    {
+     "at": "Because",
+     "plate": "desert-dusk",
+     "grade": "gold",
+     "from": [
+      0.4,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.45,
+      0.5,
+      1.2
+     ],
+     "exposure": 1.05
+    }
+   ]
+  },
+  {
+   "text": "Then the winter storm came. The wind blew out every light in the desert.",
+   "gap": 0.25,
+   "stress": [
+    "every"
+   ],
+   "shots": [
+    {
+     "plate": "storm",
+     "grade": "grief",
+     "from": [
+      0.5,
+      0.5,
+      1.02
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "exposure": 1.2
+    },
+    {
+     "at": "blew",
+     "plate": "oil-flame",
+     "grade": "gold",
+     "from": [
+      0.55,
+      0.45,
+      1.1
+     ],
+     "to": [
+      0.55,
+      0.42,
+      1.3
+     ],
+     "exposure": [
+      1.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Hamid climbed anyway.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "footprints",
+     "grade": "night",
+     "from": [
+      0.55,
+      0.35,
+      1.5
+     ],
+     "to": [
+      0.58,
+      0.28,
+      1.75
+     ],
+     "exposure": 0.62
+    }
+   ]
+  },
+  {
+   "text": "He cupped the flame in both hands, and he waited until morning.",
+   "gap": 0.3,
+   "stress": [
+    "waited"
+   ],
+   "shots": [
+    {
+     "plate": "oil-flame",
+     "grade": "gold",
+     "from": [
+      0.55,
+      0.42,
+      1.6
+     ],
+     "to": [
+      0.55,
+      0.42,
+      1.35
+     ],
+     "exposure": 1.2
+    },
+    {
+     "at": "waited",
+     "plate": "stars",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.45,
+      1.15
+     ],
+     "exposure": [
+      1.2,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "At sunrise, one lost traveller stumbled out of the sand.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "lone-traveller",
+     "grade": "gold",
+     "from": [
+      0.6,
+      0.6,
+      1.9
+     ],
+     "to": [
+      0.62,
+      0.6,
+      1.4
+     ],
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "text": "He had followed a single light.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "light-in-desert",
+     "grade": "dawn",
+     "from": [
+      0.5,
+      0.5,
+      1.5
+     ],
+     "to": [
+      0.5,
+      0.56,
+      2.0
+     ],
+     "exposure": 1.5
+    }
+   ]
+  },
+  {
+   "text": "Hamid looked up.",
+   "gap": 0.3,
+   "shots": [
+    {
+     "plate": "boy-silhouette",
+     "grade": "gold",
+     "from": [
+      0.62,
+      0.6,
+      1.6
+     ],
+     "to": [
+      0.66,
+      0.6,
+      1.8
+     ],
+     "exposure": 0.9
+    }
+   ]
+  },
+  {
+   "text": "It was his father.",
+   "gap": 0.4,
+   "stress": [
+    "father"
+   ],
+   "shots": [
+    {
+     "plate": "man-in-sun",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.45,
+      1.1
+     ],
+     "to": [
+      0.52,
+      0.45,
+      1.35
+     ],
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "text": "He had been missing for two years.",
+   "gap": 0.4,
+   "shots": [
+    {
+     "plate": "father-and-child",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.55,
+      1.2
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.04
+     ],
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The boy never told the town who lit the lamp. He didn't need to.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "plate": "souk-day",
+     "grade": "dawn",
+     "from": [
+      0.5,
+      0.45,
+      1.05
+     ],
+     "to": [
+      0.45,
+      0.45,
+      1.2
+     ],
+     "exposure": 0.9,
+     "dust": 0.4
+    },
+    {
+     "at": "didn't",
+     "plate": "lantern-day",
+     "grade": "gold",
+     "from": [
+      0.42,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.42,
+      0.52,
+      1.25
+     ],
+     "exposure": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Allah knew.",
+   "gap": 0.7,
+   "stress": [
+    "allah",
+    "knew"
+   ],
+   "shots": [
+    {
+     "plate": "milky-way",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.45,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.42,
+      1.15
+     ],
+     "exposure": 1.25,
+     "clipFrom": 2
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 99,
+    "from": 7,
+    "edition": "en.yusufali"
+   },
+   "seconds": 6.8,
+   "last": true,
+   "shots": [
+    {
+     "plate": "stars",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.4,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.38,
+      1.18
+     ],
+     "exposure": 1,
+     "blur": 3,
+     "dim": 0.62,
+     "glow": 0,
+     "melt": 1.1
+    }
+   ]
+  }
+ ],
+ "edition": "en.yusufali"
+}

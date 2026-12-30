@@ -1,0 +1,306 @@
+{
+  "tracks": [
+    {
+      "id": "3d5e83a9-2612-4610-88d0-315d4191a8da",
+      "slug": "dua-mango-nazeer-nadir",
+      "title": "Dua Mango - Nazeer Nadir",
+      "title_original": null,
+      "artist": "Nazeer Nadir",
+      "artist_url": "http://nazeernadir.com/",
+      "description": null,
+      "instrumentation": "voice_only",
+      "duration_seconds": 325.83,
+      "is_loopable": false,
+      "loudness_lufs": -14.2,
+      "lyrics_language": "ur",
+      "lyrics_text": null,
+      "lyrics_translation": null,
+      "content_reviewed": false,
+      "license": "CC-BY",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/",
+      "attribution_text": "\"Dua Mango - Nazeer Nadir\" by Nazeer Nadir, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/). Source: https://archive.org/details/DuaMango",
+      "source_url": "https://archive.org/details/DuaMango",
+      "source_platform": "archive.org",
+      "rights_basis": "artist_upload",
+      "rights_evidence_url": "http://web.archive.org/web/20160213041006/http://nazeernadir.com/media/hamd/",
+      "rights_checked_by": "agent:claude-code (rights check 2026-11-25)",
+      "rights_checked_at": "2026-11-25T14:51:31.395503+00:00",
+      "verification_status": "automated_verified",
+      "verified_by": "automated:yamnet-1/v2-conservative+ggml-small.bin",
+      "verified_at": "2026-11-25T14:51:31.395503+00:00",
+      "mood": null,
+      "tags": [],
+      "file_format": "mp3",
+      "file_size_bytes": 5214143,
+      "sha256": "94a88a01ca2290ab29ff310fcf601fe432145aadbcf20e5c200a2b8c9a41d799",
+      "audio_url": "https://nasheed.lomeyo.com/audio/dua-mango-nazeer-nadir.mp3",
+      "detector_evidence": {
+        "melodic_ratio": 0.0044,
+        "percussion_ratio": 0,
+        "voice_ratio": 0.8422,
+        "melodic_segments": [
+          [
+            112.8,
+            113.76
+          ]
+        ],
+        "top_labels": [
+          [
+            "chant",
+            0.37
+          ],
+          [
+            "mantra",
+            0.294
+          ],
+          [
+            "music",
+            0.182
+          ],
+          [
+            "singing",
+            0.053
+          ],
+          [
+            "carnatic music",
+            0.038
+          ],
+          [
+            "vocal music",
+            0.029
+          ],
+          [
+            "middle eastern music",
+            0.027
+          ],
+          [
+            "music of asia",
+            0.024
+          ],
+          [
+            "folk music",
+            0.018
+          ],
+          [
+            "speech",
+            0.015
+          ],
+          [
+            "traditional music",
+            0.012
+          ],
+          [
+            "lullaby",
+            0.01
+          ]
+        ],
+        "thresholds": {
+          "melodic_frame": 0.08,
+          "melodic_track_ratio": 0.2,
+          "melodic_mean": 0.05,
+          "percussion_frame": 0.15,
+          "percussion_track_ratio": 0.02
+        }
+      }
+    },
+    {
+      "id": "e0a4e9a8-3276-413d-b9e0-0a1259ad6d2b",
+      "slug": "the-adhan-muslim-call-to-prayer-aaqib-azeez",
+      "title": "The Adhan - Muslim Call to Prayer - Aaqib Azeez",
+      "title_original": null,
+      "artist": "Aaqib Azeez",
+      "artist_url": null,
+      "description": null,
+      "instrumentation": "voice_only",
+      "duration_seconds": 86.51,
+      "is_loopable": false,
+      "loudness_lufs": -13.6,
+      "lyrics_language": "ar",
+      "lyrics_text": null,
+      "lyrics_translation": null,
+      "content_reviewed": false,
+      "license": "CC-BY-SA",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution_text": "\"The Adhan - Muslim Call to Prayer - Aaqib Azeez\" by Aaqib Azeez (Wikimedia Commons user Atcovi), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Source: https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
+      "source_platform": "wikimedia",
+      "rights_basis": "artist_upload",
+      "rights_evidence_url": "https://en.wikiversity.org/wiki/Introduction_to_US_History",
+      "rights_checked_by": "agent:claude-code (rights check 2026-11-25)",
+      "rights_checked_at": "2026-11-25T14:51:31.395503+00:00",
+      "verification_status": "automated_verified",
+      "verified_by": "automated:yamnet-1/v2-conservative+ggml-small.bin",
+      "verified_at": "2026-08-29T10:32:45.404731+00:00",
+      "mood": null,
+      "tags": [],
+      "file_format": "mp3",
+      "file_size_bytes": 1385160,
+      "sha256": "c70443b774ac7d173bf7ab0bdc69297fde7a19ac70ee0c302e4447d64ea5f192",
+      "audio_url": "https://nasheed.lomeyo.com/audio/the-adhan-muslim-call-to-prayer-aaqib-azeez.mp3",
+      "detector_evidence": {
+        "melodic_ratio": 0,
+        "percussion_ratio": 0,
+        "voice_ratio": 0.9222,
+        "melodic_segments": [],
+        "top_labels": [
+          [
+            "chant",
+            0.349
+          ],
+          [
+            "speech",
+            0.33
+          ],
+          [
+            "mantra",
+            0.324
+          ],
+          [
+            "silence",
+            0.031
+          ],
+          [
+            "narration, monologue",
+            0.02
+          ],
+          [
+            "music",
+            0.014
+          ],
+          [
+            "singing",
+            0.013
+          ],
+          [
+            "vocal music",
+            0.01
+          ],
+          [
+            "carnatic music",
+            0.01
+          ],
+          [
+            "inside, small room",
+            0.008
+          ],
+          [
+            "music of asia",
+            0.007
+          ],
+          [
+            "lullaby",
+            0.005
+          ]
+        ],
+        "thresholds": {
+          "melodic_frame": 0.08,
+          "melodic_track_ratio": 0.2,
+          "melodic_mean": 0.05,
+          "percussion_frame": 0.15,
+          "percussion_track_ratio": 0.02
+        }
+      }
+    },
+    {
+      "id": "52bb37fc-20e2-4ead-b8cf-73dbc248c145",
+      "slug": "hamd",
+      "title": "HAMD",
+      "title_original": null,
+      "artist": "Abdul Haseeb Khan",
+      "artist_url": null,
+      "description": null,
+      "instrumentation": "voice_only",
+      "duration_seconds": 289.1,
+      "is_loopable": false,
+      "loudness_lufs": -16.9,
+      "lyrics_language": "ar",
+      "lyrics_text": null,
+      "lyrics_translation": null,
+      "content_reviewed": false,
+      "license": "CC-BY",
+      "license_url": "http://creativecommons.org/licenses/by/2.5/",
+      "attribution_text": "\"HAMD\" by Abdul Haseeb Khan, licensed CC BY 2.5 (http://creativecommons.org/licenses/by/2.5/). Source: https://archive.org/details/ABDULKHANHAMD",
+      "source_url": "https://archive.org/details/ABDULKHANHAMD",
+      "source_platform": "archive.org",
+      "rights_basis": "artist_upload",
+      "rights_evidence_url": "https://archive.org/details/ABDULKHANHAMD",
+      "rights_checked_by": "agent:claude-code (rights check 2026-11-25)",
+      "rights_checked_at": "2026-11-25T14:51:31.395503+00:00",
+      "verification_status": "automated_verified",
+      "verified_by": "automated:yamnet-1/v2-conservative+ggml-small.bin",
+      "verified_at": "2026-08-29T10:32:45.409804+00:00",
+      "mood": null,
+      "tags": [],
+      "file_format": "mp3",
+      "file_size_bytes": 4626575,
+      "sha256": "f167005b341ce0a3dd8429e8add4ae67e50b4f162a0e167a6c06d5edd607bc32",
+      "audio_url": "https://nasheed.lomeyo.com/audio/hamd.mp3",
+      "detector_evidence": {
+        "melodic_ratio": 0.0033,
+        "percussion_ratio": 0,
+        "voice_ratio": 0.9352,
+        "melodic_segments": [],
+        "top_labels": [
+          [
+            "chant",
+            0.408
+          ],
+          [
+            "mantra",
+            0.321
+          ],
+          [
+            "speech",
+            0.103
+          ],
+          [
+            "music",
+            0.051
+          ],
+          [
+            "vocal music",
+            0.038
+          ],
+          [
+            "singing",
+            0.036
+          ],
+          [
+            "narration, monologue",
+            0.017
+          ],
+          [
+            "carnatic music",
+            0.016
+          ],
+          [
+            "music of asia",
+            0.01
+          ],
+          [
+            "lullaby",
+            0.01
+          ],
+          [
+            "silence",
+            0.009
+          ],
+          [
+            "middle eastern music",
+            0.008
+          ]
+        ],
+        "thresholds": {
+          "melodic_frame": 0.08,
+          "melodic_track_ratio": 0.2,
+          "melodic_mean": 0.05,
+          "percussion_frame": 0.15,
+          "percussion_track_ratio": 0.02
+        }
+      }
+    }
+  ],
+  "total": 3,
+  "limit": 20,
+  "offset": 0
+}

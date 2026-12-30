@@ -35,9 +35,9 @@ test('a quran block with a wrong translation fails', () => {
   assert.equal(r.status, 'fail');
 });
 
-test('library hadith stays in review until a human records collection, number, grading and source', () => {
+test('library hadith is blocked until a human records collection, number, grading and source', () => {
   const block = [{ type: 'hadith', hadithId: 'nawawi_1' }];
-  assert.equal(checkContent(block, { appDb: getDb() }).status, 'review');
+  assert.equal(checkContent(block, { appDb: getDb() }).status, 'fail');
   getDb().prepare('INSERT INTO settings (key, value) VALUES (?,?)').run('hadith_review:nawawi_1',
     JSON.stringify({ status: 'verified', collection: 'Sahih al-Bukhari', number: '1', grade: 'Sahih', source: 'printed edition' }));
   assert.equal(checkContent(block, { appDb: getDb() }).status, 'pass');

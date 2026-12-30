@@ -1,0 +1,152 @@
+{
+ "format": "reminder",
+ "plates": {
+  "full-moon": "full-moon",
+  "blue-forest": "blue-forest",
+  "minaret-night": "minaret-night",
+  "haram-clock": "haram-clock",
+  "haram-night": "haram-night"
+ },
+ "openNow": true,
+ "sound": {
+  "underSpeechDb": -7,
+  "inGapsDb": -4,
+  "musicOnlyDb": 0
+ },
+ "name": "A stranger in a grave",
+ "structure": "Format 2",
+ "tail": 0.8,
+ "music": [
+  {
+   "track": "Grave_Voices",
+   "from": 0.9
+  }
+ ],
+ "references": [
+  "https://www.instagram.com/reel/DhTgJkfoiek/",
+  "https://www.instagram.com/reel/DeMPcO2OiXh/",
+  "https://www.instagram.com/reel/DfNlJTZyUaX/"
+ ],
+ "parts": [
+  {
+   "text": "Someone in a grave tonight",
+   "seconds": 4.2,
+   "cls": "heavy low",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "full-moon",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  },
+  {
+   "text": "has nobody left to make *du‘a* for them.",
+   "seconds": 5.0,
+   "cls": "heavy up",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "blue-forest",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Be the stranger who does.",
+   "seconds": 4.2,
+   "cls": "heavy low",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "minaret-night",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Ya Allah, forgive them.",
+   "seconds": 4.4,
+   "cls": "heavy",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "haram-clock",
+     "from": [
+      0.45,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.45,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Say *Ameen.*",
+   "seconds": 3.8,
+   "cls": "heavy low",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "haram-night",
+     "from": [
+      0.4,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.4,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.55
+    }
+   ]
+  }
+ ]
+}

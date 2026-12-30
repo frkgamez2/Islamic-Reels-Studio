@@ -1,0 +1,239 @@
+{
+ "format": "reminder",
+ "name": "The Kaaba",
+ "openNow": true,
+ "plates": {
+  "kb-hero": "kb-hero",
+  "kb-night": "kb-night",
+  "kb-top": "kb-top"
+ },
+ "tail": 0.6,
+ "narrator": {
+  "design": "A mature, deep, warm man's voice in his forties, quietly in awe, speaking close to the microphone. Calm, natural pace, full of longing, tender like a prayer on the last line. Human and real. Not an announcer.",
+  "take": "Every prayer you ever prayed turned here. By day. And by night. Every nation. Every language. One direction. May Allah invite you here, and everyone you love.",
+  "seed": 7,
+  "pause": 0.42
+ },
+ "plate": {
+  "name": "Masjid al-Haram, Makkah",
+  "source": "Recorded footage, not live · 4K view: Makkah 4K Live (YouTube, CC BY)"
+ },
+ "sound": {
+  "underSpeechDb": -3,
+  "inGapsDb": 3
+ },
+ "parts": [
+  {
+   "place": "big",
+   "text": "Every prayer you ever prayed *turned here.*",
+   "gap": 0.25,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.52,
+      1.08
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.35
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "By day.",
+   "gap": 0.35,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-top",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.18
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.25
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "And by night.",
+   "gap": 0.3,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-night",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.72,
+     "melt": 0.25
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "Every nation. Every language. *One direction.*",
+   "gap": 0.3,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-top",
+     "from": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.25,
+     "clipFrom": 2.5
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "May Allah invite *you* here, and everyone you love.",
+   "gap": 0.1,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.45,
+      0.55,
+      1.42
+     ],
+     "to": [
+      0.45,
+      0.52,
+      1.22
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.35,
+     "clipFrom": 1.4,
+     "speed": 0.9
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "track": "Alhamdulilah_Jawad_Syed_Slowed"
+  }
+ ],
+ "design": [
+  {
+   "sound": "haram-crowd",
+   "at": 0,
+   "seconds": 15.37,
+   "db": -4,
+   "from": 16.5,
+   "in": 0.02,
+   "out": 1.4,
+   "duck": 3
+  },
+  {
+   "sound": "air-pass",
+   "at": 2.45,
+   "seconds": 2.2,
+   "db": -13,
+   "in": 0.4,
+   "out": 0.8,
+   "duck": 2,
+   "far": 1800
+  },
+  {
+   "sound": "birds-morning",
+   "at": 2.9,
+   "seconds": 2.2,
+   "db": -16,
+   "from": 30.5,
+   "in": 0.4,
+   "out": 0.8,
+   "duck": 2,
+   "pan": 0.4
+  },
+  {
+   "sound": "wind-open",
+   "at": 4.5,
+   "seconds": 2.6,
+   "db": -12,
+   "from": 8,
+   "in": 0.8,
+   "out": 1,
+   "far": 700,
+   "duck": 2
+  },
+  {
+   "sound": "haram-crowd",
+   "at": 6.3,
+   "seconds": 4.6,
+   "db": -1,
+   "from": 22,
+   "in": 1.2,
+   "out": 1.8,
+   "duck": 3
+  },
+  {
+   "sound": "wind-swell",
+   "at": 8.4,
+   "seconds": 2.8,
+   "db": -10,
+   "in": 0.7,
+   "out": 1.1,
+   "duck": 2
+  },
+  {
+   "sound": "deep-boom",
+   "at": 9.2,
+   "seconds": 3.4,
+   "db": -14,
+   "far": 260,
+   "in": 0.05,
+   "out": 1.6,
+   "duck": 1
+  },
+  {
+   "sound": "wind-open",
+   "at": 10.4,
+   "seconds": 4.9,
+   "db": -14,
+   "from": 14,
+   "in": 1,
+   "out": 1.6,
+   "duck": 3
+  }
+ ],
+ "temporaryNasheed": "Stand-in until the owner's Aswati file arrives; see placements.json"
+}

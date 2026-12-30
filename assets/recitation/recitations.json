@@ -1,0 +1,506 @@
+{
+ "minshawi-093": {
+  "reciter": "Sheikh Muhammad Siddiq al-Minshawi (d. 1969)",
+  "surah": 93,
+  "file": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/093.mp3",
+  "sha256": "5eaa5e58430e65f2dc0da4cb63b22432d2a5d039beba5224ab7c674b1b0efb6a",
+  "page": "https://commons.wikimedia.org/wiki/Category:Muhammad_Seddik_El-Menshawy",
+  "rights": "Wikimedia Commons tags his recordings from this source as public domain in Egypt (Law 82/2002). Not proven for every country, and nobody has given written permission.",
+  "status": "preview",
+  "ayat": {
+   "1": [
+    5.3,
+    7.4
+   ],
+   "2": [
+    7.4,
+    11.2
+   ],
+   "3": [
+    11.2,
+    16.9
+   ],
+   "4": [
+    16.9,
+    23.8
+   ],
+   "5": [
+    23.8,
+    30.4
+   ]
+  }
+ },
+ "niazi-001": {
+  "reciter": "Fahad Aziz Niazi (YouTube, CC BY)",
+  "surah": 1,
+  "ext": "m4a",
+  "file": "https://www.youtube.com/watch?v=hw6IDTaLXDA",
+  "sha256": "e24b04aef07d2efa69e752cb663c99257ac93a917b8682fa99829631d299e549",
+  "page": "https://www.youtube.com/watch?v=hw6IDTaLXDA",
+  "rights": "Published by the reciter's own channel under Creative Commons Attribution (reuse allowed): credit the reciter.",
+  "status": "licensed (CC BY)",
+  "ayat": {
+   "2": [
+    3.72,
+    7.82
+   ],
+   "3": [
+    7.82,
+    10.75
+   ],
+   "4": [
+    10.75,
+    14.9
+   ],
+   "5": [
+    14.9,
+    20.27
+   ],
+   "6": [
+    20.27,
+    24.85
+   ],
+   "7": [
+    24.85,
+    38.85
+   ]
+  },
+  "pieces": [
+   {
+    "ayah": 2,
+    "words": [
+     1,
+     4
+    ],
+    "english": "[All] praise is [due] to Allah, Lord of the worlds -",
+    "from": 3.72,
+    "to": 7.82
+   },
+   {
+    "ayah": 3,
+    "words": [
+     1,
+     2
+    ],
+    "english": "The Entirely Merciful, the Especially Merciful,",
+    "from": 7.82,
+    "to": 10.75
+   },
+   {
+    "ayah": 4,
+    "words": [
+     1,
+     3
+    ],
+    "english": "Sovereign of the Day of Recompense.",
+    "from": 10.75,
+    "to": 14.9
+   },
+   {
+    "ayah": 5,
+    "words": [
+     1,
+     4
+    ],
+    "english": "It is You we worship and You we ask for help.",
+    "from": 14.9,
+    "to": 20.27
+   },
+   {
+    "ayah": 6,
+    "words": [
+     1,
+     3
+    ],
+    "english": "Guide us to the straight path -",
+    "from": 20.27,
+    "to": 24.85
+   },
+   {
+    "ayah": 7,
+    "words": [
+     1,
+     4
+    ],
+    "english": "The path of those upon whom You have bestowed favor,",
+    "from": 24.85,
+    "to": 28.8
+   },
+   {
+    "ayah": 7,
+    "words": [
+     5,
+     9
+    ],
+    "english": "not of those who have evoked [Your] anger or of those who are astray.",
+    "from": 28.8,
+    "to": 38.85
+   }
+  ]
+ },
+ "salmi-018": {
+  "reciter": "Mansour al-Salmi (YouTube, CC BY)",
+  "surah": 18,
+  "ext": "m4a",
+  "file": "https://www.youtube.com/watch?v=xCggU9cKBr0",
+  "sha256": "dc57ac3c687c89ac5a5e31b6ce093b7ed9c2dffd9e34b3dad71bfb1af8232157",
+  "page": "https://www.youtube.com/watch?v=xCggU9cKBr0",
+  "rights": "Published by the reciter's own channel under Creative Commons Attribution (reuse allowed): credit the reciter.",
+  "status": "licensed (CC BY)",
+  "ayat": {
+   "7": [
+    73.85,
+    83.05
+   ],
+   "8": [
+    83.05,
+    90.8
+   ]
+  }
+ },
+ "jumah-002": {
+  "reciter": "Muhammad Jumah for OpenDua (CC BY 4.0)",
+  "surah": 2,
+  "ext": "mp3",
+  "file": "https://audio.opendua.org/hisn/v0.0.3/OD-101.mp3",
+  "sha256": "714f9574fe22768d9acc2fe8872220f4e68b79edfda6a0e5df0f51c6cf076a19",
+  "page": "https://opendua.hdfund.org/licence/audio/",
+  "rights": "Recorded for OpenDua, a project of the Human Development Fund, which grants CC BY 4.0: commercial use and setting to picture allowed. Credit: \"Recitation by Muhammad Jumah for OpenDua.\"",
+  "status": "licensed (CC BY)",
+  "ayat": {},
+  "pieces": [
+   {
+    "ayah": 285,
+    "words": [
+     21,
+     23
+    ],
+    "english": "And they say, \"We hear and we obey.",
+    "from": 34.62,
+    "to": 40.25
+   },
+   {
+    "ayah": 285,
+    "words": [
+     24,
+     27
+    ],
+    "english": "[We seek] Your forgiveness, our Lord, and to You is the [final] destination.\"",
+    "from": 40.25,
+    "to": 50.9
+   }
+  ]
+ },
+ "qatami-039": {
+  "reciter": "Nasser al-Qatami (YouTube, CC BY)",
+  "surah": 39,
+  "ext": "mp3",
+  "file": "https://archive.org/download/nasser-al-qatami-1440-taraweeh/039.mp3",
+  "sha256": "e6e312584d492e6ec64c5e70c90944e40f501db73f737278af2125726cce0774",
+  "page": "https://www.youtube.com/watch?v=UwPyZYf7cog",
+  "rights": "His official channel publishes his Ramadan 1440 recitations under Creative Commons Attribution (reuse allowed): credit the reciter. The file is an Internet Archive copy of that Ramadan 1440 set; its Surah Sad has the same length as the channel's own (17:07). The two recordings were not compared sound by sound.",
+  "status": "licensed (CC BY)",
+  "ayat": {},
+  "pieces": [
+   {
+    "ayah": 53,
+    "words": [
+     1,
+     6
+    ],
+    "english": "Say, \"O My servants who have transgressed against themselves [by sinning],",
+    "from": 1221.74,
+    "to": 1230.1
+   },
+   {
+    "ayah": 53,
+    "words": [
+     7,
+     11
+    ],
+    "english": "do not despair of the mercy of Allah.",
+    "from": 1230.1,
+    "to": 1239.7
+   },
+   {
+    "ayah": 53,
+    "words": [
+     7,
+     11
+    ],
+    "english": "do not despair of the mercy of Allah.",
+    "from": 1239.7,
+    "to": 1246.9
+   },
+   {
+    "ayah": 53,
+    "words": [
+     12,
+     16
+    ],
+    "english": "Indeed, Allah forgives all sins.",
+    "from": 1246.9,
+    "to": 1253.42
+   },
+   {
+    "ayah": 53,
+    "words": [
+     12,
+     16
+    ],
+    "english": "Indeed, Allah forgives all sins.",
+    "from": 1253.42,
+    "to": 1259.12
+   },
+   {
+    "ayah": 53,
+    "words": [
+     17,
+     20
+    ],
+    "english": "Indeed, it is He who is the Forgiving, the Merciful.\"",
+    "from": 1259.12,
+    "to": 1267.58
+   }
+  ]
+ },
+ "obada-027": {
+  "reciter": "Mohamed Obada (YouTube, CC BY)",
+  "surah": 27,
+  "ext": "mp3",
+  "file": "https://archive.org/download/mohammed-obada/027.mp3",
+  "sha256": "fd68ce0b9e09bc99bb2233f4836d6911a485dee95b7480659534cd6bf0acac45",
+  "page": "https://www.youtube.com/watch?v=0TIVyaqrWrg",
+  "rights": "Published on his own channel under Creative Commons Attribution (reuse allowed): credit the reciter. The file is an Internet Archive copy; five surahs in that set have the channel's own lengths to within 10 seconds. The two recordings were not compared sound by sound.",
+  "status": "licensed (CC BY)",
+  "ayat": {},
+  "pieces": [
+   {
+    "ayah": 62,
+    "words": [
+     1,
+     5
+    ],
+    "english": "Is He [not best] who responds to the desperate one when he calls upon Him",
+    "from": 1310.06,
+    "to": 1316.35
+   },
+   {
+    "ayah": 62,
+    "words": [
+     6,
+     7
+    ],
+    "english": "and removes evil",
+    "from": 1316.35,
+    "to": 1321.7
+   },
+   {
+    "ayah": 62,
+    "words": [
+     6,
+     7
+    ],
+    "english": "and removes evil",
+    "from": 1321.7,
+    "to": 1326.1
+   },
+   {
+    "ayah": 62,
+    "words": [
+     8,
+     10
+    ],
+    "english": "and makes you inheritors of the earth?",
+    "from": 1326.1,
+    "to": 1332.94
+   },
+   {
+    "ayah": 62,
+    "words": [
+     11,
+     13
+    ],
+    "english": "Is there a deity with Allah?",
+    "from": 1332.94,
+    "to": 1341.22
+   },
+   {
+    "ayah": 62,
+    "words": [
+     14,
+     16
+    ],
+    "english": "Little do you remember.",
+    "from": 1341.22,
+    "to": 1347.8
+   }
+  ]
+ },
+ "salmi-022": {
+  "reciter": "Mansour al-Salmi (YouTube, CC BY)",
+  "surah": 22,
+  "ext": "mp3",
+  "file": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/022.mp3",
+  "sha256": "240602baf5309f439b25e6eafa84e050c61986bb41d4f09d1fa4da2cd52cca67",
+  "page": "https://www.youtube.com/watch?v=bhRowNXnCIo",
+  "rights": "Published on his own channel under Creative Commons Attribution (reuse allowed): credit the reciter. The file is mp3quran.net's copy; for Surah Al-Kahf the two were compared and are the same recording (correlation 0.998).",
+  "status": "licensed (CC BY)",
+  "ayat": {},
+  "pieces": [
+   {
+    "ayah": 26,
+    "words": [
+     1,
+     5
+    ],
+    "english": "And [mention, O Muhammad], when We designated for Abraham the site of the House,",
+    "from": 550.83,
+    "to": 555.84
+   },
+   {
+    "ayah": 26,
+    "words": [
+     6,
+     10
+    ],
+    "english": "\"Do not associate anything with Me",
+    "from": 555.84,
+    "to": 559.29
+   },
+   {
+    "ayah": 26,
+    "words": [
+     11,
+     13
+    ],
+    "english": "and purify My House for those who perform Tawaf",
+    "from": 559.29,
+    "to": 565.0
+   },
+   {
+    "ayah": 26,
+    "words": [
+     14,
+     16
+    ],
+    "english": "and those who stand [in prayer] and those who bow and prostrate.",
+    "from": 565.0,
+    "to": 572.95
+   },
+   {
+    "ayah": 27,
+    "words": [
+     1,
+     6
+    ],
+    "english": "And proclaim to the people the Hajj [pilgrimage]; they will come to you on foot",
+    "from": 572.95,
+    "to": 579.35
+   },
+   {
+    "ayah": 27,
+    "words": [
+     7,
+     14
+    ],
+    "english": "and on every lean camel; they will come from every distant pass -",
+    "from": 579.35,
+    "to": 589.9
+   }
+  ]
+ },
+ "sobhi-018": {
+  "reciter": "Islam Sobhi (YouTube, CC BY)",
+  "surah": 18,
+  "ext": "mp3",
+  "file": "https://cdn.mp3quran.net/audio/islam-sobhi/r1/018.mp3",
+  "sha256": "754c4ad7e8269055c1222cb579dd13767c4fdc619c6abdc6bfdb93742ed4ab6a",
+  "page": "https://www.youtube.com/watch?v=pLP-x3JD1tw",
+  "rights": "Published on his official channel under Creative Commons Attribution (reuse allowed): credit the reciter. The file is mp3quran.net's copy, 8 seconds longer than the channel's (31:43 and 31:35). The two recordings were not compared sound by sound.",
+  "status": "licensed (CC BY)",
+  "ayat": {},
+  "pieces": [
+   {
+    "ayah": 45,
+    "words": [
+     1,
+     5
+    ],
+    "english": "And present to them the example of the life of this world,",
+    "from": 873.7,
+    "to": 878.45
+   },
+   {
+    "ayah": 45,
+    "words": [
+     6,
+     9
+    ],
+    "english": "[its being] like rain which We send down from the sky,",
+    "from": 878.45,
+    "to": 887.2
+   },
+   {
+    "ayah": 45,
+    "words": [
+     10,
+     13
+    ],
+    "english": "and the vegetation of the earth mingles with it",
+    "from": 887.2,
+    "to": 891.22
+   },
+   {
+    "ayah": 45,
+    "words": [
+     14,
+     17
+    ],
+    "english": "and [then] it becomes dry remnants, scattered by the winds.",
+    "from": 891.22,
+    "to": 896.9
+   },
+   {
+    "ayah": 45,
+    "words": [
+     18,
+     23
+    ],
+    "english": "And Allah is ever, over all things, Perfect in Ability.",
+    "from": 896.9,
+    "to": 903.94
+   },
+   {
+    "ayah": 46,
+    "words": [
+     1,
+     5
+    ],
+    "english": "Wealth and children are [but] adornment of the worldly life.",
+    "from": 903.94,
+    "to": 908.45
+   },
+   {
+    "ayah": 46,
+    "words": [
+     6,
+     11
+    ],
+    "english": "But the enduring good deeds are better to your Lord for reward",
+    "from": 908.45,
+    "to": 916.2
+   },
+   {
+    "ayah": 46,
+    "words": [
+     12,
+     13
+    ],
+    "english": "and better for [one's] hope.",
+    "from": 916.2,
+    "to": 919.1
+   }
+  ]
+ }
+}

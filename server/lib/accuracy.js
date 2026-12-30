@@ -127,7 +127,7 @@ export function checkBlock(block, { appDb } = {}) {
       }
       const review = appDb ? hadithStatus(appDb, h.id) : null;
       if (!review || review.status !== 'verified')
-        issues.push({ level: 'review', code: 'hadith-unverified', text: 'Hadith collection reference, grading and source must be verified by a reviewer before publishing.' });
+        issues.push({ level: 'fail', code: 'hadith-unverified', text: 'Blocked: hadith collection reference, grading and source must be verified by a reviewer before publishing.' });
       else if (!review.collection || !review.number || !review.grade || !review.source)
         issues.push({ level: 'fail', code: 'hadith-incomplete', text: 'Verified hadith must record collection, number, grading and verification source.' });
       out.resolved = { ...h, review };
@@ -144,7 +144,7 @@ export function checkBlock(block, { appDb } = {}) {
         else {
           const review = appDb ? hadithStatus(appDb, `adhkar:${d.id}`) : null;
           if (!review || review.status !== 'verified')
-            issues.push({ level: 'review', code: 'dua-unverified', text: 'Dua wording, transliteration, source and grading must be verified by a reviewer.' });
+            issues.push({ level: 'fail', code: 'dua-unverified', text: 'Blocked: dua wording, transliteration, source and grading must be verified by a reviewer.' });
           out.resolved = { ...d, review };
         }
       } else issues.push({ level: 'fail', code: 'unsourced-dua', text: 'Dua must come from the Quran or the verified adhkar library.' });

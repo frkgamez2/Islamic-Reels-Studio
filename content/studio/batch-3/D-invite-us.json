@@ -1,0 +1,63 @@
+{
+ "format": "reminder",
+ "name": "Invite us to Your House",
+ "structure": "B, live view",
+ "tail": 0.4,
+ "reference": "DhOM22WReIS",
+ "instagram_sound": {
+  "link": "https://www.instagram.com/reel/DhOM22WReIS/",
+  "name": "Ahmed Bukhatir, Taweel Al Shawq",
+  "start": 0
+ },
+ "plates": {
+  "haram-night": "haram-night",
+  "haram-clock": "haram-clock"
+ },
+ "parts": [
+  {
+   "text": "",
+   "seconds": 9.2,
+   "shots": [
+    {
+     "plate": "haram-clock",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "night",
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Ya Allah, invite us to Your House.",
+   "cls": "tiny low",
+   "seconds": 8.0,
+   "after": 1.0,
+   "step": 0.16,
+   "shots": [
+    {
+     "plate": "haram-night",
+     "from": [
+      0.4,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.4,
+      0.6,
+      1.12
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  }
+ ]
+}

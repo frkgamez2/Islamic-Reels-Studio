@@ -1,0 +1,184 @@
+{
+ "format": "reminder",
+ "name": "Before the sun sets",
+ "openNow": true,
+ "plates": {
+  "sun-gold": "sun-gold",
+  "sun-violet": "sun-violet",
+  "sun-wide": "sun-wide"
+ },
+ "tail": 0.35,
+ "narrator": {
+  "design": "A mature, warm, deep man's voice in his forties, speaking gently and clearly to one person beside him at sunset. Sincere and tender from the first word, natural flowing conversational pace without long pauses, respectful, hopeful, a soft invitation on the last line. Human and real. Not an announcer.",
+  "take": "The day is ending. The door is still open. The Prophet, peace be upon him, said, Allah Almighty extends His Hand during the night so the sinner of the day may repent, and He extends His Hand during the day so the sinner of the night may repent, until the sun rises from its west. So come back to Him. Tonight.",
+  "seed": 7,
+  "pause": 0.42
+ },
+ "natural": [
+  {
+   "sound": "sea-waves",
+   "from": 3
+  }
+ ],
+ "sound": {
+  "underSpeechDb": -19,
+  "inGapsDb": -13
+ },
+ "instagramSound": {
+  "title": "Ya Quluban (Slowed)",
+  "by": "Abuxar",
+  "link": "https://www.instagram.com/reel/DgFqkpnMUaW/"
+ },
+ "parts": [
+  {
+   "place": "big",
+   "text": "The day is ending. *The door is still open.*",
+   "gap": 0.2,
+   "cls": "grand",
+   "shots": [
+    {
+     "plate": "sun-violet",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.85
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "The Prophet, peace be upon him, said, Allah Almighty extends His Hand during the night so the sinner of the day may repent,",
+   "gap": 0.12,
+   "hadith": {
+    "id": "hadeethenc_4318",
+    "arabic": "إِنَّ اللهَ عَزَّ وَجَلَّ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ",
+    "english": "Allah Almighty extends His Hand during the night so the sinner of the day may repent",
+    "reference": "Sahih Muslim 2759 · translation: HadeethEnc.com"
+   },
+   "cls": "sunset",
+   "shots": [
+    {
+     "plate": "sun-gold",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72
+    },
+    {
+     "plate": "sun-wide",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "at": "so",
+     "melt": 0.5
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "and He extends His Hand during the day so the sinner of the night may repent,",
+   "gap": 0.12,
+   "hadith": {
+    "id": "hadeethenc_4318",
+    "arabic": "وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ",
+    "english": "and He extends His Hand during the day so the sinner of the night may repent",
+    "reference": "Sahih Muslim 2759 · translation: HadeethEnc.com"
+   },
+   "cls": "sunset",
+   "shots": [
+    {
+     "plate": "sun-gold",
+     "from": [
+      0.5,
+      0.5,
+      1.14
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "gold",
+     "exposure": 0.72
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "until the sun rises from its west.",
+   "gap": 0.3,
+   "hadith": {
+    "id": "hadeethenc_4318",
+    "arabic": "حَتَّى تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا",
+    "english": "until the sun rises from its west.",
+    "reference": "Sahih Muslim 2759 · translation: HadeethEnc.com"
+   },
+   "cls": "sunset",
+   "shots": [
+    {
+     "plate": "sun-violet",
+     "from": [
+      0.5,
+      0.45,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.45,
+      1.2
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "So come back to Him. *Tonight.*",
+   "gap": 0.1,
+   "cls": "grand",
+   "shots": [
+    {
+     "plate": "sun-wide",
+     "from": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.22
+     ],
+     "grade": "gold",
+     "exposure": 0.8
+    }
+   ]
+  }
+ ]
+}

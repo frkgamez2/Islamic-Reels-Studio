@@ -62,6 +62,23 @@
   .card .ph.past { color: var(--ink); }
   .card .sub { margin-top: 26px; font-family: 'Inter', sans-serif; font-size: 25px; color: rgba(255,250,240,.78); line-height: 1.45; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
 
+  /* bold recitation layout: the Arabic is the picture; the translation sits under it, the credits stay small */
+  .bold .verse { left: 100px; right: 100px; top: 430px; height: 880px; }
+  .bold .verse::before { content: ''; position: absolute; inset: 0 -100px; z-index: -1; background: linear-gradient(180deg, rgba(3,7,16,0), rgba(3,7,16,.36) 26%, rgba(3,7,16,.36) 76%, rgba(3,7,16,0)); }
+  .bold .ar { line-height: 1.9; text-wrap: balance; text-shadow: 0 3px 5px rgba(0,0,0,.7), 0 0 46px rgba(0,0,0,.6); }
+  .bold .ar.wbw .w { color: rgba(255,250,240,.62); }
+  .bold .tr { text-wrap: balance; max-width: 800px; margin-top: 26px; color: #fffaf0; font-weight: 600; text-shadow: 0 2px 5px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.7); }
+  .bold .ref { color: #ffe6ab; font-size: 26px; margin-top: 28px; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.8); }
+  .bold #header { top: 200px; }
+  .bold #header .surah { font-size: 62px; }
+  .bold #header .meta { font-size: 25px; margin-top: 6px; }
+  .bold #header .reciter { font-size: 27px; margin-top: 10px; }
+  .bold #footer { font-size: 19px; line-height: 1.5; top: 1392px; left: 130px; right: 130px; color: rgba(255,250,240,.86); text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.7); }
+  .bold #footer::before { content: ''; position: absolute; inset: -40px -130px; z-index: -1; background: linear-gradient(180deg, rgba(3,7,16,0), rgba(3,7,16,.34) 40%, rgba(3,7,16,.34) 70%, rgba(3,7,16,0)); }
+  .bold .card.top { top: 300px; height: 420px; left: 90px; right: 90px; }
+  .bold .card.top .body { font-size: 84px; line-height: 1.08; font-weight: 600; font-style: normal; text-shadow: 0 3px 6px rgba(0,0,0,.7), 0 0 40px rgba(0,0,0,.6); }
+  .bold .verse.basmala { top: 700px; height: 560px; }
+
   /* progress + footer */
   #dots { top: 1340px; display: flex; justify-content: center; gap: 12px; }
   #dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,250,240,.32); }

@@ -1,0 +1,421 @@
+{
+ "format": "story",
+ "name": "The day the sun rises from the west",
+ "openNow": true,
+ "kind": "history",
+ "sources": [
+  "Sahih al-Bukhari 6506",
+  "Sahih Muslim 2703"
+ ],
+ "tail": 1.2,
+ "captionWords": 8,
+ "captionChars": 38,
+ "sound": {
+  "underSpeechDb": -3,
+  "inGapsDb": 3
+ },
+ "narrator": {
+  "voice": "Voice 2 gentle, approved by the owner on 30 December 2026",
+  "take": "One morning, the sun will rise from the wrong side. Prophet Muhammad, peace be upon him, said, The Hour will not come until the sun rises from the west, and when it rises and people see it, they will all believe. But on that day, it will be too late to start believing. The Hour will surely come so suddenly that two people spreading a garment between them will not be able to finish their bargain, nor will they be able to fold it up. The Hour will surely come when a man is carrying the milk of his she-camel, but he will not be able to drink it. And the Hour will come when one of you has raised his food to his mouth but cannot eat it. But that morning has not come yet. Prophet Muhammad, peace be upon him, said, Whoever repents before the sun rises from the west, Allah will accept his repentance. So tonight, the door is still open. Don't wait for that morning.",
+  "file": "storage/narration/signs-part-3.voice2-natural.wav",
+  "flow": true,
+  "gentle": true,
+  "pause": 1.0
+ },
+ "titles": [
+  {
+   "part": 0,
+   "text": "Signs of the Hour · Part 3 of 3",
+   "seconds": 300
+  },
+  {
+   "part": 0,
+   "cls": "hook",
+   "text": "The day the sun rises from the west",
+   "seconds": 4.2
+  }
+ ],
+ "plates": {
+  "baker-hands": "baker-hands",
+  "birds-sun": "birds-sun",
+  "door-of-light": "door-of-light",
+  "dua-makkah": "dua-makkah",
+  "j-lowsun": "j-lowsun",
+  "j-market": "j-market",
+  "j-milk": "j-milk",
+  "j-rider": "j-rider",
+  "m-minaret": "m-minaret",
+  "oil-flame": "oil-flame",
+  "open-door": "open-door",
+  "souk-day": "souk-day",
+  "souk-evening": "souk-evening",
+  "standing-prayer": "standing-prayer",
+  "sun-wide": "sun-wide",
+  "sunrise-mountains": "sunrise-mountains",
+  "sunset-people": "sunset-people"
+ },
+ "design": [],
+ "parts": [
+  {
+   "text": "One morning, the sun will rise from the wrong side.",
+   "shots": [
+    {
+     "plate": "sun-wide",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Prophet Muhammad, peace be upon him, said, The Hour will not come until the sun rises from the west, and when it rises and people see it, they will all believe.",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65026",
+    "arabic": "لاَ تَقُومُ السَّاعَةُ حَتَّى تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا، فَإِذَا طَلَعَتْ فَرَآهَا النَّاسُ آمَنُوا أَجْمَعُونَ",
+    "english": "The Hour will not come until the sun rises from the west, and when it rises and people see it, they will all believe.",
+    "reference": "Bukhari 6506, Muslim 157 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "m-minaret",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 0.9,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-lowsun",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.95,
+     "melt": 0.6,
+     "at": "sun"
+    },
+    {
+     "plate": "sunset-people",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 0.6,
+     "at": "people"
+    }
+   ]
+  },
+  {
+   "text": "But on that day, it will be too late to start believing.",
+   "shots": [
+    {
+     "plate": "birds-sun",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "The Hour will surely come (so suddenly) that two people spreading a garment between them will not be able to finish their bargain, nor will they be able to fold it up.",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65026",
+    "arabic": "وَلَتَقُومَنَّ السَّاعَةُ وَقَدْ نَشَرَ الرَّجُلاَنِ ثَوْبَهُمَا بَيْنَهُمَا فَلاَ يَتَبَايَعَانِهِ، وَلاَ يَطْوِيَانِهِ",
+    "english": "The Hour will surely come (so suddenly) that two people spreading a garment between them will not be able to finish their bargain, nor will they be able to fold it up.",
+    "reference": "Bukhari 6506, Muslim 157 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "souk-day",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.7,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-market",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.75,
+     "melt": 0.6,
+     "at": "two"
+    },
+    {
+     "plate": "souk-evening",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.9,
+     "melt": 0.6,
+     "at": "finish"
+    }
+   ]
+  },
+  {
+   "text": "The Hour will surely come when a man is carrying the milk of his she-camel, but he will not be able to drink it.",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65026",
+    "arabic": "وَلَتَقُومَنَّ السَّاعَةُ وَقَدِ انْصَرَفَ الرَّجُلُ بِلَبَنِ لِقْحَتِهِ فَلاَ يَطْعَمُهُ",
+    "english": "The Hour will surely come when a man is carrying the milk of his she-camel, but he will not be able to drink it.",
+    "reference": "Bukhari 6506, Muslim 157 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "j-rider",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "melt": 0.6
+    },
+    {
+     "plate": "j-milk",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6,
+     "melt": 0.6,
+     "at": "but"
+    }
+   ]
+  },
+  {
+   "text": "And the Hour will come when one of you has raised his food to his mouth but cannot eat it.",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_65026",
+    "arabic": "وَلَتَقُومَنَّ السَّاعَةُ وَقَدْ رَفَعَ أَحَدُكُمْ أُكْلَتَهُ إِلَى فِيهِ فَلاَ يَطْعَمُهَا",
+    "english": "And the Hour will come when one of you has raised his food to his mouth but cannot eat it.",
+    "reference": "Bukhari 6506, Muslim 157 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "baker-hands",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.95,
+     "melt": 0.6
+    },
+    {
+     "plate": "oil-flame",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.95,
+     "melt": 0.6,
+     "at": "cannot"
+    }
+   ]
+  },
+  {
+   "text": "But that morning has not come yet.",
+   "shots": [
+    {
+     "plate": "sunrise-mountains",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 0.75,
+     "melt": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Prophet Muhammad, peace be upon him, said, Whoever repents before the sun rises from the west, Allah will accept his repentance.",
+   "cls": "tale",
+   "hadith": {
+    "id": "hadeethenc_4797",
+    "arabic": "مَنْ تَابَ قَبْلَ أَنْ تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا تَابَ اللهُ عَلَيْهِ",
+    "english": "Whoever repents before the sun rises from the west, Allah will accept his repentance.",
+    "reference": "Sahih Muslim 2703 · translation: HadeethEnc.com"
+   },
+   "shots": [
+    {
+     "plate": "dua-makkah",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6
+    },
+    {
+     "plate": "door-of-light",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 0.6,
+     "at": "allah"
+    }
+   ]
+  },
+  {
+   "text": "So tonight, the door is still open. Don't wait for that morning.",
+   "shots": [
+    {
+     "plate": "open-door",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.9,
+     "melt": 0.6
+    },
+    {
+     "plate": "standing-prayer",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 1.0,
+     "melt": 0.6,
+     "at": "wait"
+    }
+   ],
+   "last": true
+  }
+ ]
+}

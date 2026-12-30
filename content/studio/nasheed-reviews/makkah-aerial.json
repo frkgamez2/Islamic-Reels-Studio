@@ -1,0 +1,41 @@
+{
+ "reel": "Reel 10 · Above Makkah",
+ "version": "nasheed review v1",
+ "note": "No Quran in this version. The recitation version (Al-Kahf 18:14) is kept unchanged as its own export.",
+ "seconds": 24.5,
+ "layers": [
+  {
+   "id": "picture",
+   "type": "picture",
+   "file": "https://cdn.pixabay.com/video/2024/01/25/198048-906522343_large.mp4",
+   "page": "https://pixabay.com/videos/id-198048/",
+   "licence": "Pixabay Content License",
+   "at": 0,
+   "seconds": 24.5,
+   "frameX": [
+    [
+     0,
+     625
+    ],
+    [
+     24.5,
+     650
+    ]
+   ],
+   "fadeIn": 0.25,
+   "fadeOut": 1.2,
+   "from": 5.3
+  },
+  {
+   "id": "nasheed",
+   "type": "nasheed",
+   "track": "18-hamd-nazeer-nadir",
+   "at": 0,
+   "seconds": 24.5,
+   "lufs": -14,
+   "fadeIn": 0.2,
+   "fadeOut": 0.9,
+   "from": 0
+  }
+ ]
+}

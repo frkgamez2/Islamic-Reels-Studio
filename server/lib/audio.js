@@ -1,5 +1,6 @@
 // Audio pipeline: fetch per-ayah recordings, build passage audio with EXACT verse
 // boundaries, analyse quality, and manage word-level timing (imported or human-verified).
+import { checkRealVoice } from './realvoice.js';
 import { verseJoinIssues } from './joins.js';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -109,7 +110,7 @@ export async function analyseAudio(file) {
  * Build the audio for a passage from a per-ayah source. Each verse occupies a known
  * interval because we assemble the file ourselves — the boundaries are exact, not detected.
  */
-export async function buildPassageAudio({ sourceId, surah, from, to, includeBasmala = true, gapMs = 450, leadInMs = 1200, tailMs = 1800 }) {
+export async function buildPassageAudio({ sourceId, surah, from, to, includeBasmala = true, gapMs = 450, leadInMs = 1200, tailMs = 1800, continuous = false }) {
   const folder = everyayahFolder(sourceId);
   const mq = folder ? null : mp3quranSource(sourceId);
   const up = isUpload(sourceId);
@@ -136,8 +137,8 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
     if (withBasmala) segs.push({ kind: 'basmala', surah: 1, ayah: 1, file: await fetchEveryAyah(folder, 0, 0, { basmala: true }) });
     for (let a = from; a <= to; a++) segs.push({ kind: 'ayah', surah, ayah: a, file: await fetchEveryAyah(folder, surah, a) });
   }
-  const key = createHash('sha1').update(JSON.stringify({ sourceId, folder, surah, from, to, withBasmala, gapMs, leadInMs, tailMs,
-    trims: segs.map((x) => x.trim || null), v: 4 })).digest('hex').slice(0, 16); // v4: trimmed ayahs get their edge fades (older cached passages clicked)
+  const key = createHash('sha1').update(JSON.stringify({ sourceId, folder, surah, from, to, withBasmala, gapMs, leadInMs, tailMs, ...(continuous ? { continuous } : {}),
+    trims: segs.map((x) => x.trim || null), v: 5 })).digest('hex').slice(0, 16); // v4: trimmed ayahs get their edge fades (older cached passages clicked); v5: the voice check
   const dir = path.join(config.cacheDir, 'passages', key);
   mkdirSync(dir, { recursive: true });
   const manifestFile = path.join(dir, 'manifest.json');
@@ -145,6 +146,8 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
 
   let t = leadInMs;
   const list = [];
+  // Consecutive ayahs of one full-surah recording stay one unbroken take: the reciter's own breaths and echo are kept.
+  const one = continuous && segs.every((s) => s.trim) ? { startMs: segs[0].trim.startMs, endMs: Math.max(...segs.map((s) => s.trim.endMs)) } : null;
   const silence = async (ms, name) => {
     const f = path.join(dir, name);
     await run('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', `anullsrc=r=${SR}:cl=stereo`, '-t', String(ms / 1000), '-c:a', 'pcm_s16le', f]);
@@ -153,7 +156,18 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
   list.push(await silence(leadInMs, 'lead.wav'));
   const gapFile = await silence(gapMs, 'gap.wav');
   const segments = [];
-  for (let i = 0; i < segs.length; i++) {
+  if (one) {
+    const take = path.join(dir, 'take.wav');
+    const dur = await toWav(segs[0].file, take, one);
+    list.push(take);
+    for (const [i, s] of segs.entries()) {
+      const wav = path.join(dir, `seg${i}.wav`); // measured only; the passage uses the unbroken take
+      const d = await toWav(s.file, wav, s.trim);
+      segments.push({ kind: s.kind, surah: s.surah, ayah: s.ayah, startMs: t + s.trim.startMs - one.startMs, endMs: t + s.trim.startMs - one.startMs + d, durationMs: d,
+        file: path.relative(config.storage, s.file), stats: await analyseAudio(wav), boundaryMethod: 'word-timing-edges', boundaryStatus: 'imported' });
+    }
+    t += dur;
+  } else for (let i = 0; i < segs.length; i++) {
     const s = segs[i];
     const wav = path.join(dir, `seg${i}.wav`);
     const dur = await toWav(s.file, wav, s.trim);
@@ -180,6 +194,7 @@ export async function buildPassageAudio({ sourceId, surah, from, to, includeBasm
   const joins = verseJoinIssues(out, segments);
   manifest.checks.issues.push(...joins);
   manifest.checks.joinsChecked = segments.length * 2;
+  manifest.voice = checkRealVoice(out);
   writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
   return manifest;
 }
@@ -333,7 +348,7 @@ export async function importMp3QuranFromDataset(sourceId, surah, { fetchImpl = f
   const timings = JSON.parse(await cached(`${slug}-${pad3(surah)}.json`, `${VOLTARO.base}/timings/${slug}/${pad3(surah)}.json`));
   const words = JSON.parse(await cached('hafs-words.json', `${VOLTARO.base}/hafs-words.json`));
   const csv = await cached('basmala_words.csv', `${VOLTARO.base}/basmala_words.csv`);
-  const [head, ...lines] = csv.trim().split('\n');
+  const [head, ...lines] = csv.trim().split(/\r?\n/);
   const cols = head.split(',');
   const basmalaWords = lines.map((l) => Object.fromEntries(l.split(',').map((v, i) => [cols[i], v])))
     .filter((r) => r.reciter === slug && Number(r.surah) === surah).map((r) => ({ ...r, word: Number(r.word) }));

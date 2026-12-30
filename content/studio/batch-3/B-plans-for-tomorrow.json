@@ -1,0 +1,91 @@
+{
+ "format": "reminder",
+ "name": "Plans for tomorrow",
+ "structure": "B",
+ "tail": 0.4,
+ "reference": "DhTgJkfoiek",
+ "instagram_sound": {
+  "link": "https://www.instagram.com/reel/DhTgJkfoiek/",
+  "name": "iragib • Original audio",
+  "start": 0
+ },
+ "plates": {
+  "rain-street": "rain-street",
+  "full-moon": "full-moon",
+  "moon-sea": "moon-sea"
+ },
+ "parts": [
+  {
+   "text": "Tonight, someone fell asleep",
+   "cls": "tiny low",
+   "seconds": 5.6,
+   "after": 1.2,
+   "step": 0.2,
+   "shots": [
+    {
+     "plate": "full-moon",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "night",
+     "exposure": 0.7
+    }
+   ]
+  },
+  {
+   "text": "with plans for tomorrow.",
+   "cls": "tiny",
+   "seconds": 5.1,
+   "after": 0.3,
+   "step": 0.2,
+   "shots": [
+    {
+     "plate": "rain-street",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "night",
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Don’t sleep before you pray.",
+   "cls": "tiny",
+   "seconds": 8.3,
+   "after": 1.4,
+   "step": 0.2,
+   "shots": [
+    {
+     "plate": "moon-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "grade": "night",
+     "exposure": 0.85
+    }
+   ]
+  }
+ ]
+}

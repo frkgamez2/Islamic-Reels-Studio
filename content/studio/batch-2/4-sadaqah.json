@@ -1,0 +1,179 @@
+{
+ "format": "reminder",
+ "name": "Sadaqah is not only money",
+ "reference": "DhI4Yiuo-Gx",
+ "tail": 0.6,
+ "music": [
+  {
+   "track": "Falling_Voices"
+  }
+ ],
+ "parts": [
+  {
+   "text": "Sadaqah.",
+   "cls": "one up",
+   "seconds": 4.6,
+   "step": 0,
+   "shots": [
+    {
+     "plate": "coins-in-hands",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.55,
+      1.2
+     ],
+     "grade": "mono",
+     "exposure": 1.1
+    },
+    {
+     "plate": "city-crowd",
+     "from": [
+      0.5,
+      0.6,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.6,
+      1.15
+     ],
+     "grade": "mono",
+     "exposure": 0.4,
+     "at": 1.6
+    },
+    {
+     "plate": "archway",
+     "from": [
+      0.5,
+      0.55,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.55,
+      1.3
+     ],
+     "grade": "mono",
+     "exposure": 0.6,
+     "at": 3.1
+    }
+   ]
+  },
+  {
+   "text": "You think it is *only money.*",
+   "cls": "hold up",
+   "seconds": 3.8,
+   "step": 0.18,
+   "shots": [
+    {
+     "plate": "coins-in-hands",
+     "from": [
+      0.5,
+      0.48,
+      1.5
+     ],
+     "to": [
+      0.5,
+      0.48,
+      1.35
+     ],
+     "grade": "mono",
+     "exposure": 0.6,
+     "melt": 0.5
+    }
+   ]
+  },
+  {
+   "hadith": {
+    "id": "nawawi_26",
+    "arabic": "وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",
+    "english": "And the good word is a charity.",
+    "reference": "Sahih al-Bukhari 2989 · Sahih Muslim 1009 · Nawawi 26"
+   },
+   "hush": 1.6,
+   "seconds": 5.6,
+   "shots": [
+    {
+     "plate": "father-and-child",
+     "from": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.25
+     ],
+     "grade": "mono",
+     "exposure": 0.5,
+     "blur": 0.4,
+     "melt": 1.0
+    }
+   ]
+  },
+  {
+   "hadith": {
+    "id": "nawawi_26",
+    "arabic": "وَتُمِيطُ الْأَذَى عَنْ الطَّرِيقِ صَدَقَةٌ",
+    "english": "and removing a harmful object from the road is a charity.",
+    "reference": "Sahih al-Bukhari 2989 · Sahih Muslim 1009 · Nawawi 26"
+   },
+   "seconds": 6.0,
+   "shots": [
+    {
+     "plate": "snow-road",
+     "from": [
+      0.5,
+      0.6,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.6,
+      1.3
+     ],
+     "grade": "mono",
+     "exposure": 0.42,
+     "melt": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Give one *before tonight.*",
+   "cls": "hold low",
+   "seconds": 4.2,
+   "step": 0.24,
+   "shots": [
+    {
+     "plate": "archway",
+     "from": [
+      0.5,
+      0.55,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.55,
+      1.05
+     ],
+     "grade": "mono",
+     "exposure": 0.9,
+     "melt": 1.0
+    }
+   ]
+  }
+ ],
+ "plates": {
+  "archway": "archway",
+  "city-crowd": "city-crowd",
+  "coins-in-hands": "coins-in-hands",
+  "father-and-child": "father-and-child",
+  "snow-road": "snow-road"
+ }
+}

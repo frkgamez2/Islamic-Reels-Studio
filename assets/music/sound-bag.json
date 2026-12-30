@@ -1,0 +1,626 @@
+{
+ "about": "The owner's Instagram sounds, identified. Rule of 27 December: the actual sound is matched to each reel; no AI singer, generic music, VocalSet or look-alike is ever put in its place. None of these has published permission for use inside a file, so a reel is timed to its sound and the sound is added with Instagram's own Use audio. \"track\" names an old studio track and is no longer used. quran: true means recitation, never placed under our own words. Readable version: content/studio/SOUND-LIBRARY.md.",
+ "sounds": [
+  {
+   "link": "https://www.instagram.com/reel/DhQ_xnWCH4m/",
+   "name": "LumiNoor, Sabr",
+   "favourite": true,
+   "for": [
+    "quote"
+   ],
+   "mood": "patience",
+   "track": "Landing_Voices",
+   "identified": null,
+   "tried": "Instagram now asks for a login; its label on 23 Dec read الحمد لله by Abdullah",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DeO5yx2pcpC/",
+   "name": "ace, no competition",
+   "for": [
+    "quote"
+   ],
+   "mood": "tender",
+   "track": "Quote_One_Voice",
+   "check": "The title means 'take me in your arms': read the words first",
+   "identified": null,
+   "tried": "Shazam at five speeds: no match ; Instagram labels it Halal Music • خذني بين ذراعيك",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/De69RSKKITF/",
+   "name": "Night city with a dua",
+   "for": [
+    "quote"
+   ],
+   "mood": "dua",
+   "track": "Quote_Three_Voice",
+   "identified": null,
+   "tried": "Shazam offered \"Mutlu Ol Yeter\" by Timuçin Esen, which does not fit; treated as unidentified",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhIi4wKihll/",
+   "name": "Through Our Lens, Alhamdulillah for every blessing",
+   "for": [
+    "quote"
+   ],
+   "mood": "gratitude",
+   "track": "Still_Water_Voices",
+   "identified": {
+    "title": "Ya Quluban (Slowed)",
+    "artist": "Abuxar",
+    "url": "https://www.shazam.com/track/683850239/ya-quluban-slowed",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DfNlJTZyUaX/",
+   "name": "Yousuf, Be kind",
+   "for": [
+    "quote"
+   ],
+   "mood": "kindness",
+   "track": "Quote_Two_Voice",
+   "identified": {
+    "title": "Fiya Hubbun Nasheed (Muffled)",
+    "artist": "Nasheed Harmony",
+    "url": "https://www.shazam.com/track/705956634/fiya-hubbun-nasheed-muffled",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DeMPcO2OiXh/",
+   "name": "FajaR, the more I think about death",
+   "for": [
+    "quote",
+    "reminder"
+   ],
+   "mood": "death",
+   "track": "Long_Echo_Voices",
+   "identified": {
+    "title": "Bika Moulhimi (Muffled)",
+    "artist": "Nasheed Harmony",
+    "label": "Nasheed Harmony",
+    "isrc": "QMFMF2637342",
+    "url": "https://www.shazam.com/track/717816117/bika-moulhimi-muffled",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/De6ETrPsHqt/",
+   "name": "The Worthy Muslims, last morning to pray Fajr",
+   "for": [
+    "reminder",
+    "sheikh"
+   ],
+   "mood": "sorrow",
+   "track": "With_Hardship_Voices",
+   "identified": {
+    "title": "الله يعلم",
+    "artist": "Abdulaziz Alrashed",
+    "label": "MAKAM Worldwide",
+    "isrc": "QZES62363387",
+    "url": "https://www.shazam.com/track/658251177/%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%B9%D9%84%D9%85",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhI4Yiuo-Gx/",
+   "name": "AEG Talks, Sadaka",
+   "for": [
+    "reminder"
+   ],
+   "mood": "charity",
+   "track": "Old_Well_Voices",
+   "check": "Sharp hits were measured in it, possibly drums: listen before using",
+   "identified": {
+    "title": "Where you are",
+    "artist": "Halal Beats",
+    "label": "SoundOn",
+    "isrc": "USANG2168086",
+    "url": "https://www.shazam.com/track/555470524/where-you-are",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgAiRYqScCY/",
+   "name": "Akhira Path, don't give up on your salah",
+   "for": [
+    "sheikh",
+    "reminder"
+   ],
+   "mood": "powerful",
+   "track": "Falling_Voices",
+   "identified": {
+    "title": "Miracles of Praying",
+    "artist": "Mufti Menk",
+    "label": "Injaz Digital",
+    "isrc": "QM6MZ2537425",
+    "url": "https://www.shazam.com/track/816882091/miracles-of-praying",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgSaDEgTDkK/",
+   "name": "Akhira Path, trust Allah even when you lose",
+   "for": [
+    "sheikh"
+   ],
+   "mood": "trust",
+   "track": "Falling_Voices",
+   "identified": null,
+   "tried": "Instagram now asks for a login",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgnDypRyCnA/",
+   "name": "Akhira Path, no barakah in haram",
+   "for": [
+    "sheikh"
+   ],
+   "mood": "calm",
+   "track": "Low_Light_Voices",
+   "identified": null,
+   "tried": "Shazam at five speeds: no match",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DfM2lqiTukT/",
+   "name": "Akhira Path, turn back to Allah",
+   "for": [
+    "sheikh",
+    "reminder"
+   ],
+   "mood": "repentance",
+   "track": "Low_Light_Voices",
+   "identified": {
+    "title": "Ila Rabbi",
+    "artist": "Abdulaziz Alrashed",
+    "url": "https://www.shazam.com/track/814955674/ila-rabbi",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgXgg8UtRcQ/",
+   "name": "Akhira Path, never look down on anyone",
+   "for": [
+    "sheikh",
+    "reminder"
+   ],
+   "mood": "humility",
+   "track": "Still_Water_Voices",
+   "identified": {
+    "title": "The Way Of The Tears Nasheed (Muffled)",
+    "artist": "Nasheed Harmony",
+    "url": "https://www.shazam.com/track/802174537/the-way-of-the-tears-nasheed-muffled",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhOM22WReIS/",
+   "name": "Yousaf, Makkah at night (Ahmed Bukhatir, Taweel Al Shawq)",
+   "for": [
+    "reminder",
+    "quote"
+   ],
+   "mood": "longing",
+   "track": "Old_Well_Voices",
+   "check": "A released nasheed with words: use it only through Instagram's own Use audio, or with the owner's permission",
+   "hits": [
+    0.3,
+    6.0,
+    9.2,
+    12.0
+   ],
+   "seconds": 17.6,
+   "identified": {
+    "title": "Taweel Al Shawq",
+    "artist": "Ahmed Bukhatir",
+    "label": "Ahmed Bukhatir",
+    "isrc": "TCAAZ1184823",
+    "url": "https://www.shazam.com/track/92053782/taweel-al-shawq",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhTgJkfoiek/",
+   "name": "iragib • Original audio, live view of the Kaaba",
+   "for": [
+    "reminder"
+   ],
+   "mood": "death",
+   "says": "A spoken poem asking whether death has not already called you",
+   "seconds": 19.4,
+   "hits": [
+    5.6,
+    7.9,
+    10.7,
+    12.1,
+    14.5,
+    16.9
+   ],
+   "identified": {
+    "title": "ايا من يدعي الفهم",
+    "artist": "Mishari Rashid Alafasy",
+    "label": "Alfan Music",
+    "isrc": "QZ79R1700178",
+    "url": "https://www.shazam.com/track/632322598/%D8%A7%D9%8A%D8%A7-%D9%85%D9%86-%D9%8A%D8%AF%D8%B9%D9%8A-%D8%A7%D9%84%D9%81%D9%87%D9%85",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Deq05kpT5MC/",
+   "name": "Original audio, Makkah",
+   "for": [
+    "quote",
+    "reminder"
+   ],
+   "mood": "gratitude",
+   "says": "Repeats \"Alhamdulillah for everything\" in Arabic and English",
+   "seconds": 40.2,
+   "hits": [
+    1.1,
+    4.5,
+    7.2,
+    9.1,
+    13.9,
+    17.3
+   ],
+   "identified": {
+    "title": "Allah Humma (Slowed + Reverb)",
+    "artist": "Siedd",
+    "label": "Makkah Records Inc",
+    "isrc": "QZPJ32348300",
+    "url": "https://www.shazam.com/track/695508592/allah-humma-slowed-reverb",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dgp-WjXIESh/",
+   "name": "Ömer, Alhamdulillah • Original audio",
+   "for": [
+    "quote"
+   ],
+   "mood": "awe",
+   "says": "A sung prayer to Allah; owner: good example of a quote with sound",
+   "seconds": 15.2,
+   "hits": [
+    2.3,
+    6.9,
+    9.3,
+    11.6,
+    13.9
+   ],
+   "identified": {
+    "title": "Where you are",
+    "artist": "Halal Beats",
+    "label": "SoundOn",
+    "isrc": "USANG2168086",
+    "url": "https://www.shazam.com/track/555470524/where-you-are",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DggLuShNCxv/",
+   "name": "Muhammad Zakariya • Original audio, near the Haram at night",
+   "for": [
+    "reminder"
+   ],
+   "mood": "night",
+   "says": "Words not made out",
+   "seconds": 9.4,
+   "identified": {
+    "title": "إلى ربي",
+    "artist": "Abdulaziz Alrashed",
+    "url": "https://www.shazam.com/track/812111706/%D8%A5%D9%84%D9%89-%D8%B1%D8%A8%D9%8A",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgAfQtFxOMs/",
+   "name": "Islamic museum tour (owner: good sound)",
+   "for": [
+    "quote"
+   ],
+   "mood": "history",
+   "says": "No words found",
+   "seconds": 25.7,
+   "identified": null,
+   "tried": "Shazam offered \"思い出のアルバム\" by Anna marie izquierdo, which does not fit; treated as unidentified",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dfu-f4no7C6/",
+   "name": "Muhammad Al Muqit, The Way of the Tears",
+   "for": [
+    "reminder",
+    "quote"
+   ],
+   "mood": "sorrow",
+   "says": "A released nasheed",
+   "seconds": 26.4,
+   "identified": {
+    "title": "The Way of the Tears",
+    "artist": "Muhammad Al Muqit",
+    "label": "Muhammad Al Muqit",
+    "isrc": "TCADW1851870",
+    "url": "https://www.shazam.com/track/341853685/the-way-of-the-tears",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhVZvxgIfIb/",
+   "name": "Muhammad Al Muqit, I Rise",
+   "for": [
+    "quote"
+   ],
+   "mood": "hope",
+   "says": "A released nasheed",
+   "seconds": 20.6,
+   "identified": {
+    "title": "I Rise",
+    "artist": "Muhammad Al Muqit",
+    "label": "Muhammad Al Muqit",
+    "isrc": "TCADW1851871",
+    "url": "https://www.shazam.com/track/424919982/i-rise",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhSp3k-tpBV/",
+   "name": "Sunset beach, Alhamdulillah and Bismillah",
+   "for": [
+    "quote"
+   ],
+   "mood": "new beginning",
+   "says": "Words not made out: may be recitation, listen first",
+   "seconds": 14.7,
+   "identified": null,
+   "tried": "Shazam at five speeds: no match",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dgp6u0JqAeD/",
+   "name": "peace_ofsoul98, mountain lake",
+   "for": [],
+   "mood": "creation",
+   "says": "Tagged #quran: treat as recitation until someone has listened",
+   "seconds": 12.2,
+   "quran": true,
+   "identified": null,
+   "tried": "Recognition timed out; tagged #quran",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgjpyPaMvc-/",
+   "name": "takheirr • Original audio, clock tower at dusk",
+   "for": [
+    "reminder"
+   ],
+   "mood": "makkah",
+   "says": "Words not made out: listen first",
+   "seconds": 10.4,
+   "identified": {
+    "title": "Where you are",
+    "artist": "Halal Beats",
+    "label": "SoundOn",
+    "isrc": "USANG2168086",
+    "url": "https://www.shazam.com/track/555470524/where-you-are",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgxgjYxobKS/",
+   "name": "El Khayr • وما الحياة الدنيا الا متاع الغرور, Kaaba",
+   "for": [],
+   "mood": "recitation",
+   "says": "Quran recitation",
+   "seconds": 19.8,
+   "quran": true,
+   "identified": null,
+   "tried": "Shazam at five speeds: no match",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgFqkpnMUaW/",
+   "name": "Ya Quluban Nasheed (Slowed), Al Nasheeds 2.0; the same recording as DhIi4wKihll",
+   "for": [
+    "quote",
+    "reminder"
+   ],
+   "mood": "forgiveness",
+   "says": "A released nasheed",
+   "seconds": 25.8,
+   "identified": {
+    "title": "Ya Quluban (Slowed)",
+    "artist": "Abuxar",
+    "url": "https://www.shazam.com/track/683850239/ya-quluban-slowed",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhCP6s0t7LX/",
+   "name": "May Allah write beautiful chapters for us in 2027",
+   "for": [
+    "quote"
+   ],
+   "mood": "new year",
+   "says": "Slow, almost no words",
+   "seconds": 22.7,
+   "identified": {
+    "title": "Tabsirah (Nightcore)",
+    "artist": "Sultanul Arifien",
+    "label": "Sukun Sound",
+    "isrc": "FRX872665739",
+    "url": "https://www.shazam.com/track/904803515/tabsirah-nightcore",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dg9wge_IZIT/",
+   "name": "Dubai sunset, His plan is always the best",
+   "for": [
+    "quote"
+   ],
+   "mood": "trust",
+   "says": "No clear words",
+   "seconds": 13.8,
+   "identified": {
+    "title": "Syahdu",
+    "artist": "Faris Dwitama",
+    "label": "Afrobeats Distro",
+    "isrc": "UK43Q2679949",
+    "url": "https://www.shazam.com/track/906905665/syahdu",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Ddwtc1lz4ka/",
+   "name": "Akhira Path, What happens when you put Allah first",
+   "for": [
+    "sheikh"
+   ],
+   "mood": "trust in Allah",
+   "says": "A speaker, 185 words a minute",
+   "seconds": 70,
+   "identified": {
+    "title": "The Way Of The Tears Nasheed (Muffled)",
+    "artist": "Nasheed Harmony",
+    "url": "https://www.shazam.com/track/802174537/the-way-of-the-tears-nasheed-muffled",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DewebDBRLU0/",
+   "name": "Fahim, Trust Allah",
+   "for": [
+    "narrated"
+   ],
+   "mood": "trust",
+   "says": "A voice, 179 words a minute, one line per phrase",
+   "seconds": 18.1,
+   "identified": null,
+   "tried": "Shazam at five speeds: no match",
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DfCL5BBJY6Q/",
+   "name": "ace, Why is this happening to me?",
+   "for": [
+    "narrated"
+   ],
+   "mood": "hardship",
+   "says": "A voice, 222 words a minute",
+   "seconds": 61.4,
+   "identified": {
+    "title": "في حب - عبدالله الجارالله أحمد النفيس",
+    "artist": "Abdullah Aljarallah & Al Sheikh Ahmad Alnufais",
+    "label": "Jahin Music",
+    "isrc": "QZHN72141127",
+    "url": "https://www.shazam.com/track/570717914/%D9%81%D9%8A-%D8%AD%D8%A8-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D8%A7%D9%84%D9%84%D9%87-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%86%D9%81%D9%8A%D8%B3",
+    "by": "Shazam, 26-27 Dec 2026"
+   },
+   "use": "Instagram only: Use audio"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DeztYUlotEz/",
+   "name": "Aiisha Dahir, Barzakh series",
+   "for": [
+    "quote"
+   ],
+   "mood": "akhirah",
+   "says": "No speech found",
+   "seconds": 70,
+   "identified": null,
+   "tried": "Shazam at five speeds: no match",
+   "use": "Instagram only: Use audio"
+  }
+ ],
+ "notHeard": [
+  {
+   "link": "https://www.instagram.com/p/DhP-2lZgOai/",
+   "note": "Owner: this one is great. Instagram asked for a login."
+  },
+  {
+   "link": "https://www.instagram.com/p/DhC1bOJiME1/",
+   "note": "Photo post, no sound given"
+  },
+  {
+   "link": "https://www.instagram.com/p/DgwvuLBiOVl/",
+   "note": "Photo post, no sound given"
+  },
+  {
+   "link": "https://www.instagram.com/p/DgpgSbjACGH/",
+   "note": "Photo post, no sound given"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgJwqIbNGo5/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DfV9o-Lgs32/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DbV5u1oJZWW/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dfg1cXjsdWu/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhW9m6ltXAY/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhPGJnMMyro/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/p/DhEiXWMioJR/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/p/Dgu8MnJKbyf/",
+   "note": "Instagram asked for a login, twice for the reels"
+  },
+  {
+   "link": "https://www.instagram.com/p/Dgz0SSCS_9v/",
+   "note": "Owner, 27 Dec: another good example of nasheed sound. deenivz_, reminder about death and Janazah. The public page opened but gave no sound file or sound name without a login."
+  }
+ ],
+ "otherReferences": [
+  {
+   "link": "https://youtu.be/VeZdVvPTrHY",
+   "title": "The Beauty of Existence (feat. Hamoud Al Qahtani)",
+   "artist": "Muhammad Al Muqit",
+   "album": "Anasheeds, Vol. 3",
+   "rights": "(P) 2018 Muhammad Al Muqit, through CD Baby; no reuse licence shown, so not in our files without the artist's written permission",
+   "mostReplayed": "0:46 and 2:02 to 2:15 on the MercifulServant upload of the song (4:21); not heard by the assistant",
+   "note": "Owner, 28 Dec: the reference for the audio direction"
+  }
+ ],
+ "chosenForReels": "content/studio/batch-6/placements.json"
+}

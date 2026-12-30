@@ -132,6 +132,10 @@ export async function runQc({ project, composed, renderResult, outFile }) {
 
   // ---------------- 3. Synchronisation
   if (composed.recitation) {
+    const voice = composed.sync.voice;
+    checks.push(check('religious', 'Real recitation, not a test tone', voice?.synthetic === false ? 'pass' : 'fail',
+      voice?.synthetic === false ? `The recording has the sound of a human voice (${Math.round(voice.evidence.topShare * 100)}% of the energy in its strongest partial; a tone has over 90%). This does not identify the reciter.`
+        : `${voice?.reason ?? 'The recording was not checked.'} This is not a finished recitation and cannot be published.`));
     const allVerified = composed.sync.boundaries.every((b) => b.status === 'verified');
     const cutAtWords = !allVerified && composed.sync.boundaries.every((b) => b.status === 'verified' || b.method === 'word-timing-edges');
     const byEar = composed.sync.boundaries.some((b) => b.method === 'human-ayah-marks');
@@ -214,7 +218,8 @@ export async function runQc({ project, composed, renderResult, outFile }) {
     const src = getSource(composed.attribution.sourceId);
     checks.push(check('rights', 'Recitation recording permissions', src.rights.publishable ? 'pass' : 'fail',
       src.rights.publishable ? `${src.license_status}; evidence: ${src.rights_evidence}` : `${src.rights.problems.join(' ')} Record written permission from the rights holder in Sources before publishing.`));
-    checks.push(check('rights', 'Reciter attribution shown', composed.attribution.reciter ? 'pass' : 'fail', `On screen: "Recited by ${composed.attribution.reciter}" and source "${composed.attribution.source}".`));
+    checks.push(check('rights', 'Reciter attribution shown', composed.attribution.reciter ? 'pass' : 'fail', composed.attribution.reciter ? `On screen: "Recited by ${composed.attribution.reciter}" and source "${composed.attribution.source}".`
+      : `No reciter is named: the recording's rights are not recorded, so it is marked as a private preview (source "${composed.attribution.source}").`));
   }
   for (const { asset: bg } of new Map((composed.styles ?? [composed.style]).map((x) => [x.asset.id, x])).values()) {
   const ownArt = bg.license === 'Original' && String(bg.id || '').startsWith('procedural:');

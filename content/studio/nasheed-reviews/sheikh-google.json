@@ -1,0 +1,41 @@
+{
+ "reel": "Reel 1 · Sheikh Google",
+ "version": "nasheed review v1",
+ "note": "The finished reel is a layer of its own and is not changed; the nasheed steps back while somebody speaks. It stops for \"the game is over\" and returns after it.",
+ "seconds": 36.83,
+ "layers": [
+  {
+   "id": "film",
+   "type": "film",
+   "file": "storage/finished/Reel1_FINAL_Sheikh-Google_add-nasheed.mp4",
+   "at": 0,
+   "seconds": 36.83,
+   "fadeIn": 0,
+   "fadeOut": 0
+  },
+  {
+   "id": "nasheed",
+   "type": "nasheed",
+   "track": "14-victory-march-24s",
+   "at": 0,
+   "seconds": 22.65,
+   "volumeDb": -2.4,
+   "duckDb": 4,
+   "fadeIn": 0.3,
+   "fadeOut": 0.12,
+   "from": 0.8
+  },
+  {
+   "id": "nasheed after the pause",
+   "type": "nasheed",
+   "track": "14-victory-march-24s",
+   "at": 23.9,
+   "seconds": 12.93,
+   "volumeDb": -2.4,
+   "duckDb": 4,
+   "fadeIn": 0.5,
+   "fadeOut": 1.2,
+   "from": 1.0
+  }
+ ]
+}

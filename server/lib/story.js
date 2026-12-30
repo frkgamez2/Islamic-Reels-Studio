@@ -40,7 +40,7 @@ export function checkStory(story) {
   const results = blocks.map((b) => {
     if (!STORY_TYPES.includes(b?.type)) return { type: b?.type, status: 'fail', issues: [{ level: 'fail', code: 'story-type', text: `A story part cannot be "${b?.type}".` }] };
     const r = checkBlock(b, { appDb: getDb() });
-    if (r.type === 'hadith' && r.status === 'review')
+    if (r.type === 'hadith' && r.issues.some((i) => i.code === 'hadith-unverified'))
       r.issues = [{ level: 'fail', code: 'hadith-unverified', text: 'Verify this hadith in the Hadith Library first: its collection, number and grading are shown on screen.' }];
     if (!['quran', 'hadith'].includes(b.type) && !clean(b.text)) r.issues.push({ level: 'fail', code: 'empty', text: 'This part has no text.' });
     r.status = r.issues.some((i) => i.level === 'fail') ? 'fail' : r.issues.length ? 'review' : 'pass';
