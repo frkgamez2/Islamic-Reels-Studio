@@ -1,0 +1,36 @@
+{
+ "status": "REJECTED by the owner on 28 December 2026. Kept only so it can be recovered; do not render or publish. The reels now use Quran recitation: content/studio/batch-8/.",
+ "about": "Which nasheed goes in which reel; no track is used twice. Reels 3, 4, 7 and 8 are Quran only: never a nasheed.",
+ "reels": [
+  {
+   "timeline": "madinah-aerial.json",
+   "track": "17-dua-mango",
+   "state": "REJECTED by the owner, 28 December 2026 (was: review version rendered, waiting for the owner to listen)"
+  },
+  {
+   "timeline": "makkah-aerial.json",
+   "track": "18-hamd-nazeer-nadir",
+   "state": "REJECTED by the owner, 28 December 2026 (was: review version rendered, waiting for the owner to listen)"
+  },
+  {
+   "timeline": "sheikh-google.json",
+   "track": "14-victory-march-24s",
+   "state": "REJECTED by the owner, 28 December 2026 (was: review version rendered, waiting for the owner to listen)"
+  },
+  {
+   "timeline": "before-the-sun-sets.json",
+   "track": "15-morning-serenity-24s",
+   "state": "REJECTED by the owner, 28 December 2026 (was: review version rendered, waiting for the owner to listen)"
+  },
+  {
+   "timeline": "the-cave.json",
+   "track": "16-steady-motivation-24s",
+   "state": "REJECTED by the owner, 28 December 2026 (was: review version rendered, waiting for the owner to listen)"
+  },
+  {
+   "timeline": "the-kaaba.json",
+   "track": "13-rising-hope-24s",
+   "state": "REJECTED by the owner, 28 December 2026 (was: review version rendered, waiting for the owner to listen)"
+  }
+ ]
+}

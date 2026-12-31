@@ -1,0 +1,153 @@
+{
+ "format": "reminder",
+ "plates": {
+  "sea-chair": "sea-chair",
+  "old-man-beach": "old-man-beach",
+  "sunset-people": "sunset-people",
+  "family-beach": "family-beach",
+  "sun-on-clouds": "sun-on-clouds"
+ },
+ "openNow": true,
+ "sound": {
+  "underSpeechDb": -7,
+  "inGapsDb": -4,
+  "musicOnlyDb": 0
+ },
+ "name": "Before 2027",
+ "structure": "Format 2",
+ "tail": 0.9,
+ "music": [
+  {
+   "track": "Year_Voices",
+   "from": 0.9
+  }
+ ],
+ "references": [
+  "https://www.instagram.com/reel/DhOM22WReIS/",
+  "https://www.instagram.com/reel/DhSp3k-tpBV/",
+  "https://www.instagram.com/reel/DhCP6s0t7LX/",
+  "https://www.instagram.com/reel/Dfu-f4no7C6/"
+ ],
+ "parts": [
+  {
+   "text": "*2026* took people",
+   "seconds": 4.0,
+   "cls": "heavy up",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "sea-chair",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 0.85
+    }
+   ]
+  },
+  {
+   "text": "we thought we would always have.",
+   "seconds": 5.0,
+   "cls": "heavy up",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "old-man-beach",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Ya Allah, have mercy on them.",
+   "seconds": 5.0,
+   "cls": "heavy up",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "sunset-people",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "And let *2027* bring us closer to You.",
+   "seconds": 5.6,
+   "cls": "heavy low",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "family-beach",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.65
+    }
+   ]
+  },
+  {
+   "text": "Ameen.",
+   "seconds": 3.6,
+   "cls": "heavy",
+   "after": 0.12,
+   "step": 0.07,
+   "shots": [
+    {
+     "plate": "sun-on-clouds",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "gold",
+     "exposure": 0.65
+    }
+   ]
+  }
+ ]
+}

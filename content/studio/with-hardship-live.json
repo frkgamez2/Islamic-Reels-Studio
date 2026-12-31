@@ -1,0 +1,368 @@
+{
+ "format": "reminder",
+ "name": "With Hardship (live action)",
+ "lead": 0.5,
+ "tail": 1.6,
+ "edition": "en.yusufali",
+ "narrator": {
+  "seed": 7,
+  "design": "A deep, soft, warm man's voice in his late thirties, speaking closely and tenderly to one friend who is hurting. Quiet, sincere and sad at first, gentle and hopeful at the end. Natural and human, unhurried, clear diction. Not an announcer.",
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "With_Hardship_Voices"
+  }
+ ],
+ "plates": {
+  "alone": "man-alone-window",
+  "rain": "rain-window",
+  "square": "man-before-mosque",
+  "curtain": "curtain-light",
+  "milky": "milky-way",
+  "stars": "stars",
+  "sunrise": "sunrise-mountains",
+  "mosque": "mosque-night",
+  "sujood": "sujood",
+  "dua": "dua-by-window",
+  "sunbeam": "mosque-sunbeam",
+  "golden": "mosque-golden-floor"
+ },
+ "parts": [
+  {
+   "text": "Some nights, you don't even have the words.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "plate": "alone",
+     "from": [
+      0.5,
+      0.5,
+      1.04
+     ],
+     "to": [
+      0.5,
+      0.56,
+      1.2
+     ],
+     "grade": "grief",
+     "dust": 0.25,
+     "exposure": 1.7
+    }
+   ]
+  },
+  {
+   "text": "You just sit there, and it hurts.",
+   "gap": 0.5,
+   "shots": [
+    {
+     "plate": "rain",
+     "grade": "night",
+     "from": [
+      0.62,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.58,
+      0.5,
+      1.2
+     ],
+     "exposure": 0.8
+    }
+   ]
+  },
+  {
+   "text": "You smile for everyone, and then the door closes.",
+   "stress": [
+    "everyone"
+   ],
+   "gap": 0.5,
+   "shots": [
+    {
+     "plate": "square",
+     "grade": "night",
+     "from": [
+      0.46,
+      0.46,
+      1.12
+     ],
+     "to": [
+      0.46,
+      0.5,
+      1.02
+     ],
+     "exposure": 0.95
+    },
+    {
+     "at": "and",
+     "plate": "curtain",
+     "grade": "grief",
+     "from": [
+      0.55,
+      0.45,
+      1.1
+     ],
+     "to": [
+      0.6,
+      0.42,
+      1.3
+     ],
+     "exposure": [
+      1.15,
+      0.4
+     ],
+     "dust": 0.3
+    }
+   ]
+  },
+  {
+   "text": "But the One who made you has seen every part of it.",
+   "stress": [
+    "every"
+   ],
+   "gap": 0.4,
+   "place": "mid",
+   "shots": [
+    {
+     "plate": "milky",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.52,
+      1.25
+     ],
+     "to": [
+      0.5,
+      0.47,
+      1.02
+     ],
+     "exposure": 1.25,
+     "melt": 1.2
+    }
+   ]
+  },
+  {
+   "text": "And He told you.",
+   "gap": 0.55,
+   "place": "mid",
+   "shots": [
+    {
+     "plate": "stars",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.45,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.4,
+      1.12
+     ],
+     "exposure": 1.2
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 94,
+    "from": 5,
+    "edition": "en.yusufali"
+   },
+   "seconds": 4.8,
+   "shots": [
+    {
+     "plate": "stars",
+     "grade": "night",
+     "clipFrom": 2,
+     "from": [
+      0.5,
+      0.4,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.38,
+      1.18
+     ],
+     "blur": 3,
+     "dim": 0.62,
+     "melt": 1.1,
+     "glow": 0
+    }
+   ]
+  },
+  {
+   "text": "And then, He said it again.",
+   "stress": [
+    "again"
+   ],
+   "gap": 0.5,
+   "place": "mid",
+   "shots": [
+    {
+     "plate": "milky",
+     "clipFrom": 4,
+     "grade": "night",
+     "from": [
+      0.5,
+      0.45,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.42,
+      1.2
+     ],
+     "exposure": 1.2,
+     "melt": 1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 94,
+    "from": 6,
+    "edition": "en.yusufali"
+   },
+   "seconds": 4.8,
+   "shots": [
+    {
+     "plate": "milky",
+     "grade": "dawn",
+     "clipFrom": 5,
+     "from": [
+      0.5,
+      0.42,
+      1.2
+     ],
+     "to": [
+      0.5,
+      0.42,
+      1.26
+     ],
+     "blur": 3,
+     "dim": 0.55,
+     "melt": 1.1,
+     "glow": 0
+    }
+   ]
+  },
+  {
+   "text": "Not after the hardship. With it.",
+   "stress": [
+    "With"
+   ],
+   "gap": 0.7,
+   "shots": [
+    {
+     "plate": "sunrise",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.02
+     ],
+     "to": [
+      0.56,
+      0.47,
+      1.16
+     ],
+     "exposure": [
+      0.55,
+      0.95
+     ],
+     "melt": 1.4
+    }
+   ]
+  },
+  {
+   "text": "So tonight, before you sleep, put your forehead on the ground, and tell Him everything.",
+   "stress": [
+    "everything"
+   ],
+   "gap": 0.6,
+   "shots": [
+    {
+     "plate": "mosque",
+     "grade": "gold",
+     "from": [
+      0.45,
+      0.42,
+      1.1
+     ],
+     "to": [
+      0.45,
+      0.42,
+      1.02
+     ],
+     "exposure": 0.8
+    },
+    {
+     "at": "put",
+     "plate": "sujood",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.55,
+      1.3
+     ],
+     "exposure": 0.85,
+     "dust": 0.6
+    },
+    {
+     "at": "and",
+     "plate": "dua",
+     "grade": "gold",
+     "from": [
+      0.53,
+      0.46,
+      1.08
+     ],
+     "to": [
+      0.55,
+      0.5,
+      1.2
+     ],
+     "exposure": 1.3,
+     "dust": 0.5
+    }
+   ]
+  },
+  {
+   "text": "He is near.",
+   "stress": [
+    "near"
+   ],
+   "gap": 1.2,
+   "shots": [
+    {
+     "plate": "sunbeam",
+     "grade": "gold",
+     "from": [
+      0.5,
+      0.52,
+      1.22
+     ],
+     "to": [
+      0.5,
+      0.48,
+      1.02
+     ],
+     "exposure": [
+      0.85,
+      1.05
+     ],
+     "dust": 0.8,
+     "melt": 1.1
+    }
+   ]
+  }
+ ]
+}

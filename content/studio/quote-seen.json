@@ -1,0 +1,62 @@
+{
+ "format": "reminder",
+ "name": "Quote: He saw",
+ "lead": 0,
+ "tail": 0.4,
+ "music": [
+  {
+   "track": "Quote_Two_Voice"
+  }
+ ],
+ "plates": {
+  "man-alone-window": "man-alone-window",
+  "milky-way": "milky-way"
+ },
+ "parts": [
+  {
+   "text": "No one saw you *holding it in.*",
+   "seconds": 6.4,
+   "step": 0.24,
+   "shots": [
+    {
+     "plate": "man-alone-window",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "to": [
+      0.5,
+      0.47,
+      1.2
+     ],
+     "exposure": 1
+    }
+   ]
+  },
+  {
+   "text": "*Allah did.*",
+   "seconds": 7.2,
+   "step": 0.34,
+   "shots": [
+    {
+     "plate": "milky-way",
+     "grade": "night",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.46,
+      1.04
+     ],
+     "exposure": 1.05,
+     "melt": 1.3
+    }
+   ]
+  }
+ ]
+}

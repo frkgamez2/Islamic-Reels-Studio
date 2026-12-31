@@ -1,0 +1,1331 @@
+{
+ "format": "story",
+ "kind": "fiction",
+ "title": "An original story",
+ "titleSeconds": 3.6,
+ "name": "The Lamp at the Old Well",
+ "cast": {
+  "hamid": {
+   "name": "Hamid",
+   "skin": "#d9a273",
+   "robe": "#2f9097",
+   "trim": "#e6ae4e",
+   "wrap": "#f7edd8",
+   "wear": "cap",
+   "scale": 0.72,
+   "child": true
+  },
+  "father": {
+   "name": "Hamid's father",
+   "skin": "#cf9566",
+   "robe": "#c2935a",
+   "trim": "#6a3d25",
+   "wrap": "#efe2c8",
+   "beard": "#3f2d22",
+   "cloak": "#7a5540"
+  },
+  "mother": {
+   "name": "Hamid's mother",
+   "skin": "#dba67a",
+   "robe": "#a8567a",
+   "trim": "#e6b85c",
+   "wrap": "#f3cdb4",
+   "wear": "scarf",
+   "scale": 0.95
+  },
+  "merchant": {
+   "name": "the merchant",
+   "skin": "#c48a5a",
+   "robe": "#bf3f33",
+   "trim": "#f0c060",
+   "wrap": "#f3c96a",
+   "beard": "#8a8480"
+  },
+  "baker": {
+   "name": "the baker",
+   "skin": "#dba67a",
+   "robe": "#e8dcc2",
+   "trim": "#8a5a34",
+   "wrap": "#fff6e4",
+   "wear": "cap",
+   "beard": "#4a3022"
+  }
+ },
+ "narrator": {
+  "design": "A warm, soft-spoken storyteller in his forties with a gentle, low, slightly textured voice, telling a bedtime tale by lamplight. Intimate and natural, with real wonder, quiet tension when the storm comes, and deep tenderness at the end. Unhurried, thoughtful pauses, clear diction. Never an announcer.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "Lonely_Mountain",
+   "from": 4,
+   "gain": 1
+  },
+  {
+   "track": "Nostalgic_Piano",
+   "from": 0,
+   "part": 11,
+   "offset": -0.3,
+   "gain": 2
+  }
+ ],
+ "parts": [
+  {
+   "text": "Every night, somebody lit the lamp at the old well. And nobody knew who.",
+   "gap": 0.3,
+   "stress": [
+    "nobody"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       3.0,
+       2.5,
+       2.9
+      ],
+      "look": [
+       1.45,
+       2.95,
+       0.5
+      ],
+      "fov": 36,
+      "to": [
+       2.55,
+       2.75,
+       2.2
+      ]
+     },
+     "set": {
+      "lamp": 0,
+      "lampTo": 1,
+      "lampAt": 0.35,
+      "lampFor": 0.35
+     },
+     "sound": [
+      [
+       "flame",
+       0.35,
+       -9
+      ]
+     ]
+    },
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       5.2,
+       1.6,
+       8.6
+      ],
+      "look": [
+       0.3,
+       2.1,
+       0
+      ],
+      "fov": 44,
+      "to": [
+       7.0,
+       2.8,
+       13
+      ]
+     },
+     "at": "nobody",
+     "set": {
+      "lamp": 1
+     }
+    }
+   ]
+  },
+  {
+   "text": "Travellers could see it from miles away. It led them to water.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       19,
+       3.6,
+       52
+      ],
+      "look": [
+       3,
+       2.6,
+       0
+      ],
+      "fov": 34,
+      "to": [
+       16,
+       4.6,
+       49
+      ]
+     },
+     "set": {
+      "lamp": 1,
+      "caravan": [
+       25,
+       60,
+       3,
+       8
+      ]
+     },
+     "lampPower": 60
+    },
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       4.6,
+       1.0,
+       5.4
+      ],
+      "look": [
+       -1.5,
+       1.7,
+       -4
+      ],
+      "fov": 46,
+      "to": [
+       3.6,
+       1.2,
+       6.2
+      ]
+     },
+     "at": "led",
+     "set": {
+      "lamp": 1,
+      "caravan": [
+       -16,
+       -4.6,
+       14,
+       -4.0
+      ]
+     },
+     "lampPower": 36
+    }
+   ]
+  },
+  {
+   "text": "In the market, everyone had a guess. The baker? The merchant? He just smiled, and didn't say no.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "world": "town",
+     "time": "day",
+     "cam": {
+      "from": [
+       0,
+       3.2,
+       12
+      ],
+      "look": [
+       0,
+       2.7,
+       -12
+      ],
+      "fov": 48,
+      "to": [
+       0,
+       2.0,
+       9.6
+      ]
+     },
+     "actors": [
+      {
+       "id": "baker",
+       "pos": [
+        -1.9,
+        2.5
+       ],
+       "to": [
+        -1.5,
+        5
+       ]
+      },
+      {
+       "id": "mother",
+       "pos": [
+        0.75,
+        1.8
+       ],
+       "rot": -1.2,
+       "act": "talk"
+      },
+      {
+       "id": "merchant",
+       "pos": [
+        -0.35,
+        1.5
+       ],
+       "rot": 1.3,
+       "act": "hand",
+       "mood": "proud"
+      }
+     ]
+    },
+    {
+     "world": "town",
+     "time": "day",
+     "cam": {
+      "from": [
+       -1.9,
+       1.55,
+       3.9
+      ],
+      "look": [
+       -2.45,
+       1.42,
+       1.9
+      ],
+      "fov": 36,
+      "to": [
+       -2.0,
+       1.5,
+       3.6
+      ]
+     },
+     "at": "baker",
+     "actors": [
+      {
+       "id": "baker",
+       "pos": [
+        -2.5,
+        1.8
+       ],
+       "rot": 0.25,
+       "act": "open",
+       "mood": "awe",
+       "look": "camera"
+      }
+     ]
+    },
+    {
+     "world": "town",
+     "time": "day",
+     "cam": {
+      "from": [
+       2.0,
+       1.5,
+       4.0
+      ],
+      "look": [
+       2.3,
+       1.42,
+       2.0
+      ],
+      "fov": 36,
+      "to": [
+       2.1,
+       1.5,
+       3.3
+      ]
+     },
+     "at": "merchant",
+     "actors": [
+      {
+       "id": "merchant",
+       "pos": [
+        2.3,
+        1.9
+       ],
+       "rot": -0.15,
+       "act": "hand",
+       "mood": "calm",
+       "moodAt": [
+        0.7,
+        "proud"
+       ],
+       "look": "camera"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But after dark, a boy named Hamid carried his family's last cup of oil up the dune.",
+   "gap": 0.25,
+   "stress": [
+    "hamid",
+    "last"
+   ],
+   "shots": [
+    {
+     "world": "town",
+     "time": "night",
+     "cam": {
+      "from": [
+       -0.6,
+       1.0,
+       7.4
+      ],
+      "look": [
+       0.3,
+       1.5,
+       0
+      ],
+      "fov": 46,
+      "to": [
+       -0.4,
+       1.2,
+       6.4
+      ]
+     },
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        0.5,
+        -3.5
+       ],
+       "to": [
+        0.2,
+        3.2
+       ],
+       "hold": "jug",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       -6.2,
+       1.15,
+       10.4
+      ],
+      "look": [
+       -7.4,
+       1.0,
+       7.6
+      ],
+      "fov": 38,
+      "to": [
+       -3.9,
+       1.15,
+       8.4
+      ],
+      "lookTo": [
+       -5.2,
+       1.0,
+       5.4
+      ]
+     },
+     "at": "last",
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        -7.8,
+        8.4
+       ],
+       "to": [
+        -5.0,
+        5.6
+       ],
+       "hold": "jug",
+       "mood": "smile",
+       "tilt": 0.1
+      }
+     ],
+     "set": {
+      "lamp": 0
+     }
+    }
+   ]
+  },
+  {
+   "text": "His own home stayed dark.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "world": "room",
+     "time": "inside",
+     "cam": {
+      "from": [
+       -1.6,
+       1.5,
+       3.0
+      ],
+      "look": [
+       0.6,
+       0.8,
+       -1.8
+      ],
+      "fov": 46,
+      "to": [
+       -1.3,
+       1.45,
+       2.7
+      ]
+     },
+     "actors": [
+      {
+       "id": "mother",
+       "pos": [
+        1.0,
+        -1.6
+       ],
+       "rot": -0.5,
+       "act": "sit",
+       "mood": "tired"
+      }
+     ],
+     "set": {
+      "lamp": 0.35,
+      "lampTo": 0.04,
+      "lampAt": 0.3,
+      "lampFor": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "text": "His mother asked him why. Because someone out there is thirsty, he said.",
+   "gap": 0.35,
+   "stress": [
+    "thirsty"
+   ],
+   "shots": [
+    {
+     "world": "room",
+     "time": "inside",
+     "cam": {
+      "from": [
+       -1.7,
+       1.35,
+       1.5
+      ],
+      "look": [
+       0.55,
+       1.05,
+       -1.0
+      ],
+      "fov": 40,
+      "to": [
+       -1.45,
+       1.35,
+       1.3
+      ]
+     },
+     "actors": [
+      {
+       "id": "mother",
+       "pos": [
+        1.0,
+        -1.2
+       ],
+       "rot": -0.95,
+       "act": "talk",
+       "mood": "worried",
+       "look": [
+        -0.1,
+        0.9,
+        -0.4
+       ]
+      },
+      {
+       "id": "hamid",
+       "pos": [
+        -0.1,
+        -0.5
+       ],
+       "rot": 2.1,
+       "hold": "jug",
+       "mood": "calm",
+       "look": [
+        1.0,
+        1.5,
+        -1.2
+       ]
+      }
+     ],
+     "set": {
+      "lamp": 0.45
+     }
+    },
+    {
+     "world": "room",
+     "time": "inside",
+     "cam": {
+      "from": [
+       1.0,
+       1.2,
+       0.75
+      ],
+      "look": [
+       -0.12,
+       0.98,
+       -0.5
+      ],
+      "fov": 34,
+      "to": [
+       0.85,
+       1.15,
+       0.55
+      ]
+     },
+     "at": "Because",
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        -0.15,
+        -0.5
+       ],
+       "rot": 0.75,
+       "hold": "jug",
+       "mood": "smile",
+       "look": [
+        1.3,
+        1.45,
+        0.1
+       ],
+       "speaks": true
+      }
+     ],
+     "set": {
+      "lamp": 0.5
+     },
+     "fill": 3.6
+    }
+   ]
+  },
+  {
+   "text": "Then the winter storm came. The wind blew out every light in the desert.",
+   "gap": 0.25,
+   "stress": [
+    "every"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "storm",
+     "cam": {
+      "from": [
+       -14,
+       5.5,
+       10
+      ],
+      "look": [
+       -26,
+       6,
+       -90
+      ],
+      "fov": 38,
+      "to": [
+       -13,
+       5.8,
+       9
+      ]
+     },
+     "set": {
+      "lamp": 0,
+      "wind": 0.9,
+      "lights": 1,
+      "lightsTo": 0.0,
+      "haze": 4
+     },
+     "sound": [
+      [
+       "wind",
+       0,
+       -8,
+       6
+      ]
+     ]
+    },
+    {
+     "world": "desert",
+     "time": "storm",
+     "cam": {
+      "from": [
+       3.1,
+       2.3,
+       3.1
+      ],
+      "look": [
+       1.4,
+       2.8,
+       0.5
+      ],
+      "fov": 38,
+      "to": [
+       2.7,
+       2.4,
+       2.6
+      ]
+     },
+     "at": "blew",
+     "set": {
+      "lamp": 1,
+      "lampTo": 0,
+      "lampAt": 0.55,
+      "lampFor": 0.3,
+      "wind": 1
+     },
+     "sound": [
+      [
+       "wind",
+       0,
+       -7,
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Hamid climbed anyway.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "storm",
+     "cam": {
+      "from": [
+       -2.6,
+       1.0,
+       8.6
+      ],
+      "look": [
+       -4.5,
+       1.0,
+       5.0
+      ],
+      "fov": 40,
+      "to": [
+       -1.8,
+       1.1,
+       7.8
+      ]
+     },
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        -5.6,
+        5.6
+       ],
+       "to": [
+        -4.1,
+        4.6
+       ],
+       "push": true,
+       "hold": "jug",
+       "mood": "worried"
+      }
+     ],
+     "set": {
+      "lamp": 0,
+      "wind": 1
+     },
+     "sound": [
+      [
+       "wind",
+       0,
+       -8,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He cupped the flame in both hands, and he waited until morning.",
+   "gap": 0.3,
+   "stress": [
+    "waited"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "storm",
+     "cam": {
+      "from": [
+       1.0,
+       1.05,
+       3.5
+      ],
+      "look": [
+       1.5,
+       0.95,
+       1.7
+      ],
+      "fov": 32,
+      "to": [
+       1.12,
+       1.02,
+       3.05
+      ]
+     },
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        1.5,
+        1.7
+       ],
+       "rot": -0.2,
+       "act": "cup",
+       "mood": "worried",
+       "moodAt": [
+        1.1,
+        "calm"
+       ],
+       "wind": 0.7,
+       "hold": "flame"
+      }
+     ],
+     "set": {
+      "lamp": 1,
+      "wind": 0.8
+     },
+     "sound": [
+      [
+       "wind",
+       0,
+       -10,
+       6
+      ]
+     ],
+     "lampPower": 1.6
+    },
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       5.2,
+       1.8,
+       8.4
+      ],
+      "look": [
+       1.0,
+       1.9,
+       0.4
+      ],
+      "fov": 40,
+      "to": [
+       6.4,
+       2.3,
+       10.4
+      ]
+     },
+     "at": "waited",
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        2.1,
+        2.3
+       ],
+       "rot": 0.6,
+       "act": "sit",
+       "mood": "tired"
+      }
+     ],
+     "set": {
+      "lamp": 1,
+      "wind": 0.35
+     },
+     "lampPower": 44
+    }
+   ]
+  },
+  {
+   "text": "At sunrise, one lost traveller stumbled out of the sand.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       5.4,
+       1.0,
+       -9.5
+      ],
+      "look": [
+       4.0,
+       1.5,
+       -16
+      ],
+      "fov": 40,
+      "to": [
+       4.8,
+       1.0,
+       -8.8
+      ]
+     },
+     "actors": [
+      {
+       "id": "father",
+       "pos": [
+        5.4,
+        -19
+       ],
+       "to": [
+        3.7,
+        -14.6
+       ],
+       "hold": "staff",
+       "mood": "tired"
+      }
+     ],
+     "set": {
+      "lamp": 0.7,
+      "wind": 0.12
+     }
+    }
+   ]
+  },
+  {
+   "text": "He had followed a single light.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       5.9,
+       2.1,
+       -10.2
+      ],
+      "look": [
+       1.3,
+       1.9,
+       0.5
+      ],
+      "fov": 34,
+      "to": [
+       5.5,
+       2.1,
+       -9.4
+      ]
+     },
+     "actors": [
+      {
+       "id": "father",
+       "pos": [
+        3.9,
+        -6.0
+       ],
+       "to": [
+        3.4,
+        -4.8
+       ],
+       "hold": "staff"
+      },
+      {
+       "id": "hamid",
+       "pos": [
+        1.7,
+        1.0
+       ],
+       "rot": 2.8,
+       "act": "sit",
+       "mood": "asleep"
+      }
+     ],
+     "set": {
+      "lamp": 1
+     },
+     "lampPower": 30
+    }
+   ]
+  },
+  {
+   "text": "Hamid looked up.",
+   "gap": 0.3,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       2.5,
+       0.85,
+       -1.0
+      ],
+      "look": [
+       1.72,
+       0.72,
+       1.0
+      ],
+      "fov": 30,
+      "to": [
+       2.38,
+       0.85,
+       -0.7
+      ]
+     },
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        1.7,
+        1.0
+       ],
+       "rot": 2.75,
+       "act": "sit",
+       "mood": "asleep",
+       "moodAt": [
+        0.45,
+        "awe"
+       ],
+       "tilt": -0.05,
+       "look": [
+        3.4,
+        1.6,
+        -4
+       ]
+      }
+     ],
+     "set": {
+      "lamp": 1
+     }
+    }
+   ]
+  },
+  {
+   "text": "It was his father.",
+   "gap": 0.4,
+   "stress": [
+    "father"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       2.55,
+       1.35,
+       0.1
+      ],
+      "look": [
+       3.2,
+       1.5,
+       -3.2
+      ],
+      "fov": 32,
+      "to": [
+       2.7,
+       1.42,
+       -0.6
+      ]
+     },
+     "actors": [
+      {
+       "id": "father",
+       "pos": [
+        3.2,
+        -3.2
+       ],
+       "rot": -0.35,
+       "mood": "awe",
+       "moodAt": [
+        0.5,
+        "tears"
+       ],
+       "look": [
+        2.4,
+        0.8,
+        1.2
+       ],
+       "hold": "staff"
+      }
+     ],
+     "set": {
+      "lamp": 1
+     }
+    }
+   ]
+  },
+  {
+   "text": "He had been missing for two years.",
+   "gap": 0.4,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       0.1,
+       1.15,
+       -3.6
+      ],
+      "look": [
+       2.55,
+       1.05,
+       -1.0
+      ],
+      "fov": 38,
+      "to": [
+       0.5,
+       1.1,
+       -3.3
+      ]
+     },
+     "actors": [
+      {
+       "id": "father",
+       "pos": [
+        2.8,
+        -1.5
+       ],
+       "rot": -0.75,
+       "act": "embrace",
+       "mood": "tears",
+       "tilt": 0.12
+      },
+      {
+       "id": "hamid",
+       "pos": [
+        2.42,
+        -1.08
+       ],
+       "rot": 2.35,
+       "act": "open",
+       "mood": "joy",
+       "tilt": -0.25
+      }
+     ],
+     "set": {
+      "lamp": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "text": "The boy never told the town who lit the lamp. He didn't need to.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "world": "town",
+     "time": "day",
+     "cam": {
+      "from": [
+       -0.2,
+       1.3,
+       8.4
+      ],
+      "look": [
+       0.3,
+       1.8,
+       -6
+      ],
+      "fov": 46,
+      "to": [
+       0,
+       1.5,
+       9.2
+      ]
+     },
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        0.35,
+        1.5
+       ],
+       "to": [
+        0.25,
+        5.4
+       ],
+       "mood": "smile"
+      },
+      {
+       "id": "father",
+       "pos": [
+        1.15,
+        1.3
+       ],
+       "to": [
+        1.0,
+        5.1
+       ],
+       "mood": "calm"
+      },
+      {
+       "id": "merchant",
+       "pos": [
+        -1.9,
+        1.2
+       ],
+       "rot": 0.9,
+       "act": "talk",
+       "mood": "proud"
+      },
+      {
+       "id": "baker",
+       "pos": [
+        -1.15,
+        1.9
+       ],
+       "rot": -1.9,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "world": "desert",
+     "time": "dusk",
+     "cam": {
+      "from": [
+       5.0,
+       1.3,
+       5.6
+      ],
+      "look": [
+       1.3,
+       1.9,
+       0.4
+      ],
+      "fov": 40,
+      "to": [
+       4.4,
+       1.4,
+       5.0
+      ]
+     },
+     "at": "didn't",
+     "actors": [
+      {
+       "id": "hamid",
+       "pos": [
+        2.3,
+        1.6
+       ],
+       "rot": -2.6,
+       "act": "reach",
+       "mood": "smile"
+      },
+      {
+       "id": "father",
+       "pos": [
+        3.3,
+        1.5
+       ],
+       "rot": -2.0,
+       "mood": "proud"
+      }
+     ],
+     "set": {
+      "lamp": 0,
+      "lampTo": 1,
+      "lampAt": 0.5,
+      "lampFor": 0.4
+     },
+     "sound": [
+      [
+       "flame",
+       0.5,
+       -10
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Allah knew.",
+   "gap": 0.7,
+   "stress": [
+    "allah",
+    "knew"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       4.2,
+       1.5,
+       6.4
+      ],
+      "look": [
+       1.2,
+       3.0,
+       0
+      ],
+      "fov": 42,
+      "to": [
+       4.4,
+       1.6,
+       6.8
+      ],
+      "lookTo": [
+       1.2,
+       5.2,
+       0
+      ]
+     },
+     "set": {
+      "lamp": 1
+     },
+     "out": "cut"
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 99,
+    "from": 7
+   },
+   "seconds": 6.8,
+   "last": true,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       4.4,
+       1.6,
+       6.8
+      ],
+      "look": [
+       1.2,
+       5.2,
+       0
+      ],
+      "fov": 42,
+      "to": [
+       4.6,
+       1.9,
+       7.4
+      ],
+      "lookTo": [
+       1.2,
+       7.4,
+       0
+      ]
+     },
+     "set": {
+      "lamp": 1
+     },
+     "in": "cut",
+     "sound": [
+      [
+       "wind",
+       0.3,
+       -27,
+       7
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

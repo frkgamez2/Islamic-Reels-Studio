@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Free coding agent: Aider on the creator AI router (Gemini, Groq, Workers AI, OpenRouter with automatic fallback).
+#   ai-code [auto|fast|coding|strong] "task" [files...]    run inside any of the four repos
+#   auto (default): strong for design/refactor/security/architecture work, fast for short single-step tasks, else coding.
+# Needs: OMNIROUTE_BASE_URL (router /v1 URL) and OMNIROUTE_API_KEY (router client key) in the environment.
+# Aider edits files, runs the repo's tests after each edit (--auto-test) and fixes failures, and commits each
+# change on the current branch. It never pushes; review with `git log -p` and push yourself.
+set -euo pipefail
+tier=auto; case "${1:-}" in auto|fast|coding|strong) tier=$1; shift;; esac
+task=${1:?usage: ai-code [auto|fast|coding|strong] "task" [files...]}; shift
+if [ "$tier" = auto ]; then
+  if grep -qiE 'refactor|architect|redesign|security|migrat|concurren|race condition' <<<"$task"; then tier=strong
+  elif [ ${#task} -lt 160 ] && [ $# -le 1 ]; then tier=fast
+  else tier=coding; fi
+  echo "ai-code: tier $tier (auto)" >&2
+fi
+: "${OMNIROUTE_BASE_URL:?set OMNIROUTE_BASE_URL}" "${OMNIROUTE_API_KEY:?set OMNIROUTE_API_KEY}"
+export OPENAI_API_BASE=$OMNIROUTE_BASE_URL OPENAI_API_KEY=$OMNIROUTE_API_KEY
+branch=$(git rev-parse --abbrev-ref HEAD)
+case "$branch" in main|master) echo "refusing to run on $branch: switch to a working branch" >&2; exit 1;; esac
+if [ -n "${AI_CODE_TEST_CMD:-}" ]; then test_cmd=$AI_CODE_TEST_CMD; [ "$test_cmd" = none ] && test_cmd=""
+elif [ -f package.json ] && grep -q '"test"' package.json; then test_cmd="npm test --silent"
+elif [ -f pyproject.toml ] || [ -d tests ]; then test_cmd="python3 -m pytest -q -x"
+else test_cmd=""; fi
+read_args=(--read "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/CONVENTIONS.md"); for f in CLAUDE.md AGENTS.md CONVENTIONS.md docs/BUILD-PLAYBOOK.md creator-intelligence/QUALITY.md; do [ -f "$f" ] && read_args+=(--read "$f"); done
+g=$(git rev-parse --git-dir); grep -qxF ".aider*" "$g/info/exclude" 2>/dev/null || echo ".aider*" >> "$g/info/exclude"
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# AI_CODE_MODEL pins a router chain ("provider/model,provider/model"); the workflow uses it to retry on other providers.
+# Search/replace edits ("diff"): only changed lines are sent back, so a reply cut short fails to apply instead of
+# truncating the file (run 50889814460: "whole" rewrites of a 490-line file were cut at 0.4k-1k tokens).
+settings="$here/aider-models.yml"; meta="$here/aider-metadata.json"
+if [ -n "${AI_CODE_MODEL:-}" ]; then  # a pinned chain needs its own entry, or replies default to 1,024 tokens
+  t=$(mktemp -d); settings="$t/models.yml"; meta="$t/meta.json"
+  printf -- '- name: openai/%s\n  edit_format: diff\n  extra_params: { max_tokens: 4000 }\n' "$AI_CODE_MODEL" > "$settings"
+  printf '{ "openai/%s": { "max_input_tokens": 32000, "max_output_tokens": 4000, "input_cost_per_token": 0, "output_cost_per_token": 0, "litellm_provider": "openai", "mode": "chat" } }\n' "$AI_CODE_MODEL" > "$meta"
+fi
+exec aider --model "openai/${AI_CODE_MODEL:-$tier}" --edit-format diff --model-settings-file "$settings" --model-metadata-file "$meta" --no-gitignore --no-show-model-warnings --no-check-update --no-analytics \
+  --map-tokens 1024 "${read_args[@]}" ${test_cmd:+--test-cmd "$test_cmd" --auto-test} --message "$task" "$@"

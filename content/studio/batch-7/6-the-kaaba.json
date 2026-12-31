@@ -1,0 +1,181 @@
+{
+ "format": "reminder",
+ "name": "The Kaaba",
+ "openNow": true,
+ "plates": {
+  "kb-hero": "kb-hero",
+  "kb-night": "kb-night",
+  "kb-top": "kb-top",
+  "kb-top-long": "kb-top-long"
+ },
+ "tail": 1.2,
+ "narrator": {
+  "design": "A mature, deep, warm man's voice in his forties, quietly in awe, speaking close to the microphone. Calm, natural pace, full of longing, tender like a prayer on the last line. Human and real. Not an announcer.",
+  "take": "Every prayer you ever prayed turned here. By day. And by night. Every nation. Every language. One direction. May Allah invite you here, and everyone you love.",
+  "seed": 7,
+  "pause": 0.42
+ },
+ "plate": {
+  "name": "Masjid al-Haram, Makkah",
+  "source": "Recorded footage, not live · 4K view: Makkah 4K Live (YouTube, CC BY)"
+ },
+ "sound": {
+  "underSpeechDb": -3,
+  "inGapsDb": 3
+ },
+ "parts": [
+  {
+   "place": "big",
+   "text": "Every prayer you ever prayed *turned here.*",
+   "gap": 0.25,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.52,
+      1.08
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.7
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "By day.",
+   "gap": 0.35,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-top",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.18
+     ],
+     "grade": "gold",
+     "exposure": 0.78,
+     "melt": 0.7
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "And by night.",
+   "gap": 0.3,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-night",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.72,
+     "melt": 0.7
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "Every nation. Every language. *One direction.*",
+   "gap": 0.3,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-top-long",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.32
+     ],
+     "grade": "gold",
+     "exposure": 0.78,
+     "melt": 0.7,
+     "clipFrom": 0
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "May Allah invite *you* here, and everyone you love.",
+   "gap": 0.1,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.45,
+      0.53,
+      1.2
+     ],
+     "to": [
+      0.45,
+      0.55,
+      1.4
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.7,
+     "clipFrom": 1.4,
+     "speed": 0.9
+    }
+   ]
+  }
+ ],
+ "instagramSound": {
+  "link": "https://www.instagram.com/reel/DhOM22WReIS/",
+  "songs": [
+   "Taweel Al Shawq (طويل الشوق) · Ahmed Bukhatir"
+  ],
+  "timing": "batch-6/placements.json"
+ },
+ "design": [
+  {
+   "sound": "haram-crowd",
+   "at": 0,
+   "seconds": 7.6,
+   "db": -8,
+   "from": 16.5,
+   "in": 0.02,
+   "out": 1.8,
+   "far": 1100,
+   "duck": 3
+  },
+  {
+   "sound": "haram-crowd",
+   "at": 5.6,
+   "seconds": 10.37,
+   "db": -1,
+   "from": 22.1,
+   "in": 1.6,
+   "out": 1.8,
+   "duck": 3
+  }
+ ]
+}

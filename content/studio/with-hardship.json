@@ -1,0 +1,277 @@
+{
+ "format": "reminder",
+ "name": "With Hardship",
+ "earlierVersion": true,
+ "lead": 0,
+ "tail": 0.4,
+ "music": [
+  {
+   "track": "Champ_de_tournesol",
+   "from": 4.5
+  }
+ ],
+ "cast": {
+  "man": {
+   "name": "a man",
+   "skin": "#cf9566",
+   "robe": "#e9dcc2",
+   "trim": "#8a5a34",
+   "wrap": "#fff6e6",
+   "beard": "#3f2d22"
+  }
+ },
+ "parts": [
+  {
+   "text": "You keep asking *when it will end.*",
+   "seconds": 3.5,
+   "shots": [
+    {
+     "world": "court",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       0,
+       1.9,
+       15
+      ],
+      "look": [
+       0,
+       7.5,
+       -28
+      ],
+      "fov": 50,
+      "to": [
+       0,
+       2.1,
+       12
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -2.35,
+        4.5
+       ],
+       "to": [
+        -2.35,
+        1.0
+       ]
+      }
+     ],
+     "in": "cut"
+    }
+   ]
+  },
+  {
+   "text": "The waiting. The worry. The door that stays closed.",
+   "seconds": 4.0,
+   "step": 0.28,
+   "shots": [
+    {
+     "world": "lake",
+     "time": "night",
+     "cam": {
+      "from": [
+       0.4,
+       1.4,
+       22
+      ],
+      "look": [
+       -5,
+       7,
+       -46
+      ],
+      "fov": 40,
+      "to": [
+       -0.6,
+       1.8,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "But read it slowly. Not *after* hardship.",
+   "seconds": 4.0,
+   "step": 0.2,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dusk",
+     "cam": {
+      "from": [
+       -10,
+       4,
+       17
+      ],
+      "look": [
+       3,
+       3.6,
+       -22
+      ],
+      "fov": 44,
+      "to": [
+       -7,
+       3.4,
+       14
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -4.6,
+        8.5
+       ],
+       "to": [
+        -3.2,
+        4.5
+       ],
+       "hold": "staff"
+      }
+     ],
+     "set": {
+      "lamp": 0
+     }
+    }
+   ]
+  },
+  {
+   "text": "*With* it.",
+   "seconds": 2.6,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       3.5,
+       2.5,
+       4.1
+      ],
+      "look": [
+       1.2,
+       2.5,
+       0.3
+      ],
+      "fov": 36,
+      "to": [
+       3.3,
+       2.6,
+       3.8
+      ]
+     },
+     "set": {
+      "lamp": 0,
+      "lampTo": 1,
+      "lampAt": 0.5,
+      "lampFor": 0.5
+     },
+     "sound": [
+      [
+       "chime",
+       0.5,
+       -14
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 94,
+    "from": 5,
+    "to": 6
+   },
+   "seconds": 7.4,
+   "shots": [
+    {
+     "world": "desert",
+     "time": "night",
+     "cam": {
+      "from": [
+       4.2,
+       1.6,
+       6.6
+      ],
+      "look": [
+       1.2,
+       5.0,
+       0
+      ],
+      "to": [
+       4.5,
+       1.9,
+       7.3
+      ],
+      "lookTo": [
+       1.2,
+       7.0,
+       0
+      ],
+      "fov": 42
+     },
+     "sound": [
+      [
+       "wind",
+       0.3,
+       -27,
+       7
+      ]
+     ],
+     "set": {
+      "lamp": 1
+     }
+    }
+   ]
+  },
+  {
+   "text": "So breathe. Your ease may *already be here.*",
+   "seconds": 4.6,
+   "step": 0.17,
+   "shots": [
+    {
+     "world": "court",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       -0.3,
+       1.7,
+       3.2
+      ],
+      "to": [
+       0.2,
+       2.0,
+       2.2
+      ],
+      "look": [
+       -4.0,
+       3.0,
+       -20
+      ],
+      "lookTo": [
+       -3.9,
+       3.8,
+       -20
+      ],
+      "fov": 44
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -2.0,
+        -3.5
+       ],
+       "rot": 2.9,
+       "act": "pray",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

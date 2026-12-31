@@ -1,0 +1,136 @@
+{
+ "format": "reminder",
+ "name": "Once your du‘a",
+ "structure": "C",
+ "tail": 0.3,
+ "reference": "Deq05kpT5MC",
+ "instagram_sound": {
+  "link": "https://www.instagram.com/reel/Deq05kpT5MC/",
+  "name": "Original audio",
+  "start": 0
+ },
+ "plates": {
+  "morning-cup": "morning-cup",
+  "siblings": "siblings",
+  "father-and-child": "father-and-child",
+  "bosphorus": "bosphorus",
+  "birds-sun": "birds-sun"
+ },
+ "parts": [
+  {
+   "text": "Look at your ordinary day.",
+   "cls": "hold up",
+   "seconds": 4.5,
+   "after": 0.3,
+   "step": 0.12,
+   "shots": [
+    {
+     "plate": "morning-cup",
+     "from": [
+      0.5,
+      0.55,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.6,
+      1.12
+     ],
+     "grade": "gold",
+     "exposure": 0.82
+    }
+   ]
+  },
+  {
+   "text": "Some of it was once *your du‘a.*",
+   "cls": "hold low",
+   "seconds": 4.6,
+   "after": 0.3,
+   "step": 0.14,
+   "shots": [
+    {
+     "plate": "siblings",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "gold",
+     "exposure": 0.58,
+     "melt": 0.25
+    },
+    {
+     "plate": "father-and-child",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "at": 2.7,
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Don’t wait to lose it before you thank Him.",
+   "cls": "hold up",
+   "seconds": 4.8,
+   "after": 0.3,
+   "step": 0.12,
+   "shots": [
+    {
+     "plate": "bosphorus",
+     "from": [
+      0.55,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 0.75,
+     "melt": 0.25
+    }
+   ]
+  },
+  {
+   "text": "الحمد لله",
+   "cls": "ar-one",
+   "seconds": 3.6,
+   "after": 0.2,
+   "step": 0.2,
+   "shots": [
+    {
+     "plate": "birds-sun",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72
+    }
+   ]
+  }
+ ]
+}

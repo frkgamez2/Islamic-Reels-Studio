@@ -1,0 +1,208 @@
+{
+ "format": "reminder",
+ "name": "Before the sun sets: Az-Zumar 39:53",
+ "openNow": true,
+ "plates": {
+  "birds-sun": "birds-sun",
+  "dusk-clouds": "dusk-clouds",
+  "gold-water": "gold-water",
+  "moon-sea": "moon-sea",
+  "sun-gold": "sun-gold",
+  "sun-violet": "sun-violet",
+  "sun-wide": "sun-wide"
+ },
+ "tail": 0.9,
+ "title": "Recitation: Nasser al-Qatami · CC BY",
+ "titleSeconds": 200,
+ "parts": [
+  {
+   "verse": {
+    "surah": 39,
+    "from": 53,
+    "piece": 0,
+    "edition": "en.sahih"
+   },
+   "recitation": "qatami-039",
+   "cls": "phrase p-top c-rose",
+   "shots": [
+    {
+     "plate": "sun-violet",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 1.0
+    },
+    {
+     "plate": "sun-wide",
+     "from": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "gold",
+     "exposure": 0.75,
+     "melt": 1.4,
+     "at": 4.35
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 39,
+    "from": 53,
+    "piece": 1,
+    "edition": "en.sahih"
+   },
+   "recitation": "qatami-039",
+   "cls": "phrase p-top c-rose",
+   "shots": [
+    {
+     "plate": "moon-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "night",
+     "exposure": 1.15,
+     "melt": 1.4
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 39,
+    "from": 53,
+    "piece": 2,
+    "edition": "en.sahih"
+   },
+   "recitation": "qatami-039",
+   "cls": "phrase p-top c-rose",
+   "shots": [
+    {
+     "plate": "sun-gold",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.62,
+     "melt": 1.4,
+     "speed": 0.88
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 39,
+    "from": 53,
+    "piece": 3,
+    "edition": "en.sahih"
+   },
+   "recitation": "qatami-039",
+   "cls": "phrase p-top c-rose",
+   "shots": [
+    {
+     "plate": "gold-water",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.7,
+     "melt": 1.4
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 39,
+    "from": 53,
+    "piece": 4,
+    "edition": "en.sahih"
+   },
+   "recitation": "qatami-039",
+   "cls": "phrase p-top c-rose",
+   "shots": [
+    {
+     "plate": "birds-sun",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "melt": 1.2
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 39,
+    "from": 53,
+    "piece": 5,
+    "edition": "en.sahih"
+   },
+   "recitation": "qatami-039",
+   "cls": "phrase p-top c-rose",
+   "shots": [
+    {
+     "plate": "dusk-clouds",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 0.9,
+     "melt": 1.4,
+     "speed": 0.92
+    }
+   ],
+   "last": true
+  }
+ ],
+ "design": []
+}

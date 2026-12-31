@@ -1,0 +1,288 @@
+{
+ "format": "reminder",
+ "plates": {
+  "red-alarm": "red-alarm",
+  "dusk-wing": "dusk-wing",
+  "night-traffic": "night-traffic",
+  "dark-bed": "dark-bed",
+  "curtain-light": "curtain-light",
+  "minaret-night": "minaret-night",
+  "dark-waves": "dark-waves",
+  "dark-room": "dark-room",
+  "full-moon": "full-moon",
+  "bowing-prayer": "bowing-prayer",
+  "sujood-shadow": "sujood-shadow"
+ },
+ "openNow": true,
+ "sound": {
+  "underSpeechDb": -7,
+  "inGapsDb": -4,
+  "musicOnlyDb": 0
+ },
+ "name": "One more alarm",
+ "structure": "Format 1",
+ "captions": "punch",
+ "tail": 1.1,
+ "narrator": {
+  "design": "A mature, deep, warm man's voice in his forties, speaking close to the microphone to a younger brother he loves. Sincere and urgent from the very first word, emotional, natural conversational pace, short pauses, a slight crack of feeling near the end. Human and real. Not an announcer, not a trailer, not slow.",
+  "take": "You set an alarm for work. You set an alarm for your flight. And you've never missed either one. But when Fajr comes, you tell yourself, tomorrow. And tomorrow. And tomorrow. One day, there won't be a tomorrow. So tonight, before you put your phone down, set one more alarm. Not because you're perfect. But because you want to meet Allah as someone who tried.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "Fajr_Voices",
+   "from": 0.9
+  }
+ ],
+ "references": [
+  "https://www.instagram.com/reel/DgAiRYqScCY/",
+  "https://www.instagram.com/reel/DgSaDEgTDkK/",
+  "https://www.instagram.com/reel/De6ETrPsHqt/"
+ ],
+ "parts": [
+  {
+   "text": "You set an alarm for work.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "red-alarm",
+     "from": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "grade": "gold",
+     "exposure": 0.85
+    }
+   ],
+   "stress": [
+    "alarm"
+   ]
+  },
+  {
+   "text": "You set an alarm for your flight.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "dusk-wing",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.75
+    }
+   ],
+   "stress": [
+    "flight."
+   ]
+  },
+  {
+   "text": "And you've never missed either one.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "night-traffic",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ],
+   "stress": [
+    "never"
+   ]
+  },
+  {
+   "text": "But when Fajr comes, you tell yourself, tomorrow.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "dark-bed",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "grade": "night",
+     "exposure": 1.5
+    },
+    {
+     "plate": "curtain-light",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "night",
+     "exposure": 0.8,
+     "at": "you"
+    }
+   ],
+   "stress": [
+    "Fajr"
+   ]
+  },
+  {
+   "text": "And tomorrow. And tomorrow.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "minaret-night",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "One day, there won't be a tomorrow.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "plate": "dark-waves",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "night",
+     "exposure": 0.8
+    }
+   ],
+   "stress": [
+    "won't"
+   ]
+  },
+  {
+   "text": "So tonight, before you put your phone down, set one more alarm.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "dark-room",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "night",
+     "exposure": 1.6
+    },
+    {
+     "plate": "full-moon",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6,
+     "at": "set"
+    }
+   ],
+   "stress": [
+    "one",
+    "more"
+   ]
+  },
+  {
+   "text": "Not because you're perfect.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "bowing-prayer",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "But because you want to meet Allah as someone who tried.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "sujood-shadow",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.95
+    }
+   ],
+   "stress": [
+    "tried."
+   ]
+  }
+ ]
+}

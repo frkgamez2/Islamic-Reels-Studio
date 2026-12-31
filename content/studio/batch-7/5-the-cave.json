@@ -1,0 +1,623 @@
+{
+ "format": "story",
+ "name": "The rock in the cave",
+ "openNow": true,
+ "plates": {
+  "c-camel": "c-camel",
+  "c-cave": "c-cave",
+  "c-cows": "c-cows",
+  "c-deep": "c-deep",
+  "c-mouth": "c-mouth",
+  "c-open": "c-open",
+  "c-storm": "c-storm",
+  "dark-room": "dark-room",
+  "door-of-light": "door-of-light",
+  "lantern-walker": "lantern-walker",
+  "man-alone-window": "man-alone-window",
+  "oil-flame": "oil-flame",
+  "oil-lamp": "oil-lamp",
+  "old-palms": "old-palms",
+  "open-hands": "open-hands",
+  "sujood-shadow": "sujood-shadow",
+  "sunrise-mountains": "sunrise-mountains"
+ },
+ "kind": "history",
+ "sources": [
+  "Sahih al-Bukhari 2215",
+  "Sahih Muslim 2743",
+  "https://hadeethenc.com/en/browse/hadith/10417"
+ ],
+ "tail": 1.2,
+ "title": "A true story from the Sunnah · Bukhari 2215, Muslim 2743",
+ "titleSeconds": 60,
+ "sound": {
+  "underSpeechDb": -3,
+  "inGapsDb": 3
+ },
+ "narrator": {
+  "design": "A mature, deep, warm storyteller in his forties telling a true story at night to people sitting close by. Quiet and gripping from the first word, natural conversational pace, building suspense, real wonder when the rock moves, then slow and personal on the final question. Human and real. Not an announcer.",
+  "take": "Three men walked into a cave to get out of the rain. Then a rock came down, and sealed them in. So they said to each other, call on Allah, by the best deed you have ever done. The first one said, one night I came home late with the milk, and my parents were already asleep. I didn't want to wake them. So I waited, until dawn. O Allah, if I did that for You, let us see the sky. And the rock moved. The second one said, I had the woman I loved, alone, and nothing to stop me. She said, fear Allah. So I got up, and I left her. And the rock moved again. The third one said, a worker once left without his wages. I made them grow, until they became a herd of cows. When he came back, I gave him all of it. And the rock was gone. One deed each. Done only for Allah. So if you were in that cave tonight, what would you say?",
+  "seed": 7,
+  "pause": 0.5
+ },
+ "parts": [
+  {
+   "text": "Three men walked into a cave to get out of the rain.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "c-storm",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 1.0
+    },
+    {
+     "plate": "c-cave",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 1.35,
+     "at": "cave"
+    }
+   ]
+  },
+  {
+   "text": "Then a rock came down, and sealed them in.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "c-deep",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "night",
+     "exposure": 1.1
+    }
+   ]
+  },
+  {
+   "text": "So they said to each other, call on Allah, by the best deed you have ever done.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "oil-flame",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The first one said, one night I came home late with the milk, and my parents were already asleep. I didn't want to wake them.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "lantern-walker",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    },
+    {
+     "plate": "oil-lamp",
+     "from": [
+      0.45,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.45,
+      0.5,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "at": "parents"
+    }
+   ]
+  },
+  {
+   "text": "So I waited, until dawn.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "sunrise-mountains",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "dawn",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "O Allah, if I did that for You, let us see the sky. And the rock moved.",
+   "gap": 0.3,
+   "shots": [
+    {
+     "plate": "c-mouth",
+     "from": [
+      0.5,
+      0.5,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "grade": "night",
+     "exposure": 1.1
+    }
+   ]
+  },
+  {
+   "text": "The second one said, I had the woman I loved, alone, and nothing to stop me. She said, fear Allah.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "dark-room",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "gold",
+     "exposure": 1.5
+    },
+    {
+     "plate": "man-alone-window",
+     "from": [
+      0.5,
+      0.6,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.6,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 1.5,
+     "at": "stop"
+    }
+   ]
+  },
+  {
+   "text": "So I got up, and I left her. And the rock moved again.",
+   "gap": 0.3,
+   "shots": [
+    {
+     "plate": "door-of-light",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The third one said, a worker once left without his wages.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "c-camel",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "I made them grow, until they became a herd of cows. When he came back, I gave him all of it.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "c-cows",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.8
+    },
+    {
+     "plate": "old-palms",
+     "from": [
+      0.5,
+      0.45,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "at": "when"
+    }
+   ]
+  },
+  {
+   "text": "And the rock was gone.",
+   "gap": 0.4,
+   "shots": [
+    {
+     "plate": "c-open",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "One deed each. Done only for Allah.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "plate": "sujood-shadow",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "So if you were in that cave tonight, what would you say?",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "open-hands",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  }
+ ],
+ "instagramSound": {
+  "link": "https://www.instagram.com/reel/De6ETrPsHqt/",
+  "songs": [
+   "Allahu Ya'lam (الله يعلم) · Abdulaziz Alrashed",
+   "I Rise (أسمو) · Muhammad Al Muqit"
+  ],
+  "timing": "batch-6/placements.json"
+ },
+ "design": [
+  {
+   "sound": "rain-heavy",
+   "at": 0,
+   "seconds": 1.5,
+   "db": -6,
+   "from": 5,
+   "in": 0.01,
+   "out": 0.12,
+   "duck": 2
+  },
+  {
+   "sound": "rain-heavy",
+   "at": 1.38,
+   "seconds": 3.3,
+   "db": -11,
+   "from": 7,
+   "in": 0.05,
+   "out": 0.12,
+   "far": 900,
+   "duck": 2
+  },
+  {
+   "sound": "rocks-falling",
+   "at": 3.35,
+   "seconds": 3,
+   "db": -7,
+   "from": 1.8,
+   "in": 0.05,
+   "out": 0.8,
+   "slow": 0.7,
+   "echo": 1,
+   "duck": 2,
+   "pan": -0.25
+  },
+  {
+   "sound": "stones-slide",
+   "at": 3.55,
+   "seconds": 3,
+   "db": -7,
+   "in": 0.05,
+   "out": 0.9,
+   "slow": 0.6,
+   "echo": 1,
+   "duck": 2,
+   "pan": 0.25
+  },
+  {
+   "sound": "deep-boom",
+   "at": 4.55,
+   "seconds": 4,
+   "db": -1,
+   "in": 0.004,
+   "out": 1.8,
+   "echo": 1,
+   "duck": 1
+  },
+  {
+   "sound": "stone-debris",
+   "at": 5.0,
+   "seconds": 3.4,
+   "db": -13,
+   "from": 2.6,
+   "in": 0.1,
+   "out": 1.2,
+   "echo": 1,
+   "duck": 2,
+   "pan": 0.3
+  },
+  {
+   "sound": "cavern",
+   "at": 4.7,
+   "seconds": 8,
+   "db": -10,
+   "from": 2,
+   "in": 0.8,
+   "out": 1.6,
+   "duck": 3
+  },
+  {
+   "sound": "cave-drip",
+   "at": 6.55,
+   "seconds": 2.6,
+   "db": -12,
+   "echo": 1,
+   "pan": -0.4,
+   "in": 0.005,
+   "out": 0.6,
+   "duck": 2
+  },
+  {
+   "sound": "cave-drip",
+   "at": 11.75,
+   "seconds": 2.6,
+   "db": -13,
+   "echo": 1,
+   "pan": -0.2,
+   "in": 0.005,
+   "out": 0.6,
+   "duck": 2
+  },
+  {
+   "sound": "cavern",
+   "at": 22.9,
+   "seconds": 6.2,
+   "db": -10,
+   "from": 2,
+   "in": 0.8,
+   "out": 1.2,
+   "duck": 3
+  },
+  {
+   "sound": "cave-drip",
+   "at": 23.45,
+   "seconds": 2.6,
+   "db": -13,
+   "echo": 1,
+   "pan": 0.4,
+   "in": 0.005,
+   "out": 0.6,
+   "duck": 2
+  },
+  {
+   "sound": "cave-drip",
+   "at": 26.85,
+   "seconds": 2.6,
+   "db": -12,
+   "echo": 1,
+   "pan": -0.35,
+   "in": 0.005,
+   "out": 0.6,
+   "duck": 2
+  },
+  {
+   "sound": "deep-boom",
+   "at": 27.3,
+   "seconds": 3.4,
+   "db": -7,
+   "far": 900,
+   "in": 0.02,
+   "out": 1.6,
+   "duck": 2
+  },
+  {
+   "sound": "stones-slide",
+   "at": 27.35,
+   "seconds": 3.2,
+   "db": -8,
+   "slow": 0.55,
+   "far": 2600,
+   "echo": 1,
+   "out": 1,
+   "duck": 2,
+   "pan": -0.2
+  },
+  {
+   "sound": "stones-down",
+   "at": 27.8,
+   "seconds": 2.6,
+   "db": -13,
+   "slow": 0.75,
+   "echo": 1,
+   "out": 0.8,
+   "duck": 2,
+   "pan": 0.35
+  },
+  {
+   "sound": "deep-boom",
+   "at": 39.6,
+   "seconds": 3.4,
+   "db": -4,
+   "far": 900,
+   "in": 0.02,
+   "out": 1.6,
+   "duck": 2
+  },
+  {
+   "sound": "stones-slide",
+   "at": 39.65,
+   "seconds": 3.2,
+   "db": -5,
+   "slow": 0.55,
+   "far": 2600,
+   "echo": 1,
+   "out": 1,
+   "duck": 2,
+   "pan": -0.2
+  },
+  {
+   "sound": "stones-down",
+   "at": 40.1,
+   "seconds": 2.6,
+   "db": -10,
+   "slow": 0.75,
+   "echo": 1,
+   "out": 0.8,
+   "duck": 2,
+   "pan": 0.35
+  },
+  {
+   "sound": "deep-boom",
+   "at": 52.05,
+   "seconds": 3.4,
+   "db": -1,
+   "far": 900,
+   "in": 0.02,
+   "out": 1.6,
+   "duck": 2
+  },
+  {
+   "sound": "stones-slide",
+   "at": 52.1,
+   "seconds": 3.2,
+   "db": -2,
+   "slow": 0.55,
+   "far": 2600,
+   "echo": 1,
+   "out": 1,
+   "duck": 2,
+   "pan": -0.2
+  },
+  {
+   "sound": "stones-down",
+   "at": 52.55,
+   "seconds": 2.6,
+   "db": -7,
+   "slow": 0.75,
+   "echo": 1,
+   "out": 0.8,
+   "duck": 2,
+   "pan": 0.35
+  }
+ ]
+}

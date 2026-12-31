@@ -1,0 +1,101 @@
+{
+ "format": "reminder",
+ "name": "Al-Kahf 18:7–8, Mansour al-Salmi",
+ "openNow": true,
+ "plates": {
+  "k-cracked": "k-cracked",
+  "k-dunes": "k-dunes",
+  "k-poppies": "k-poppies",
+  "k-valley": "k-valley"
+ },
+ "tail": 0,
+ "title": "Recitation: Mansour al-Salmi · his own channel, CC BY",
+ "titleSeconds": 60,
+ "parts": [
+  {
+   "verse": {
+    "surah": 18,
+    "from": 7,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-018",
+   "cls": "low4",
+   "shots": [
+    {
+     "plate": "k-poppies",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.8
+    },
+    {
+     "plate": "k-valley",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.68,
+     "at": 4.6
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 8,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-018",
+   "cls": "low4",
+   "shots": [
+    {
+     "plate": "k-cracked",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.55
+    },
+    {
+     "plate": "k-dunes",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.7,
+     "at": 4.2
+    }
+   ],
+   "last": true
+  }
+ ]
+}

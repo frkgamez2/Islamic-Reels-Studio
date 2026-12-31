@@ -1,0 +1,770 @@
+{
+ "format": "sheikh",
+ "name": "Mufti Menk: Sheikh Google",
+ "openNow": true,
+ "plates": {
+  "arches-prayer": "arches-prayer",
+  "m-back": "m-back",
+  "m-keys": "m-keys",
+  "m-laptop": "m-laptop",
+  "m-minaret": "m-minaret",
+  "m-phone": "m-phone",
+  "milky-way": "milky-way",
+  "sujood": "sujood"
+ },
+ "captions": "mid",
+ "tail": 0,
+ "recording": {
+  "file": "../../../storage/recitation/menk-sheikh-google.webm",
+  "from": 129.6,
+  "to": 166.2,
+  "words": [
+   {
+    "text": "You",
+    "start": 0.12,
+    "end": 0.16
+   },
+   {
+    "text": "know",
+    "start": 0.16,
+    "end": 0.24
+   },
+   {
+    "text": "when",
+    "start": 0.24,
+    "end": 0.38
+   },
+   {
+    "text": "someone",
+    "start": 0.38,
+    "end": 0.6
+   },
+   {
+    "text": "says",
+    "start": 0.6,
+    "end": 0.8
+   },
+   {
+    "text": "interest",
+    "start": 0.8,
+    "end": 1.12
+   },
+   {
+    "text": "is",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "haram,",
+    "start": 1.36,
+    "end": 1.7
+   },
+   {
+    "text": "you",
+    "start": 2.08,
+    "end": 2.26
+   },
+   {
+    "text": "start",
+    "start": 2.26,
+    "end": 2.5
+   },
+   {
+    "text": "googling.",
+    "start": 2.5,
+    "end": 2.92
+   },
+   {
+    "text": "They",
+    "start": 3.1,
+    "end": 3.16
+   },
+   {
+    "text": "call",
+    "start": 3.16,
+    "end": 3.28
+   },
+   {
+    "text": "it",
+    "start": 3.28,
+    "end": 3.46
+   },
+   {
+    "text": "Sheikh",
+    "start": 3.46,
+    "end": 3.86
+   },
+   {
+    "text": "Google,",
+    "start": 3.86,
+    "end": 4.24
+   },
+   {
+    "text": "mashaAllah.",
+    "start": 4.5,
+    "end": 4.78
+   },
+   {
+    "text": "Start",
+    "start": 4.78,
+    "end": 5.36
+   },
+   {
+    "text": "googling.",
+    "start": 5.36,
+    "end": 5.76
+   },
+   {
+    "text": "Who",
+    "start": 6.06,
+    "end": 6.16
+   },
+   {
+    "text": "says",
+    "start": 6.16,
+    "end": 6.46
+   },
+   {
+    "text": "it's",
+    "start": 6.46,
+    "end": 6.76
+   },
+   {
+    "text": "not?",
+    "start": 6.76,
+    "end": 6.92
+   },
+   {
+    "text": "When",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "we",
+    "start": 7.12,
+    "end": 7.26
+   },
+   {
+    "text": "find",
+    "start": 7.26,
+    "end": 7.5
+   },
+   {
+    "text": "the",
+    "start": 7.5,
+    "end": 7.64
+   },
+   {
+    "text": "fatwa,",
+    "start": 7.64,
+    "end": 7.98
+   },
+   {
+    "text": "we",
+    "start": 8.14,
+    "end": 8.24
+   },
+   {
+    "text": "quickly",
+    "start": 8.24,
+    "end": 8.44
+   },
+   {
+    "text": "stick",
+    "start": 8.44,
+    "end": 8.72
+   },
+   {
+    "text": "to",
+    "start": 8.72,
+    "end": 8.86
+   },
+   {
+    "text": "it.",
+    "start": 8.86,
+    "end": 8.96
+   },
+   {
+    "text": "I",
+    "start": 9.06,
+    "end": 9.22
+   },
+   {
+    "text": "found",
+    "start": 9.22,
+    "end": 9.44
+   },
+   {
+    "text": "something",
+    "start": 9.44,
+    "end": 9.76
+   },
+   {
+    "text": "else.",
+    "start": 9.76,
+    "end": 10.02
+   },
+   {
+    "text": "That's",
+    "start": 10.22,
+    "end": 10.5
+   },
+   {
+    "text": "the",
+    "start": 10.5,
+    "end": 10.6
+   },
+   {
+    "text": "attitude",
+    "start": 10.6,
+    "end": 11.06
+   },
+   {
+    "text": "nowadays.",
+    "start": 11.06,
+    "end": 11.52
+   },
+   {
+    "text": "We",
+    "start": 11.92,
+    "end": 12.02
+   },
+   {
+    "text": "quickly",
+    "start": 12.02,
+    "end": 12.32
+   },
+   {
+    "text": "go",
+    "start": 12.32,
+    "end": 12.6
+   },
+   {
+    "text": "and",
+    "start": 12.6,
+    "end": 12.76
+   },
+   {
+    "text": "use",
+    "start": 12.76,
+    "end": 12.98
+   },
+   {
+    "text": "Sheikh",
+    "start": 12.98,
+    "end": 13.36
+   },
+   {
+    "text": "Google",
+    "start": 13.36,
+    "end": 13.64
+   },
+   {
+    "text": "in",
+    "start": 13.64,
+    "end": 14.08
+   },
+   {
+    "text": "order",
+    "start": 14.08,
+    "end": 14.24
+   },
+   {
+    "text": "to",
+    "start": 14.24,
+    "end": 14.5
+   },
+   {
+    "text": "justify",
+    "start": 14.5,
+    "end": 15.14
+   },
+   {
+    "text": "what",
+    "start": 15.14,
+    "end": 15.64
+   },
+   {
+    "text": "we",
+    "start": 15.64,
+    "end": 15.9
+   },
+   {
+    "text": "want",
+    "start": 15.9,
+    "end": 16.14
+   },
+   {
+    "text": "to",
+    "start": 16.14,
+    "end": 16.38
+   },
+   {
+    "text": "do",
+    "start": 16.38,
+    "end": 16.84
+   },
+   {
+    "text": "rather",
+    "start": 16.84,
+    "end": 17.22
+   },
+   {
+    "text": "than",
+    "start": 17.22,
+    "end": 17.6
+   },
+   {
+    "text": "surrendering",
+    "start": 17.6,
+    "end": 18.3
+   },
+   {
+    "text": "to",
+    "start": 18.3,
+    "end": 18.42
+   },
+   {
+    "text": "it.",
+    "start": 18.42,
+    "end": 18.58
+   },
+   {
+    "text": "Come",
+    "start": 18.68,
+    "end": 18.78
+   },
+   {
+    "text": "on,",
+    "start": 18.78,
+    "end": 18.96
+   },
+   {
+    "text": "it",
+    "start": 19.04,
+    "end": 19.14
+   },
+   {
+    "text": "says,",
+    "start": 19.14,
+    "end": 19.42
+   },
+   {
+    "text": "Qala",
+    "start": 19.88,
+    "end": 20.0
+   },
+   {
+    "text": "Allahu",
+    "start": 20.0,
+    "end": 20.4
+   },
+   {
+    "text": "wa qala",
+    "start": 20.4,
+    "end": 20.72
+   },
+   {
+    "text": "Rasul.",
+    "start": 20.72,
+    "end": 21.06
+   },
+   {
+    "text": "Allah",
+    "start": 21.16,
+    "end": 21.34
+   },
+   {
+    "text": "and",
+    "start": 21.34,
+    "end": 21.58
+   },
+   {
+    "text": "His",
+    "start": 21.58,
+    "end": 21.7
+   },
+   {
+    "text": "Messenger",
+    "start": 21.7,
+    "end": 22.0
+   },
+   {
+    "text": "have",
+    "start": 22.0,
+    "end": 22.22
+   },
+   {
+    "text": "said",
+    "start": 22.22,
+    "end": 22.4
+   },
+   {
+    "text": "this,",
+    "start": 22.4,
+    "end": 22.58
+   },
+   {
+    "text": "the",
+    "start": 22.68,
+    "end": 22.88
+   },
+   {
+    "text": "game",
+    "start": 22.88,
+    "end": 23.08
+   },
+   {
+    "text": "is",
+    "start": 23.08,
+    "end": 23.24
+   },
+   {
+    "text": "over.",
+    "start": 23.24,
+    "end": 23.52
+   },
+   {
+    "text": "Everything",
+    "start": 23.94,
+    "end": 24.3
+   },
+   {
+    "text": "stops",
+    "start": 24.3,
+    "end": 24.66
+   },
+   {
+    "text": "at",
+    "start": 24.66,
+    "end": 25.02
+   },
+   {
+    "text": "that",
+    "start": 25.02,
+    "end": 25.2
+   },
+   {
+    "text": "point.",
+    "start": 25.2,
+    "end": 25.46
+   },
+   {
+    "text": "SubhanAllah.",
+    "start": 25.9,
+    "end": 26.28
+   },
+   {
+    "text": "May",
+    "start": 26.68,
+    "end": 26.76
+   },
+   {
+    "text": "Allah",
+    "start": 26.76,
+    "end": 26.94
+   },
+   {
+    "text": "subhanahu",
+    "start": 26.94,
+    "end": 27.48
+   },
+   {
+    "text": "wa",
+    "start": 27.48,
+    "end": 27.6
+   },
+   {
+    "text": "ta'ala",
+    "start": 27.6,
+    "end": 27.78
+   },
+   {
+    "text": "make",
+    "start": 27.78,
+    "end": 28.06
+   },
+   {
+    "text": "us",
+    "start": 28.06,
+    "end": 28.24
+   },
+   {
+    "text": "from",
+    "start": 28.24,
+    "end": 28.42
+   },
+   {
+    "text": "those",
+    "start": 28.42,
+    "end": 28.7
+   },
+   {
+    "text": "who",
+    "start": 28.7,
+    "end": 29.12
+   },
+   {
+    "text": "can",
+    "start": 29.12,
+    "end": 29.32
+   },
+   {
+    "text": "surrender",
+    "start": 29.32,
+    "end": 29.72
+   },
+   {
+    "text": "because",
+    "start": 29.72,
+    "end": 30.04
+   },
+   {
+    "text": "remember,",
+    "start": 30.04,
+    "end": 30.4
+   },
+   {
+    "text": "the",
+    "start": 30.4,
+    "end": 30.98
+   },
+   {
+    "text": "only",
+    "start": 30.98,
+    "end": 31.4
+   },
+   {
+    "text": "way",
+    "start": 31.4,
+    "end": 31.98
+   },
+   {
+    "text": "that",
+    "start": 31.98,
+    "end": 32.16
+   },
+   {
+    "text": "we",
+    "start": 32.16,
+    "end": 32.32
+   },
+   {
+    "text": "can",
+    "start": 32.32,
+    "end": 32.48
+   },
+   {
+    "text": "achieve",
+    "start": 32.48,
+    "end": 32.82
+   },
+   {
+    "text": "success",
+    "start": 32.82,
+    "end": 33.3
+   },
+   {
+    "text": "is",
+    "start": 33.3,
+    "end": 33.72
+   },
+   {
+    "text": "to",
+    "start": 33.72,
+    "end": 33.88
+   },
+   {
+    "text": "follow",
+    "start": 33.88,
+    "end": 34.12
+   },
+   {
+    "text": "the",
+    "start": 34.12,
+    "end": 34.3
+   },
+   {
+    "text": "command",
+    "start": 34.3,
+    "end": 34.58
+   },
+   {
+    "text": "of",
+    "start": 34.58,
+    "end": 34.78
+   },
+   {
+    "text": "Allah",
+    "start": 34.78,
+    "end": 34.96
+   },
+   {
+    "text": "subhanahu",
+    "start": 34.96,
+    "end": 35.42
+   },
+   {
+    "text": "wa",
+    "start": 35.42,
+    "end": 35.62
+   },
+   {
+    "text": "ta'ala.",
+    "start": 35.62,
+    "end": 35.82
+   }
+  ],
+  "speaker": "Mufti Menk",
+  "source": "The \"Sheikh Google\" Trend, The Daily Reminder",
+  "rights": {
+   "status": "authorised",
+   "evidence": "The channel that made and published this recording writes under it: \"This video is created by & for The Daily Reminder. Feel free to re-upload and share. No music was used in this video.\" https://archive.org/details/youtube-rZn-XcyT08A"
+  }
+ },
+ "plate": {
+  "name": "Mufti Menk",
+  "source": "“The Sheikh Google Trend” · The Daily Reminder"
+ },
+ "instagramSound": {
+  "title": "The Way of the Tears",
+  "by": "Muhammad Al Muqit",
+  "link": "https://www.instagram.com/reel/Dfu-f4no7C6/",
+  "how": "song search"
+ },
+ "parts": [
+  {
+   "recorded": true,
+   "gap": 0,
+   "shots": [
+    {
+     "plate": "m-phone",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 0.85
+    },
+    {
+     "plate": "m-laptop",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 0.8,
+     "at": 0.105
+    },
+    {
+     "plate": "m-keys",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 0.8,
+     "at": 0.25
+    },
+    {
+     "plate": "m-back",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "night",
+     "exposure": 2.1,
+     "at": 0.33
+    },
+    {
+     "plate": "milky-way",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "at": 0.515
+    },
+    {
+     "plate": "arches-prayer",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "at": 0.6
+    },
+    {
+     "plate": "sujood",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "at": 0.735
+    },
+    {
+     "plate": "m-minaret",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "at": 0.86
+    }
+   ]
+  }
+ ]
+}

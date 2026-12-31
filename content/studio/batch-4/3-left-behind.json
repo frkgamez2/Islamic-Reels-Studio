@@ -1,0 +1,238 @@
+{
+ "format": "reminder",
+ "plates": {
+  "arches-prayer": "arches-prayer",
+  "blue-forest": "blue-forest",
+  "rain-street": "rain-street",
+  "fog-coast": "fog-coast",
+  "moon-sea": "moon-sea",
+  "standing-prayer": "standing-prayer",
+  "man-reflection": "man-reflection",
+  "sujood": "sujood",
+  "sun-on-clouds": "sun-on-clouds"
+ },
+ "openNow": true,
+ "sound": {
+  "underSpeechDb": -7,
+  "inGapsDb": -4,
+  "musicOnlyDb": 0
+ },
+ "name": "Left behind",
+ "structure": "Format 1 with a recited ayah",
+ "tail": 1.2,
+ "captions": "mid",
+ "narrator": {
+  "design": "A mature, deep, warm man's voice in his forties, speaking softly and closely to someone who is hurting. Sincere from the first word, natural conversational pace, full of feeling, gentle and hopeful at the end. Human and real. Not an announcer, not slow.",
+  "take": "Some nights you pray, and you still feel far away. Like you did too much. Like you waited too long. Like you've been left behind. If that's you tonight, be still for a moment, and listen to this. So don't walk away from the prayer mat tonight. Come back to it. Tired, broken, ashamed, just come back.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "Far_Voices",
+   "from": 0.9
+  }
+ ],
+ "references": [
+  "https://www.instagram.com/reel/DfM2lqiTukT/",
+  "https://www.instagram.com/reel/DgnDypRyCnA/"
+ ],
+ "parts": [
+  {
+   "text": "Some nights you pray, and you still feel far away.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "arches-prayer",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Like you did too much. Like you waited too long.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "blue-forest",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.7
+    },
+    {
+     "plate": "rain-street",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.95,
+     "at": "waited"
+    }
+   ]
+  },
+  {
+   "text": "Like you've been left behind.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "fog-coast",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.55
+    }
+   ],
+   "stress": [
+    "left",
+    "behind."
+   ]
+  },
+  {
+   "text": "If that's you tonight, be still for a moment, and listen to this.",
+   "gap": 0.65,
+   "shots": [
+    {
+     "plate": "moon-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.95
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 93,
+    "from": 3
+   },
+   "recitation": "minshawi-093",
+   "cls": "high deep big",
+   "shots": [
+    {
+     "plate": "standing-prayer",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  },
+  {
+   "text": "So don't walk away from the prayer mat tonight.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "man-reflection",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Come back to it.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "sujood",
+     "from": [
+      0.5,
+      0.85,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.85,
+      1.38
+     ],
+     "grade": "night",
+     "exposure": 0.85
+    }
+   ]
+  },
+  {
+   "text": "Tired, broken, ashamed, just come back.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "sun-on-clouds",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "gold",
+     "exposure": 0.7
+    }
+   ],
+   "stress": [
+    "come",
+    "back."
+   ]
+  }
+ ]
+}

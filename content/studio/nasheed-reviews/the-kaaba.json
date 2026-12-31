@@ -1,0 +1,29 @@
+{
+ "reel": "Reel 6 · The Kaaba",
+ "version": "nasheed review v1",
+ "note": "The finished reel is a layer of its own and is not changed; the nasheed steps back while somebody speaks. It ends with the end of the phrase.",
+ "seconds": 16.0,
+ "layers": [
+  {
+   "id": "film",
+   "type": "film",
+   "file": "storage/finished/Reel6_FINAL_The-Kaaba_add-nasheed.mp4",
+   "at": 0,
+   "seconds": 16.0,
+   "fadeIn": 0,
+   "fadeOut": 0
+  },
+  {
+   "id": "nasheed",
+   "type": "nasheed",
+   "track": "13-rising-hope-24s",
+   "at": 0,
+   "seconds": 15.3,
+   "volumeDb": -3.4,
+   "duckDb": 4,
+   "fadeIn": 0.2,
+   "fadeOut": 0.8,
+   "from": 0.9
+  }
+ ]
+}

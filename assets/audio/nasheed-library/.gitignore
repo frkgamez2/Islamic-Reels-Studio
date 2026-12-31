@@ -1,0 +1,7 @@
+# The licences allow these files inside videos but not handing out the raw audio. The GitHub repository is public, so audio never goes in.
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.zip

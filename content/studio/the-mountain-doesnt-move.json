@@ -1,0 +1,756 @@
+{
+ "format": "motivation",
+ "name": "The Mountain Doesn't Move",
+ "narrator": {
+  "design": "A deep, calm, powerful man's voice in his thirties, speaking closely and sincerely to one friend who is struggling. Starts almost whispering, builds conviction, ends quiet and certain. Natural, human, with real pauses. Not a trailer announcer.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "A_Waltz_For_Naseem",
+   "from": 80.6,
+   "gain": 1
+  }
+ ],
+ "cast": {
+  "man": {
+   "name": "a man",
+   "skin": "#cf9566",
+   "robe": "#39566e",
+   "trim": "#d9a441",
+   "wrap": "#efe4d0",
+   "beard": "#2f221b"
+  },
+  "friend": {
+   "name": "his friend",
+   "skin": "#b98457",
+   "robe": "#7a4a34",
+   "trim": "#e0b05c",
+   "wrap": "#fff6e4",
+   "wear": "cap",
+   "beard": "#4a3426"
+  }
+ },
+ "parts": [
+  {
+   "text": "Get up.",
+   "gap": 0.7,
+   "stress": [
+    "up"
+   ],
+   "shots": [
+    {
+     "world": "room",
+     "time": "inside",
+     "cam": {
+      "from": [
+       -0.2,
+       1.05,
+       1.7
+      ],
+      "look": [
+       0.3,
+       0.95,
+       -0.9
+      ],
+      "fov": 38,
+      "to": [
+       -0.15,
+       1.05,
+       1.4
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        0.4,
+        -0.9
+       ],
+       "rot": -0.45,
+       "act": "sit",
+       "mood": "asleep",
+       "moodAt": [
+        0.5,
+        "calm"
+       ]
+      }
+     ],
+     "set": {
+      "lamp": 0,
+      "lampTo": 0.45,
+      "lampAt": 0.25,
+      "lampFor": 0.3
+     },
+     "sound": [
+      [
+       "hit",
+       0,
+       -10
+      ]
+     ],
+     "in": "cut",
+     "bloom": 0.12,
+     "fill": 2
+    }
+   ]
+  },
+  {
+   "text": "The world is still asleep, and you were given another morning.",
+   "gap": 0.25,
+   "stress": [
+    "you",
+    "morning"
+   ],
+   "shots": [
+    {
+     "world": "town",
+     "time": "night",
+     "cam": {
+      "from": [
+       0,
+       8.5,
+       12
+      ],
+      "look": [
+       0,
+       7,
+       -40
+      ],
+      "fov": 48,
+      "to": [
+       0,
+       6.8,
+       8
+      ]
+     }
+    },
+    {
+     "world": "lake",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       1,
+       1.6,
+       20
+      ],
+      "look": [
+       -6,
+       8,
+       -46
+      ],
+      "fov": 42,
+      "to": [
+       0,
+       2.6,
+       15
+      ]
+     },
+     "at": "you",
+     "sound": [
+      [
+       "air",
+       -0.3,
+       -13
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Not everyone was.",
+   "gap": 0.4,
+   "stress": [
+    "not"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       1.2,
+       1.55,
+       10.2
+      ],
+      "look": [
+       0.3,
+       1.5,
+       7.4
+      ],
+      "fov": 32,
+      "to": [
+       1.0,
+       1.55,
+       9.8
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        0.3,
+        7.4
+       ],
+       "rot": 0.25,
+       "mood": "calm",
+       "look": [
+        4,
+        1.4,
+        12
+       ]
+      }
+     ],
+     "set": {
+      "lamp": 0,
+      "wind": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "text": "You said you'd change when life got easier.",
+   "gap": 0.25,
+   "stress": [
+    "easier"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "storm",
+     "cam": {
+      "from": [
+       -9.5,
+       1.1,
+       17
+      ],
+      "look": [
+       -11.5,
+       1.4,
+       12
+      ],
+      "fov": 40,
+      "to": [
+       -8.8,
+       1.1,
+       16
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -13,
+        11
+       ],
+       "to": [
+        -10.8,
+        13
+       ],
+       "push": true,
+       "mood": "worried"
+      }
+     ],
+     "set": {
+      "lamp": 0,
+      "wind": 1
+     },
+     "sound": [
+      [
+       "wind",
+       0,
+       -10,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It didn't get easier.",
+   "gap": 0.45,
+   "stress": [
+    "didn't"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "storm",
+     "cam": {
+      "from": [
+       -9.6,
+       1.5,
+       15.6
+      ],
+      "look": [
+       -10.65,
+       1.4,
+       13
+      ],
+      "fov": 32,
+      "to": [
+       -9.8,
+       1.5,
+       15.2
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -10.7,
+        13
+       ],
+       "rot": 0.35,
+       "mood": "worried",
+       "moodAt": [
+        0.8,
+        "calm"
+       ],
+       "look": "camera"
+      }
+     ],
+     "set": {
+      "lamp": 0,
+      "wind": 0.8
+     },
+     "sound": [
+      [
+       "wind",
+       0,
+       -12,
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So change now.",
+   "gap": 0.3,
+   "stress": [
+    "now"
+   ],
+   "shots": [
+    {
+     "world": "court",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       0.0,
+       0.9,
+       9.5
+      ],
+      "look": [
+       0,
+       6,
+       -26
+      ],
+      "fov": 54,
+      "to": [
+       0,
+       1.2,
+       7
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        2.3,
+        3.2
+       ],
+       "to": [
+        2.2,
+        0.2
+       ]
+      }
+     ],
+     "sound": [
+      [
+       "hit",
+       0.0,
+       -6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One prayer, on time.",
+   "gap": 0.2,
+   "stress": [
+    "prayer"
+   ],
+   "shots": [
+    {
+     "world": "court",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       -6.6,
+       1.2,
+       -1.2
+      ],
+      "look": [
+       -4.4,
+       1.45,
+       -4
+      ],
+      "fov": 38,
+      "to": [
+       -6.3,
+       1.25,
+       -1.6
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -4.4,
+        -4
+       ],
+       "rot": -0.6,
+       "act": "pray",
+       "mood": "calm",
+       "look": [
+        -7,
+        3,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One page.",
+   "gap": 0.2,
+   "stress": [
+    "page"
+   ],
+   "shots": [
+    {
+     "world": "room",
+     "time": "inside",
+     "cam": {
+      "from": [
+       -1.5,
+       1.2,
+       1.3
+      ],
+      "look": [
+       0.3,
+       0.85,
+       -1.1
+      ],
+      "fov": 36,
+      "to": [
+       -1.3,
+       1.15,
+       1.1
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        0.4,
+        -1.1
+       ],
+       "rot": -0.6,
+       "act": "kneel",
+       "mood": "calm",
+       "tilt": 0.18
+      }
+     ],
+     "set": {
+      "lamp": 1
+     }
+    }
+   ]
+  },
+  {
+   "text": "One apology you've been avoiding.",
+   "gap": 0.3,
+   "stress": [
+    "apology"
+   ],
+   "shots": [
+    {
+     "world": "town",
+     "time": "day",
+     "cam": {
+      "from": [
+       0.75,
+       1.45,
+       5.2
+      ],
+      "look": [
+       0.12,
+       1.35,
+       1.6
+      ],
+      "fov": 38,
+      "to": [
+       0.6,
+       1.45,
+       4.6
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -0.12,
+        1.7
+       ],
+       "rot": 1.1,
+       "act": "embrace",
+       "mood": "calm"
+      },
+      {
+       "id": "friend",
+       "pos": [
+        0.36,
+        1.5
+       ],
+       "rot": -1.75,
+       "act": "embrace",
+       "mood": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Small steps.",
+   "gap": 0.15,
+   "stress": [
+    "small"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       -15.4,
+       0.4,
+       24.6
+      ],
+      "look": [
+       -16.9,
+       0.45,
+       21.9
+      ],
+      "fov": 34,
+      "to": [
+       -14.9,
+       0.4,
+       23.4
+      ],
+      "lookTo": [
+       -15.9,
+       0.45,
+       20.9
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -17.6,
+        22.6
+       ],
+       "to": [
+        -15.6,
+        20.6
+       ],
+       "mood": "calm"
+      }
+     ],
+     "set": {
+      "lamp": 0
+     }
+    }
+   ]
+  },
+  {
+   "text": "Every single day.",
+   "gap": 0.35,
+   "stress": [
+    "every"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dusk",
+     "cam": {
+      "from": [
+       -8,
+       2.4,
+       30
+      ],
+      "look": [
+       -20,
+       3.4,
+       8
+      ],
+      "fov": 40,
+      "to": [
+       -10,
+       2.6,
+       28
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        -14,
+        20
+       ],
+       "to": [
+        -17,
+        16
+       ]
+      }
+     ],
+     "set": {
+      "lamp": 0
+     }
+    }
+   ]
+  },
+  {
+   "text": "The mountain doesn't move.",
+   "gap": 0.3,
+   "stress": [
+    "mountain"
+   ],
+   "shots": [
+    {
+     "world": "lake",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       3,
+       2.0,
+       12
+      ],
+      "look": [
+       10,
+       16,
+       -70
+      ],
+      "fov": 44,
+      "to": [
+       3,
+       2.6,
+       9
+      ],
+      "lookTo": [
+       10,
+       20,
+       -70
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "You do.",
+   "gap": 0.5,
+   "stress": [
+    "you",
+    "do"
+   ],
+   "shots": [
+    {
+     "world": "desert",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       -0.4,
+       0.8,
+       10.8
+      ],
+      "look": [
+       1.0,
+       1.7,
+       3
+      ],
+      "fov": 40,
+      "to": [
+       -0.2,
+       0.9,
+       10.0
+      ]
+     },
+     "actors": [
+      {
+       "id": "man",
+       "pos": [
+        0.85,
+        7.6
+       ],
+       "to": [
+        0.6,
+        6.0
+       ],
+       "mood": "proud",
+       "endRot": 0.1,
+       "walkFor": 1.1
+      }
+     ],
+     "set": {
+      "lamp": 0
+     },
+     "sound": [
+      [
+       "hit",
+       0,
+       -6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "card": "Start with *Fajr.*",
+   "seconds": 3.0,
+   "shots": [
+    {
+     "world": "court",
+     "time": "dawn",
+     "cam": {
+      "from": [
+       0,
+       2.4,
+       6
+      ],
+      "look": [
+       0,
+       8,
+       -28
+      ],
+      "fov": 50,
+      "to": [
+       0,
+       3.6,
+       2
+      ],
+      "lookTo": [
+       0,
+       10,
+       -30
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "format": "reminder",
+ "name": "Al-Fatihah 1:2–7",
+ "openNow": true,
+ "plates": {
+  "f-forest": "f-forest",
+  "f-goldwood": "f-goldwood",
+  "f-goldwood2": "f-goldwood2",
+  "f-peak": "f-peak",
+  "f-rays": "f-rays",
+  "f-sea": "f-sea",
+  "f-valley": "f-valley"
+ },
+ "tail": 0.9,
+ "title": "Recitation: Fahad Aziz Niazi · CC BY",
+ "titleSeconds": 200,
+ "parts": [
+  {
+   "verse": {
+    "surah": 1,
+    "from": 2,
+    "edition": "en.sahih",
+    "piece": 0
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-peak",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.7
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 3,
+    "edition": "en.sahih",
+    "piece": 1
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-valley",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.76,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 4,
+    "edition": "en.sahih",
+    "piece": 2
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.85,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 5,
+    "edition": "en.sahih",
+    "piece": 3
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-forest",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.62,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 6,
+    "edition": "en.sahih",
+    "piece": 4
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-rays",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.78,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 7,
+    "piece": 5,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-goldwood",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.03
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "melt": 1.1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 7,
+    "piece": 6,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "phrase p-mid",
+   "shots": [
+    {
+     "plate": "f-goldwood",
+     "from": [
+      0.5,
+      0.5,
+      1.03
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "melt": 0.05,
+     "clipFrom": 3.95
+    },
+    {
+     "plate": "f-goldwood2",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "melt": 1.4,
+     "at": 3.22
+    }
+   ],
+   "last": true
+  }
+ ],
+ "design": []
+}

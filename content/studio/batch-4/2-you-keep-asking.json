@@ -1,0 +1,265 @@
+{
+ "format": "reminder",
+ "plates": {
+  "rain-train": "rain-train",
+  "fog-man": "fog-man",
+  "dusk-clouds": "dusk-clouds",
+  "door-of-light": "door-of-light",
+  "sunlit-path": "sunlit-path",
+  "cloud-rays": "cloud-rays",
+  "rock-waves": "rock-waves",
+  "dua-makkah": "dua-makkah",
+  "dua-by-window": "dua-by-window",
+  "milky-way": "milky-way"
+ },
+ "openNow": true,
+ "sound": {
+  "underSpeechDb": -7,
+  "inGapsDb": -4,
+  "musicOnlyDb": 0
+ },
+ "name": "You keep asking",
+ "structure": "Format 1",
+ "captions": "mid",
+ "tail": 1.3,
+ "narrator": {
+  "design": "A calm, deep, slightly husky man's voice in his late thirties, talking quietly late at night to a close friend who has almost given up. Tender, honest, moved, flowing at a natural conversational pace, growing stronger and more certain towards the end. Human and real. Not an announcer, not slow.",
+  "take": "You keep asking, and nothing changes. So a little voice says, maybe nobody's listening. But look back. Look at the door you cried over when it closed. Now look at what came after. You couldn't see it then. Allah could. So don't you dare stop asking now. Lift your hands one more time tonight. You're not talking to the ceiling. You're talking to the One who made you.",
+  "seed": 7,
+  "fallback": "bm_george"
+ },
+ "music": [
+  {
+   "track": "Asking_Voices",
+   "from": 0.9
+  }
+ ],
+ "references": [
+  "https://www.instagram.com/reel/DfCL5BBJY6Q/",
+  "https://www.instagram.com/reel/DewebDBRLU0/",
+  "https://www.instagram.com/reel/De6ETrPsHqt/"
+ ],
+ "parts": [
+  {
+   "text": "You keep asking, and nothing changes.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "rain-train",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "So a little voice says, maybe nobody's listening.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "fog-man",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.65
+    }
+   ]
+  },
+  {
+   "text": "But look back.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "dusk-clouds",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "Look at the door you cried over when it closed.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "door-of-light",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.85
+    }
+   ],
+   "stress": [
+    "door"
+   ]
+  },
+  {
+   "text": "Now look at what came after.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "sunlit-path",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.7
+    }
+   ]
+  },
+  {
+   "text": "You couldn't see it then. Allah could.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "plate": "cloud-rays",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "night",
+     "exposure": 0.7
+    }
+   ],
+   "stress": [
+    "Allah",
+    "could."
+   ]
+  },
+  {
+   "text": "So don't you dare stop asking now.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "rock-waves",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "night",
+     "exposure": 0.65
+    }
+   ]
+  },
+  {
+   "text": "Lift your hands one more time tonight.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "dua-makkah",
+     "from": [
+      0.7,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.7,
+      0.5,
+      1.1
+     ],
+     "grade": "night",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "You're not talking to the ceiling.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "dua-by-window",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "grade": "night",
+     "exposure": 0.8
+    }
+   ]
+  },
+  {
+   "text": "You're talking to the One who made you.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "milky-way",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "grade": "night",
+     "exposure": 1.2
+    }
+   ],
+   "stress": [
+    "made",
+    "you."
+   ]
+  }
+ ]
+}

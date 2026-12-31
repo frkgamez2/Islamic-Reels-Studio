@@ -1,0 +1,258 @@
+{
+ "format": "reminder",
+ "name": "Al-Fatihah, Fahad Aziz Niazi",
+ "openNow": true,
+ "plates": {
+  "f-forest": "f-forest",
+  "f-goldwood": "f-goldwood",
+  "f-goldwood2": "f-goldwood2",
+  "f-peak": "f-peak",
+  "f-rays": "f-rays",
+  "f-sea": "f-sea",
+  "f-valley": "f-valley"
+ },
+ "tail": 0,
+ "title": "Recitation: Fahad Aziz Niazi · YouTube, CC BY",
+ "titleSeconds": 60,
+ "parts": [
+  {
+   "verse": {
+    "surah": 1,
+    "from": 2,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "open",
+   "shots": [
+    {
+     "plate": "f-peak",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.7
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 3,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "open",
+   "shots": [
+    {
+     "plate": "f-valley",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.76
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 4,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "open",
+   "shots": [
+    {
+     "plate": "f-sea",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.85
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 5,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "open",
+   "shots": [
+    {
+     "plate": "f-forest",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.62
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 6,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "open",
+   "shots": [
+    {
+     "plate": "f-rays",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.78
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 1,
+    "from": 7,
+    "edition": "en.sahih"
+   },
+   "recitation": "niazi-001",
+   "cls": "open",
+   "shots": [
+    {
+     "plate": "f-goldwood",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72
+    },
+    {
+     "plate": "f-goldwood2",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.72,
+     "at": 6.6
+    }
+   ],
+   "last": true
+  }
+ ],
+ "design": [
+  {
+   "sound": "mountain-wind",
+   "at": 0,
+   "seconds": 7.6,
+   "db": -23,
+   "from": 1,
+   "in": 1.2,
+   "out": 1.6
+  },
+  {
+   "sound": "sea-breaking",
+   "at": 6.4,
+   "seconds": 5.6,
+   "db": -23,
+   "from": 9,
+   "in": 1.4,
+   "out": 1.6
+  },
+  {
+   "sound": "birds-forest",
+   "at": 10.8,
+   "seconds": 11,
+   "db": -23,
+   "from": 14,
+   "in": 1.5,
+   "out": 1.8
+  },
+  {
+   "sound": "breeze-trees",
+   "at": 11,
+   "seconds": 11,
+   "db": -23,
+   "from": 1,
+   "in": 1.8,
+   "out": 2
+  },
+  {
+   "sound": "breeze-trees",
+   "at": 20.6,
+   "seconds": 12,
+   "db": -23,
+   "from": 1.5,
+   "in": 1.8,
+   "out": 2
+  },
+  {
+   "sound": "birds-forest",
+   "at": 25,
+   "seconds": 10.1,
+   "db": -24,
+   "from": 20,
+   "in": 2,
+   "out": 1.6
+  },
+  {
+   "sound": "river",
+   "at": 27,
+   "seconds": 8.1,
+   "db": -24,
+   "from": 3,
+   "in": 2,
+   "out": 1.8,
+   "far": 2500
+  }
+ ]
+}

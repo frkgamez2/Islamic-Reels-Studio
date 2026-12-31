@@ -1,0 +1,338 @@
+{
+ "sea-waves": {
+  "what": "sea waves",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/sea/",
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "mp3",
+  "sha256": "4dbe3e7e09db919b604e61d4895cdee7e0296ed0c5a72fa996b5729179f2700d"
+ },
+ "wind": {
+  "what": "wind outdoors",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/wind/",
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "mp3",
+  "sha256": "4597614ac1b824bf29334a5a23b93a00dd7a5cf2ddc4a655c54a1a81d2a82b13"
+ },
+ "mountain-wind": {
+  "what": "wind on a mountain top",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/wind/",
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "mp3",
+  "sha256": "ec45b068b72ae386641d1c32bcf0443379159fcce0561ac48be8d80020a304a3"
+ },
+ "night-rain": {
+  "what": "steady rain",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/rain/",
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "mp3",
+  "sha256": "a953754af400a5ea3be95d82b0ce6d86bc16ddff3c70be9bf21a8916d28d4401"
+ },
+ "cavern": {
+  "what": "inside a cavern",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/desert/",
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "mp3",
+  "sha256": "b4cd78d1797270d961bcc9bc31d285e076deea595e27ba2008632cafe7045e45"
+ },
+ "haram-crowd": {
+  "what": "the crowd around the Kaaba; use only 16 to 40 s (the end-of-prayer salam is outside it)",
+  "by": "Makkah 4K Live (YouTube, CC BY)",
+  "page": "https://www.youtube.com/watch?v=SUK8l63rqOc",
+  "license": "Creative Commons Attribution (YouTube)",
+  "ext": "m4a",
+  "sha256": "040728830c7a53c50a16cbe44292acdb09d12de63b68c2ebc58b654ecab9d60b"
+ },
+ "thunder-close": {
+  "what": "big thunder rolling away",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/thunder/",
+  "number": 1297,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "fa2b617da5561114a6e2cb1fa87a0f5c4f55ff10cc30ca1f6bf2b64e9bdbd5c9"
+ },
+ "thunder-far": {
+  "what": "thunder rumbling during a storm",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/thunder/",
+  "number": 2395,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "0aa4a2c793656500db798ccf9c91cb20b12a9701b60db1bdad8643017fa37a41"
+ },
+ "rain-heavy": {
+  "what": "heavy rain",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/rain/",
+  "number": 1262,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "2df9579cad07376276ca886687b0da75cfeabcd0a91bb565e6b04e5253180668"
+ },
+ "rocks-falling": {
+  "what": "stones and rocks falling",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/rock/",
+  "number": 400,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "d4456ce501494f09107e94fc1ba3238edc312fc440083eaaa276060cbbb8a400"
+ },
+ "stone-debris": {
+  "what": "stone debris falling",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/debris/",
+  "number": 403,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "30265bd030ccbc7d528086c64d7a8dd6947e46374e5aa47e10368034a17644a9"
+ },
+ "stones-slide": {
+  "what": "small stone avalanche",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/stone/",
+  "number": 1272,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "b9a1bc3646a2dc1886e5e123c48553a6feb1dd36894c957c48adc597e3ccc601"
+ },
+ "stones-down": {
+  "what": "stones falling down a mountain",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/stone/",
+  "number": 1271,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "931bad53e2a6e5e3617cdebd2de7dd5832fa4a692ec81575f045cda6f432a655"
+ },
+ "deep-boom": {
+  "what": "deep underground boom with its echo",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/impact/",
+  "number": 1686,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "c7f83b2a87566d570575ed2a393f2ad5841fc8fb5aa61ab63750cd9799008352"
+ },
+ "cave-drip": {
+  "what": "water drops in a cave",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/cave/",
+  "number": 3179,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "101e33dcb9ae04029f8d7e92fab38863aa4cc2b122ce1b376d8b3593832fd510"
+ },
+ "fire-crackle": {
+  "what": "small fire crackling",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/fire/",
+  "number": 1330,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "6aeb0a27279fb667ff89ec5791d70788830553d35d0f92b06c2f4a10c587385b"
+ },
+ "steps-stone": {
+  "what": "footsteps on stones",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/footsteps/",
+  "number": 1270,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "0bd931fc652e36f869adcb4e29c2dbd0499a6aca0bc0ed0437275162284c84bc"
+ },
+ "crickets": {
+  "what": "crickets at night",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/crickets/",
+  "number": 2475,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "3a3b654c6411ff0cf20861a5011004e04e88f063bf36f07f15649cf93ed1d48c"
+ },
+ "door-creak": {
+  "what": "creaking door",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/door/",
+  "number": 195,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "fe93397df819166dd92b88c3268a44da050e03e31fb06cece8aaff1e2555b8b7"
+ },
+ "cow-barn": {
+  "what": "cows in a barn",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/cow/",
+  "number": 1754,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "26350c1f1966fd99be66c29930ba23c7ee33ebe7da31792f9ea88eeec30d4c9b"
+ },
+ "cow-moo": {
+  "what": "one cow",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/cow/",
+  "number": 1747,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "5a92a0da62c2603f54fe0b2a6780a6955b22d91ce3db2455b0fdcd5a6ce773ab"
+ },
+ "sheep": {
+  "what": "sheep",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/farm/",
+  "number": 1741,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "788ea43802627cb43a6b905faf665a42b1a997864232251920e08bd92295fabc"
+ },
+ "desert-air": {
+  "what": "wind in the desert",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/desert/",
+  "number": 2488,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "edf16ad7ba080f357b794163259dd50217e51408ec36d1b7000c476d09152ea4"
+ },
+ "birds-morning": {
+  "what": "morning birds",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/birds/",
+  "number": 2472,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "8e89e986fed279233cd3536248a1d887e8e4c7d0ec367b776911166b6da64168"
+ },
+ "birds-forest": {
+  "what": "birds in a forest",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/birds/",
+  "number": 1210,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "b3f800f6118906288945f5b159bee5014d1f54181492c9a8ed6fdf4b90a0142c"
+ },
+ "breeze-trees": {
+  "what": "breeze through trees",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/wind/",
+  "number": 2427,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "cf56c6d18ed71375e9c5dc3f82659a05ac001fe3265f0e53d033102e8ffd821f"
+ },
+ "air-pass": {
+  "what": "air passing",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/whoosh/",
+  "number": 1489,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "9e3e966eba630196729d364e00f58ca3191846aadb3683249dfdcc5c62813b1d"
+ },
+ "wind-swell": {
+  "what": "wind rising and passing",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/wind/",
+  "number": 1474,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "f728b59acca9d696fc452a14926b4ed3786d45bb9af884efaa3b5a33f5104fe5"
+ },
+ "sea-breaking": {
+  "what": "waves breaking on a coast",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/sea/",
+  "number": 1206,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "73f9b19a20482be5f9d0169269b99d5543a9db3be4b5c1e8bc4e6e665e6efc83"
+ },
+ "wave-one": {
+  "what": "one gentle wave",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/sea/",
+  "number": 1204,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "a241838a3166f39b8fb79d994fd026798006d389f5a43d3b108b53514514ee88"
+ },
+ "sea-wind": {
+  "what": "sea wind",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/sea/",
+  "number": 1201,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "8ed21ecefa5ba7c2fbbeb8a64c65966c4d2b86d0eed66c7f7233dbd896c48b0a"
+ },
+ "phone-typing": {
+  "what": "typing on a phone",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/typing/",
+  "number": 1393,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "b0b1d62fac383c9b5f490646148daae3bd68dec9887647293c03d479415d0dbc"
+ },
+ "laptop-typing": {
+  "what": "typing on a laptop",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/typing/",
+  "number": 2531,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "9dfa8bbcb2f39b12d17af266fc6be4a5c37c8690d1ef52b20e79a31cd9656349"
+ },
+ "key-press": {
+  "what": "one key pressed",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/keyboard/",
+  "number": 2533,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "c3822a284910b42be83565fb8dbbaec99f02f6a43695824997e73ae241bc2e39"
+ },
+ "mouse-click": {
+  "what": "mouse clicks",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/click/",
+  "number": 2997,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "98e0bf499fb2bc6103e91ed653d8b282ba18904e730f56200167896af57082d5"
+ },
+ "night-forest": {
+  "what": "summer night",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/night/",
+  "number": 1227,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "e9d114bf95194816525746ab995ceb7fb38b82769ae5a47b63af7974cfa38168"
+ },
+ "river": {
+  "what": "flowing river",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/river/",
+  "number": 2455,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "224ba167f24d51e6823845e9499952ebf849091150c4c6818e602f903f4a855c"
+ },
+ "wind-open": {
+  "what": "wind in the open",
+  "by": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/wind/",
+  "number": 2658,
+  "license": "Mixkit Sound Effects Free License",
+  "ext": "flac",
+  "sha256": "16c55307148967518882ac2296272c9d054fa28994749eba0614bf0940286fb3"
+ }
+}

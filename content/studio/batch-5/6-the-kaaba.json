@@ -1,0 +1,161 @@
+{
+ "format": "reminder",
+ "name": "The Kaaba",
+ "openNow": true,
+ "plates": {
+  "kb-hero": "kb-hero",
+  "kb-night": "kb-night",
+  "kb-top": "kb-top"
+ },
+ "tail": 0.6,
+ "narrator": {
+  "design": "A mature, deep, warm man's voice in his forties, quietly in awe, speaking close to the microphone. Calm, natural pace, full of longing, tender like a prayer on the last line. Human and real. Not an announcer.",
+  "take": "Every prayer you ever prayed turned here. By day. And by night. Every nation. Every language. One direction. May Allah invite you here, and everyone you love.",
+  "seed": 7,
+  "pause": 0.42
+ },
+ "plate": {
+  "name": "Masjid al-Haram, Makkah",
+  "source": "Recorded footage, not live · 4K view: Makkah 4K Live (YouTube, CC BY)"
+ },
+ "natural": [
+  {
+   "sound": "haram-crowd",
+   "from": 16.5
+  }
+ ],
+ "sound": {
+  "underSpeechDb": -19,
+  "inGapsDb": -13
+ },
+ "instagramSound": {
+  "title": "Taweel Al Shawq",
+  "by": "Ahmed Bukhatir",
+  "link": "https://www.instagram.com/reel/DhOM22WReIS/"
+ },
+ "parts": [
+  {
+   "place": "big",
+   "text": "Every prayer you ever prayed *turned here.*",
+   "gap": 0.25,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.52,
+      1.08
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.35
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "By day.",
+   "gap": 0.35,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-top",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.18
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.25
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "And by night.",
+   "gap": 0.3,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-night",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.72,
+     "melt": 0.25
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "Every nation. Every language. *One direction.*",
+   "gap": 0.3,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-top",
+     "from": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "melt": 0.25,
+     "clipFrom": 2.5
+    }
+   ]
+  },
+  {
+   "place": "big",
+   "text": "May Allah invite *you* here, and everyone you love.",
+   "gap": 0.1,
+   "cls": "kb",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.45,
+      0.55,
+      1.42
+     ],
+     "to": [
+      0.45,
+      0.52,
+      1.22
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.35,
+     "clipFrom": 1.4,
+     "speed": 0.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "format": "story",
+ "name": "The rock in the cave",
+ "openNow": true,
+ "plates": {
+  "c-camel": "c-camel",
+  "c-cave": "c-cave",
+  "c-cows": "c-cows",
+  "c-deep": "c-deep",
+  "c-mouth": "c-mouth",
+  "c-open": "c-open",
+  "c-storm": "c-storm",
+  "dark-room": "dark-room",
+  "door-of-light": "door-of-light",
+  "lantern-walker": "lantern-walker",
+  "man-alone-window": "man-alone-window",
+  "oil-flame": "oil-flame",
+  "oil-lamp": "oil-lamp",
+  "old-palms": "old-palms",
+  "open-hands": "open-hands",
+  "sujood-shadow": "sujood-shadow",
+  "sunrise-mountains": "sunrise-mountains"
+ },
+ "kind": "history",
+ "sources": [
+  "Sahih al-Bukhari 2215",
+  "Sahih Muslim 2743",
+  "https://hadeethenc.com/en/browse/hadith/10417"
+ ],
+ "tail": 0.5,
+ "title": "A true story from the Sunnah · Bukhari 2215, Muslim 2743",
+ "titleSeconds": 60,
+ "sound": {
+  "underSpeechDb": -19,
+  "inGapsDb": -13
+ },
+ "narrator": {
+  "design": "A mature, deep, warm storyteller in his forties telling a true story at night to people sitting close by. Quiet and gripping from the first word, natural conversational pace, building suspense, real wonder when the rock moves, then slow and personal on the final question. Human and real. Not an announcer.",
+  "take": "Three men walked into a cave to get out of the rain. Then a rock came down, and sealed them in. So they said to each other, call on Allah, by the best deed you have ever done. The first one said, one night I came home late with the milk, and my parents were already asleep. I didn't want to wake them. So I waited, until dawn. O Allah, if I did that for You, let us see the sky. And the rock moved. The second one said, I had the woman I loved, alone, and nothing to stop me. She said, fear Allah. So I got up, and I left her. And the rock moved again. The third one said, a worker once left without his wages. I made them grow, until they became a herd of cows. When he came back, I gave him all of it. And the rock was gone. One deed each. Done only for Allah. So if you were in that cave tonight, what would you say?",
+  "seed": 7,
+  "pause": 0.5
+ },
+ "natural": [
+  {
+   "sound": "night-rain",
+   "from": 4
+  },
+  {
+   "sound": "cavern",
+   "from": 2,
+   "part": 2
+  },
+  {
+   "sound": "mountain-wind",
+   "from": 1,
+   "part": 8
+  }
+ ],
+ "instagramSound": {
+  "title": "الله يعلم",
+  "by": "Abdulaziz Alrashed",
+  "link": "https://www.instagram.com/reel/De6ETrPsHqt/"
+ },
+ "parts": [
+  {
+   "text": "Three men walked into a cave to get out of the rain.",
+   "gap": 0.12,
+   "shots": [
+    {
+     "plate": "c-storm",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 1.0
+    },
+    {
+     "plate": "c-cave",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "night",
+     "exposure": 1.35,
+     "at": "cave"
+    }
+   ]
+  },
+  {
+   "text": "Then a rock came down, and sealed them in.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "c-deep",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "grade": "night",
+     "exposure": 1.1,
+     "sound": [
+      [
+       "hit",
+       0.9,
+       -9,
+       2.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So they said to each other, call on Allah, by the best deed you have ever done.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "oil-flame",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The first one said, one night I came home late with the milk, and my parents were already asleep. I didn't want to wake them.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "lantern-walker",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    },
+    {
+     "plate": "oil-lamp",
+     "from": [
+      0.45,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.45,
+      0.5,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "at": "parents"
+    }
+   ]
+  },
+  {
+   "text": "So I waited, until dawn.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "sunrise-mountains",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "dawn",
+     "exposure": 0.75
+    }
+   ]
+  },
+  {
+   "text": "O Allah, if I did that for You, let us see the sky. And the rock moved.",
+   "gap": 0.3,
+   "shots": [
+    {
+     "plate": "c-mouth",
+     "from": [
+      0.5,
+      0.5,
+      1.35
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "grade": "night",
+     "exposure": 1.1
+    }
+   ]
+  },
+  {
+   "text": "The second one said, I had the woman I loved, alone, and nothing to stop me. She said, fear Allah.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "dark-room",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "gold",
+     "exposure": 1.5
+    },
+    {
+     "plate": "man-alone-window",
+     "from": [
+      0.5,
+      0.6,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.6,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 1.5,
+     "at": "stop"
+    }
+   ]
+  },
+  {
+   "text": "So I got up, and I left her. And the rock moved again.",
+   "gap": 0.3,
+   "shots": [
+    {
+     "plate": "door-of-light",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.15
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The third one said, a worker once left without his wages.",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "c-camel",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "I made them grow, until they became a herd of cows. When he came back, I gave him all of it.",
+   "gap": 0.25,
+   "shots": [
+    {
+     "plate": "c-cows",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "gold",
+     "exposure": 0.8
+    },
+    {
+     "plate": "old-palms",
+     "from": [
+      0.5,
+      0.45,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 1.0,
+     "at": "when"
+    }
+   ]
+  },
+  {
+   "text": "And the rock was gone.",
+   "gap": 0.4,
+   "shots": [
+    {
+     "plate": "c-open",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "One deed each. Done only for Allah.",
+   "gap": 0.35,
+   "shots": [
+    {
+     "plate": "sujood-shadow",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  },
+  {
+   "text": "So if you were in that cave tonight, what would you say?",
+   "gap": 0.2,
+   "shots": [
+    {
+     "plate": "open-hands",
+     "from": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "grade": "gold",
+     "exposure": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "format": "reminder",
+ "name": "The Kaaba: Al-Hajj 22:26–27",
+ "openNow": true,
+ "plates": {
+  "c-camel": "c-camel",
+  "dua-makkah": "dua-makkah",
+  "haram-night": "haram-night",
+  "kb-hero": "kb-hero",
+  "kb-top-long": "kb-top-long",
+  "kb-night": "kb-night"
+ },
+ "tail": 0.9,
+ "title": "Recitation: Mansour al-Salmi · CC BY",
+ "titleSeconds": 200,
+ "parts": [
+  {
+   "verse": {
+    "surah": 22,
+    "from": 26,
+    "piece": 0,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-022",
+   "cls": "phrase p-top c-gold",
+   "shots": [
+    {
+     "plate": "kb-hero",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 0.7
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 22,
+    "from": 26,
+    "piece": 1,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-022",
+   "cls": "phrase p-top c-gold",
+   "shots": [
+    {
+     "plate": "kb-night",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "gold",
+     "exposure": 0.9,
+     "melt": 1.0
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 22,
+    "from": 26,
+    "piece": 2,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-022",
+   "cls": "phrase p-top c-gold",
+   "shots": [
+    {
+     "plate": "kb-top-long",
+     "from": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.24
+     ],
+     "grade": "gold",
+     "exposure": 0.78,
+     "melt": 1.0
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 22,
+    "from": 26,
+    "piece": 3,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-022",
+   "cls": "phrase p-top c-gold",
+   "shots": [
+    {
+     "plate": "haram-night",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.06
+     ],
+     "grade": "dawn",
+     "exposure": 0.85,
+     "melt": 1.2
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 22,
+    "from": 27,
+    "piece": 4,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-022",
+   "cls": "phrase p-top c-gold",
+   "shots": [
+    {
+     "plate": "dua-makkah",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 1.2
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 22,
+    "from": 27,
+    "piece": 5,
+    "edition": "en.sahih"
+   },
+   "recitation": "salmi-022",
+   "cls": "phrase p-top c-gold",
+   "shots": [
+    {
+     "plate": "c-camel",
+     "from": [
+      0.37,
+      0.36,
+      1.34
+     ],
+     "to": [
+      0.37,
+      0.36,
+      1.38
+     ],
+     "grade": "gold",
+     "exposure": 0.85,
+     "melt": 1.1
+    },
+    {
+     "plate": "kb-top-long",
+     "from": [
+      0.5,
+      0.38,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.38,
+      1.36
+     ],
+     "grade": "gold",
+     "exposure": 0.78,
+     "melt": 1.4,
+     "at": 4.96,
+     "clipFrom": 2.2
+    }
+   ],
+   "last": true
+  }
+ ],
+ "design": [],
+ "plate": [
+  {
+   "name": "Masjid al-Haram, Makkah",
+   "source": "Recorded footage, not live · 4K view: Makkah 4K Live (YouTube, CC BY)",
+   "untilShot": 4
+  },
+  {
+   "name": "Masjid al-Haram, Makkah",
+   "source": "Recorded footage, not live · 4K view: Makkah 4K Live (YouTube, CC BY)",
+   "fromShot": 6
+  }
+ ]
+}

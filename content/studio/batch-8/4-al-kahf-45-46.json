@@ -1,0 +1,264 @@
+{
+ "format": "reminder",
+ "name": "The life of this world: Al-Kahf 18:45–46",
+ "openNow": true,
+ "plates": {
+  "cloud-rays": "cloud-rays",
+  "family-beach": "family-beach",
+  "k-cracked": "k-cracked",
+  "k-dunes": "k-dunes",
+  "k-poppies": "k-poppies",
+  "k-rain": "k-rain",
+  "k-valley": "k-valley",
+  "standing-prayer": "standing-prayer",
+  "sunlit-path": "sunlit-path"
+ },
+ "tail": 0.9,
+ "title": "Recitation: Islam Sobhi · CC BY",
+ "titleSeconds": 200,
+ "parts": [
+  {
+   "verse": {
+    "surah": 18,
+    "from": 45,
+    "piece": 0,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "k-valley",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.03
+     ],
+     "grade": "gold",
+     "exposure": 0.68,
+     "melt": 1.0
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 45,
+    "piece": 1,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "k-rain",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.95,
+     "melt": 1.2
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 45,
+    "piece": 2,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "k-poppies",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.02
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 1
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 45,
+    "piece": 3,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "k-cracked",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.04
+     ],
+     "grade": "gold",
+     "exposure": 0.55,
+     "melt": 1.0
+    },
+    {
+     "plate": "k-dunes",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.03
+     ],
+     "grade": "gold",
+     "exposure": 0.7,
+     "melt": 1.0,
+     "at": 2.84
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 45,
+    "piece": 4,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "cloud-rays",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "dawn",
+     "exposure": 0.8,
+     "melt": 1.3
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 46,
+    "piece": 5,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "family-beach",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.04
+     ],
+     "grade": "gold",
+     "exposure": 0.8,
+     "melt": 1.0
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 46,
+    "piece": 6,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "standing-prayer",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.07
+     ],
+     "grade": "dawn",
+     "exposure": 1.0,
+     "melt": 1.3
+    }
+   ]
+  },
+  {
+   "verse": {
+    "surah": 18,
+    "from": 46,
+    "piece": 7,
+    "edition": "en.sahih"
+   },
+   "recitation": "sobhi-018",
+   "cls": "phrase p-low c-leaf",
+   "shots": [
+    {
+     "plate": "sunlit-path",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "grade": "gold",
+     "exposure": 0.6,
+     "melt": 1.2
+    }
+   ],
+   "last": true
+  }
+ ],
+ "design": []
+}
